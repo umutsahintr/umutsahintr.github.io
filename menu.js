@@ -4,7 +4,7 @@
    Menü sayfa kaydırılınca da en üstte sabit kalır; yüksekliğini --umut-nav-h değişkeniyle sayfaya bildirir. */
 (function () {
   var MODULLER = [
-    ["/", "Ek Yerleştirme Robotu"],
+    ["/", "Ana Sayfa"],  // 2026-12-05: kök adres "Ölçme ve Değerlendirme Araçları" giriş sayfası; Ek Yerleştirme Robotu kaldırıldı (yedek: GitHub_yukleme/_eski)
     // ["/simulator.html", "Puan ve Sıra Simülatörü"],  // eskidi: dosya sitede duruyor, menüde gösterilmiyor (2026-11-30)
     ["/renk/", "Rengimi Belli Ediyorum"],
     ["/baglam-gucu.html", "Bağlam Gücü"],
@@ -30,7 +30,7 @@
     "html{scroll-padding-top:var(--umut-nav-h,0px)}";
   // sayfaların kendi yapışkan öğeleri menünün altına yapışsın
   // (telefonda menü sabit olmadığı için yalnız geniş ekranda)
-  if (yol === "/") css += "@media(min-width:701px){.sticky-top-stack{top:var(--umut-nav-h,0px)!important}}";
+  // (eski robot sayfasının yapışkan şeridi için kural vardı; robot kalktı, 2026-12-05)
   if (yol === "/lgs-puan.html") css += "@media(min-width:701px){.sonuc{top:calc(var(--umut-nav-h,0px) + 12px)!important}}";
   css += "@media(max-width:700px){html{scroll-padding-top:0}}";
   var stil = document.createElement("style");
