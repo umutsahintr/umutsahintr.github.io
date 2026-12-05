@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LGS Puan ve Yüzdelik Hesaplama 2026 - @umutsahin.tr</title>
-<meta name="description" content="Doğru ve yanlışlarını gir; 2026 LGS katsayılarıyla netini, puanını ve MEB 2026 yerleştirme verisine göre yüzdelik dilimini gör.">
+<meta name="description" content="Doğru ve yanlışlarını gir; 2026 LGS katsayılarıyla netini, puanını, yüzdelik dilimini ve 81 ilde bu puanla hangi liselere yerleşebileceğini gör.">
 <style>
   :root{
     --bg:#eef1f6; --surface:#ffffff; --surface-2:#f6f8fb; --border:#dbe1ea;
@@ -79,6 +79,34 @@
   .kaynak{font-size:13px;color:var(--text-2)}
   .kaynak a{color:var(--accent)}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* Bu puanla hangi liseler? (2026-12-05) — satır zemini grubu gösterir: yeşil rahat, sarı sınırda, gül kurusu zor */
+  :root{--g-r:#F2FAF3;--g-r2:#E3F3E6;--g-s:#FFF9E3;--g-s2:#FFF0C7;--g-h:#FBF0F0;--g-h2:#F4DEDE;--g-u:#F8EAEA;--g-u2:#EFD3D3;--g-y:#F7F8FA;--g-y2:#E9ECF1;--g-ink:#2A3446}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--g-r:#16291f;--g-r2:#1d3a2a;--g-s:#2c2714;--g-s2:#3d3418;--g-h:#2e1c1f;--g-h2:#40262a;--g-u:#2a1a1c;--g-u2:#3a2326;--g-y:#1a2030;--g-y2:#242c40;--g-ink:#e9edf6}}
+  :root[data-theme="dark"]{--g-r:#16291f;--g-r2:#1d3a2a;--g-s:#2c2714;--g-s2:#3d3418;--g-h:#2e1c1f;--g-h2:#40262a;--g-u:#2a1a1c;--g-u2:#3a2326;--g-y:#1a2030;--g-y2:#242c40;--g-ink:#e9edf6}
+  .lfil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  @media (max-width:640px){.lfil{grid-template-columns:1fr 1fr}}
+  .lfil label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text-2);font-weight:700}
+  .lfil select,.lfil input{font:16px Arial,Helvetica,sans-serif;padding:8px;border:1.5px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text);width:100%;min-width:0}
+  .lfil input{font-weight:700}
+  .lbilgi{font-size:14px;color:var(--text-2);margin:0 0 10px}
+  .lgrp{border-radius:12px;margin-top:10px;overflow:hidden;border:1px solid var(--border)}
+  .lgrp>h3{margin:0;padding:9px 12px;font-size:15px;color:var(--g-ink);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .lgrp>h3 small{font-weight:400;color:var(--g-ink);opacity:.8}
+  .lgrp table td,.lgrp table th{color:var(--g-ink)}
+  .lgrp table th{background:transparent}
+  .lgrp table td{font-variant-numeric:tabular-nums}
+  .lg-r h3{background:var(--g-r2)} .lg-r td,.lg-r th{background:var(--g-r)}
+  .lg-s h3{background:var(--g-s2)} .lg-s td,.lg-s th{background:var(--g-s)}
+  .lg-h h3{background:var(--g-h2)} .lg-h td,.lg-h th{background:var(--g-h)}
+  .lg-u h3{background:var(--g-u2)} .lg-u td,.lg-u th{background:var(--g-u)}
+  .lg-y h3{background:var(--g-y2)} .lg-y td,.lg-y th{background:var(--g-y)}
+  .lok b{display:block;font-size:14.5px}
+  .lok small{display:block;font-size:12.5px;opacity:.75}
+  .lfark{font-weight:700}
+  .ldaha{display:block;margin:8px auto 10px;font-size:13px;padding:6px 14px}
+  details.luzak{margin-top:10px}
+  details.luzak>summary{padding:6px 2px}
+  @media (max-width:520px){.lgrp .lkont{display:none}}
 </style>
 </head>
 <body>
@@ -117,6 +145,19 @@
       <p class="not" id="o-yorum"></p>
     </section>
   </div>
+
+  <section class="kart" style="margin-top:20px" aria-labelledby="l-baslik" id="liseler">
+    <h2 id="l-baslik">Bu puanla hangi liseler? (2026 taban puanlarına göre)</h2>
+    <div class="lfil">
+      <label>İl<select id="l-il"><option value="">Yükleniyor…</option></select></label>
+      <label>İlçe<select id="l-ilce"><option value="">Tüm ilçeler</option></select></label>
+      <label>Okul türü<select id="l-tur"><option value="">Tüm türler</option></select></label>
+      <label>Puanın<input type="number" inputmode="decimal" min="100" max="500" step="0.01" id="l-puan" placeholder="ör. 420"></label>
+    </div>
+    <p class="lbilgi" id="l-bilgi">Yukarıya doğru ve yanlışlarını gir ya da puanını doğrudan yaz; sonra ilini seç.</p>
+    <div id="l-liste"></div>
+    <p class="not">Yeşil: puanın 2026 tabanının rahatça üstünde. Sarı: sınırda, yıldan yıla değişebilir. Gül kurusu: zor, puanını biraz yükseltmen gerekir. Karşılaştırma yüzdelik dilime göre yapılır (ör. senin dilimin %5 ise %6 ve üstü taban rahat, %4,25–%6 sınırda, %2,5–%4,25 zor). Yalnız merkezî sınavla öğrenci alan liseler listededir; adrese dayalı (yerel) yerleştirme ile alan okullar burada yok. 2027 tabanları farklı olacak; liste fikir vermek içindir.</p>
+  </section>
 
   <section class="kart" style="margin-top:20px" aria-labelledby="k-baslik">
     <h2 id="k-baslik">2026 LGS'de 1 net kaç puan?</h2>
@@ -199,6 +240,7 @@
       document.getElementById('o-net').textContent = dolu ? '–' : '0';
       document.getElementById('o-yorum').textContent = dolu ? '' : 'Doğru ve yanlış sayılarını girdikçe sonuç burada çıkar.';
       document.getElementById('imlec').style.left = '100%';
+      liseHesap(null);
       return;
     }
     if (tamam) puan = 500;
@@ -213,7 +255,100 @@
     document.getElementById('o-yorum').textContent = tamam
       ? '2026 LGS\'de 452 öğrenci 500 tam puan aldı.'
       : '2026 LGS\'ye giren 994.358 öğrenci arasında yüzdelik dilimin: %' + fmt(yz, yz < 10 ? 2 : 1) + ' (küçük olan daha iyi).';
+    liseHesap(puan);
   }
+
+  // ---- Bu puanla hangi liseler? (2026-12-05; veri lgs26.js, üretici Karne_Analiz_Deneme/lgs_hazirla.js) ----
+  // Satır: [ilI, ilceI, ad, turI, ekI, kontenjan, taban×100, yüzdelik×100, taban2025×100]
+  // Grup: o = okulun yüzdeliği / senin yüzdeliğin → ≥1,2 rahat, ≥0,85 sınırda, ≥0,5 zor, altı uzak
+  var LV = null, lPuanElle = false, lAcik = {};
+  var lIl = document.getElementById('l-il'), lIlce = document.getElementById('l-ilce'), lTur = document.getElementById('l-tur'), lP = document.getElementById('l-puan');
+  var L_ANAHTAR = 'lgs-puan-2026-il';
+  var GRUPLAR = [
+    {k:'r', ad:'Rahat yerleşebileceğin liseler', alt:'puanın tabanın rahatça üstünde'},
+    {k:'s', ad:'Sınırda olan liseler', alt:'yıldan yıla değişebilir'},
+    {k:'h', ad:'Zor ama hedeflenebilir liseler', alt:'puanını biraz yükseltmen gerekir'},
+    {k:'u', ad:'Şimdilik uzak liseler', alt:'büyük artış gerekir'},
+    {k:'y', ad:'2026 tabanı açıklanmayan', alt:'kontenjan dolmamış ya da veri yok'}
+  ];
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function liseHesap(p){
+    if (lPuanElle) return liseCiz();
+    lP.value = p == null ? '' : (Math.round(p * 100) / 100);
+    liseCiz();
+  }
+  function liseYukle(){
+    var s = document.createElement('script');
+    s.src = 'lgs26.js';
+    s.onload = function(){
+      LV = window.LGS26;
+      var adlar = LV.il.map(function(a, i){ return [a, i]; }).sort(function(a, b){ return a[0].localeCompare(b[0], 'tr'); });
+      lIl.innerHTML = '<option value="">İl seç…</option>' + adlar.map(function(a){ return '<option value="' + a[1] + '">' + esc(a[0]) + '</option>'; }).join('');
+      lTur.innerHTML = '<option value="">Tüm türler</option>' + LV.tur.map(function(a, i){ return '<option value="' + i + '">' + esc(a) + '</option>'; }).join('');
+      try { var k = localStorage.getItem(L_ANAHTAR); if (k !== null && LV.il[+k]) lIl.value = k; } catch(e){}
+      ilceDoldur(); liseCiz();
+    };
+    s.onerror = function(){ lIl.innerHTML = '<option value="">Liste yüklenemedi</option>'; };
+    document.body.appendChild(s);
+  }
+  function ilceDoldur(){
+    var il = lIl.value, sec = {};
+    if (il !== '') LV.r.forEach(function(r){ if (r[0] === +il) sec[r[1]] = 1; });
+    var ad = Object.keys(sec).map(function(i){ return [LV.ilce[i], i]; }).sort(function(a, b){ return a[0].localeCompare(b[0], 'tr'); });
+    lIlce.innerHTML = '<option value="">Tüm ilçeler</option>' + ad.map(function(a){ return '<option value="' + a[1] + '">' + esc(a[0]) + '</option>'; }).join('');
+  }
+  function satir(r, puan){
+    var tp = r[6] / 100, fark = puan - tp;
+    var yz = r[7] != null ? r[7] / 100 : yuzdelik(tp);
+    var ek = [LV.ilce[r[1]], LV.tur[r[3]]].concat(LV.ek[r[4]] ? [LV.ek[r[4]]] : []).join(' · ');
+    return '<tr><td class="lok"><b>' + esc(r[2]) + '</b><small>' + esc(ek) + '</small></td>' +
+      '<td>' + (r[6] == null ? '–' : fmt(tp, 2)) + '</td>' +
+      '<td>' + (r[6] == null ? '–' : '%' + fmt(yz, 2)) + '</td>' +
+      '<td class="lfark">' + (r[6] == null || isNaN(fark) ? '–' : (fark >= 0 ? '+' : '−') + fmt(Math.abs(fark), 1)) + '</td>' +
+      '<td class="lkont">' + (r[5] == null ? '–' : r[5]) + '</td></tr>';
+  }
+  function liseCiz(){
+    var kutu = document.getElementById('l-liste'), bilgi = document.getElementById('l-bilgi');
+    if (!LV) return;
+    var il = lIl.value, puan = parseFloat(String(lP.value).replace(',', '.'));
+    if (il === '') { kutu.innerHTML = ''; bilgi.textContent = 'İlini seç; o ildeki liseler puanına göre gruplanır.'; return; }
+    var ilce = lIlce.value, tur = lTur.value;
+    var R = LV.r.filter(function(r){ return r[0] === +il && (ilce === '' || r[1] === +ilce) && (tur === '' || r[3] === +tur); });
+    R.sort(function(a, b){ return (b[6] == null ? -1 : b[6]) - (a[6] == null ? -1 : a[6]); });
+    if (!(puan >= 100 && puan <= 500)) {
+      bilgi.textContent = R.length + ' lise programı var. Gruplamak için yukarıya doğru ve yanlışlarını gir ya da puanını yaz.';
+      kutu.innerHTML = '';
+      return;
+    }
+    var benY = yuzdelik(puan), G = {r:[], s:[], h:[], u:[], y:[]};
+    R.forEach(function(r){
+      if (r[6] == null) { G.y.push(r); return; }
+      var o = (r[7] != null ? r[7] / 100 : yuzdelik(r[6] / 100)) / benY;
+      G[o >= 1.2 ? 'r' : o >= 0.85 ? 's' : o >= 0.5 ? 'h' : 'u'].push(r);
+    });
+    bilgi.innerHTML = 'Puanın <b>' + fmt(puan, 2) + '</b> · yüzdelik dilimin <b>%' + fmt(benY, 2) + '</b> · ' + esc(LV.il[+il]) + (ilce !== '' ? ' / ' + esc(LV.ilce[+ilce]) : '') + ': ' + R.length + ' program.';
+    var bas = '<thead><tr><th>Lise</th><th>Taban</th><th>Yüzdelik</th><th>Fark</th><th class="lkont">Kont.</th></tr></thead>';
+    var html = '';
+    GRUPLAR.forEach(function(g){
+      var a = G[g.k]; if (!a.length) return;
+      // rahat listede en yüksek tabanlılar başta; sınır/zor/uzakta puanına en yakın olanlar başta
+      if (g.k === 'h' || g.k === 'u') a = a.slice().reverse();
+      var sinir = lAcik[g.k] ? a.length : 15;
+      var blok = '<div class="lgrp lg-' + g.k + '"><h3><span>' + g.ad + ' (' + a.length + ')</span><small>' + g.alt + '</small></h3>' +
+        '<table>' + bas + '<tbody>' + a.slice(0, sinir).map(function(r){ return satir(r, puan); }).join('') + '</tbody></table>' +
+        (a.length > sinir ? '<button type="button" class="ldaha" data-lac="' + g.k + '">Hepsini göster (' + (a.length - sinir) + ' daha)</button>' : '') + '</div>';
+      html += g.k === 'u' ? '<details class="luzak"' + (lAcik.uz ? ' open' : '') + '><summary>Şimdilik uzak liseler (' + a.length + ')</summary>' + blok + '</details>' : blok;
+    });
+    kutu.innerHTML = html || '<p class="lbilgi">Bu seçimde lise yok.</p>';
+  }
+  lIl.addEventListener('change', function(){ try { localStorage.setItem(L_ANAHTAR, lIl.value); } catch(e){} lAcik = {}; ilceDoldur(); liseCiz(); });
+  lIlce.addEventListener('change', function(){ lAcik = {}; liseCiz(); });
+  lTur.addEventListener('change', function(){ lAcik = {}; liseCiz(); });
+  lP.addEventListener('input', function(){ lPuanElle = lP.value !== ''; liseCiz(); });
+  document.getElementById('l-liste').addEventListener('click', function(e){
+    var b = e.target.closest('[data-lac]'); if (b) { lAcik[b.getAttribute('data-lac')] = 1; liseCiz(); }
+  });
+  document.getElementById('l-liste').addEventListener('toggle', function(e){ if (e.target.classList && e.target.classList.contains('luzak')) lAcik.uz = e.target.open; }, true);
 
   // Kutuya yazılan sayı sınırlanır: doğru + yanlış, dersin soru sayısını geçemez (20 soruda 20 doğru varsa yanlış 0'da kalır)
   function sinirla(e){
@@ -242,13 +377,13 @@
     fetch(SAYAC_URL + '?sayfa=lgs-puan' + (olay ? '&olay=' + olay : '')).then(function(r){ return r.json(); }).then(sayacGoster).catch(function(){});
   }
   function hesaplaElle(){
-    elle = true; hesapla();
+    elle = true; lPuanElle = false; hesapla();
     if (!kullanildi && document.getElementById('o-puan').textContent !== '–'){ kullanildi = true; sayac('kullanim'); }
   }
   tb.addEventListener('input', function(e){ sinirla(e); hesaplaElle(); });
   document.getElementById('temizle').addEventListener('click', function(){
     DERSLER.forEach(function(_, i){ document.getElementById('d' + i).value = ''; document.getElementById('y' + i).value = ''; });
-    hesapla();
+    lPuanElle = false; hesapla();
   });
   document.getElementById('tam').addEventListener('click', function(){
     DERSLER.forEach(function(d, i){ document.getElementById('d' + i).value = d.soru; document.getElementById('y' + i).value = 0; });
@@ -256,6 +391,7 @@
   });
   try { var k = JSON.parse(localStorage.getItem(ANAHTAR) || 'null'); if (k) k.forEach(function(v, i){ document.getElementById('d' + i).value = v[0]; document.getElementById('y' + i).value = v[1]; }); } catch(e){}
   hesapla();
+  liseYukle();
   sayac('acilis');
 })();
 </script>
