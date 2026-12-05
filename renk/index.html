@@ -15,6 +15,10 @@ body{background:transparent!important}
 @media print{.renk-arka{display:none}}
 /* giriş ekranı: sayaç ve çubuk metin kutularıyla aynı genişlikte, sütun sayfanın ortasında (2026-12-05) */
 .wrap:has(> .dots4) > *{width:100%;max-width:760px;margin-left:auto;margin-right:auto}
+.wrap:has(> .dots4) > .dots4{justify-content:center}
+.wrap:has(> .dots4) > .eyebrow,.renkli-baslik{text-align:center}
+.renkli-baslik .h1-k{color:var(--k)}.renkli-baslik .h1-y{color:var(--y)}.renkli-baslik .h1-s{color:#E0A800}.renkli-baslik .h1-m{color:var(--m)}
+.renkli-baslik span{text-shadow:0 1px 0 rgba(255,255,255,.6)}
 /* alt Geri/İleri şeridi düz krem kutu olmasın: arka plan hafif görünür */
 .nav.stick{background:rgba(247,244,236,.55)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:14px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nav.stick{background:rgba(21,23,28,.6)!important}}
@@ -188,7 +192,7 @@ function render(){
 function intro(){
   app.innerHTML=`<div class="dots4"><i style="background:var(--k)"></i><i style="background:var(--y)"></i><i style="background:var(--s)"></i><i style="background:var(--m)"></i></div>
   <p class="eyebrow">Renklerimiz ve öğrenme biçimleri</p>
-  <h1>RENGİMİ BELLİ EDİYORUM</h1>
+  <h1 class="renkli-baslik" aria-label="Rengimi Belli Ediyorum"><span class="h1-k">R</span><span class="h1-y">E</span><span class="h1-s">N</span><span class="h1-m">G</span><span class="h1-k">İ</span><span class="h1-y">M</span><span class="h1-s">İ</span> <span class="h1-m">B</span><span class="h1-k">E</span><span class="h1-y">L</span><span class="h1-s">L</span><span class="h1-m">İ</span> <span class="h1-k">E</span><span class="h1-y">D</span><span class="h1-s">İ</span><span class="h1-m">Y</span><span class="h1-k">O</span><span class="h1-y">R</span><span class="h1-s">U</span><span class="h1-m">M</span></h1>
   <div class="sayac" id="sayac" hidden></div>
   <div class="info">
    <h2>Bu bir test değil.</h2>
