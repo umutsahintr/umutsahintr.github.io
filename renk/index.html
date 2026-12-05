@@ -1,5 +1,26 @@
-<!doctype html><html><head><title>Rengimi Belli Ediyorum</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
-<script src="/menu.js"></script><title>Rengimi Belli Ediyorum</title>
+<!doctype html><html><head><title>Rengimi Belli Ediyorum</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style><style id="renk-arka-stil">
+/* 2026-12-05: arka planda dört karakter görseli (silik) + soldan sağa kırmızı-yeşil-sarı-mavi yumuşak geçiş */
+html{background:var(--bg)}
+body{background:transparent!important}
+.renk-arka{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(renk_arka.jpg) center 60%/cover no-repeat}
+.renk-arka::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(201,42,38,.26) 0%,rgba(23,122,69,.22) 33%,rgba(242,183,5,.26) 66%,rgba(31,95,191,.26) 100%),
+  linear-gradient(rgba(247,244,236,.80),rgba(247,244,236,.86))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .renk-arka::after{background:
+  linear-gradient(90deg,rgba(201,42,38,.22) 0%,rgba(23,122,69,.18) 33%,rgba(242,183,5,.18) 66%,rgba(31,95,191,.22) 100%),
+  linear-gradient(rgba(21,23,28,.84),rgba(21,23,28,.90))}}
+:root[data-theme="dark"] .renk-arka::after{background:
+  linear-gradient(90deg,rgba(201,42,38,.22) 0%,rgba(23,122,69,.18) 33%,rgba(242,183,5,.18) 66%,rgba(31,95,191,.22) 100%),
+  linear-gradient(rgba(21,23,28,.84),rgba(21,23,28,.90))}
+@media print{.renk-arka{display:none}}
+/* giriş ekranı: sayaç ve çubuk metin kutularıyla aynı genişlikte, sütun sayfanın ortasında (2026-12-05) */
+.wrap:has(> .dots4) > *{width:100%;max-width:760px;margin-left:auto;margin-right:auto}
+/* alt Geri/İleri şeridi düz krem kutu olmasın: arka plan hafif görünür */
+.nav.stick{background:rgba(247,244,236,.55)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:14px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nav.stick{background:rgba(21,23,28,.6)!important}}
+:root[data-theme="dark"] .nav.stick{background:rgba(21,23,28,.6)!important}
+</style></head><body>
+<script src="/menu.js"></script><div class="renk-arka" aria-hidden="true"></div><title>Rengimi Belli Ediyorum</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Rubik:wght@400;500;700&display=swap">
 <style>
