@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TaiFA · Ölçme ve Değerlendirme Araçları</title>
 <meta name="description" content="Ücretsiz ölçme ve değerlendirme araçları: deneme karnesi analizi, LGS ve YKS puan hesaplama, konu dağılımları, Bağlam Gücü antrenmanı, Rengimi Belli Ediyorum.">
-<link rel="icon" href="gorsel/tai-merhaba.png">
+<link rel="icon" href="gorsel/simge-32.png"><link rel="apple-touch-icon" href="gorsel/simge-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <style>
   /* 2026-12-08: TaiFA kimliği (konsept: belgeler/kimlik/). Renkler: turuncu #FF7A00, mavi #0D47A1, koyu #1F2937, açık #F2F4F7.
      Önceki (fotoğraflı lacivert) sürüm: _eski/index_2026-12-08_taifa_tasarim_oncesi.html */
@@ -20,8 +20,10 @@
   .tai{position:relative;display:flex;justify-content:center}
   .tai img{width:100%;max-width:340px;height:auto;display:block;filter:drop-shadow(0 18px 26px rgba(31,41,55,.14))}
   .sag{min-width:0}
-  .rozet{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--turuncu);background:#FFF1E5;padding:5px 12px;border-radius:999px;margin-bottom:12px}
-  .logo{display:block;width:100%;max-width:430px;height:auto;margin:0 0 6px}
+  .logo{display:block;width:100%;max-width:400px;height:auto;margin:0}
+  /* alt yazı: logonun altında, iki yanında turuncu ve mavi çizgi (PDF logodaki gibi) */
+  .slogan{display:flex;align-items:center;gap:10px;max-width:400px;margin:10px 0 4px;color:var(--koyu);font-size:clamp(12px,1.7vw,15.5px);font-weight:700;font-style:italic;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+  .slogan i{flex:1;height:3px;border-radius:2px;background:var(--turuncu);min-width:16px}.slogan i:last-child{background:var(--mavi)}
   h1{margin:10px 0 0;font-size:clamp(24px,3.6vw,32px);line-height:1.2;letter-spacing:-.3px;color:var(--koyu);font-weight:800}
   h1 span{color:var(--turuncu)}
   .balon{display:flex;gap:14px;align-items:flex-start;margin-top:18px;background:var(--kart);border:1px solid var(--cizgi);border-radius:20px;padding:14px 16px;box-shadow:0 12px 30px -18px rgba(31,41,55,.30)}
@@ -29,7 +31,7 @@
   .balon b{display:block;color:var(--mavi);font-size:18px;font-weight:800}
   .balon p{margin:2px 0 0;color:#374151;font-size:14.5px;line-height:1.5}
   .balon p strong{color:var(--turuncu)}
-  @media(max-width:760px){.kahraman{grid-template-columns:1fr;gap:6px;padding-top:14px;text-align:center}.tai img{max-width:210px}.logo{margin:0 auto 4px;max-width:330px}.balon{text-align:left}}
+  @media(max-width:760px){.kahraman{grid-template-columns:1fr;gap:6px;padding-top:14px;text-align:center}.tai img{max-width:210px}.logo{margin:0 auto;max-width:300px}.slogan{margin:8px auto 2px;max-width:330px}.balon{text-align:left}}
   /* LGS / YKS seçimi: tıklanan sınavın araçları altında açılır */
   .secim{max-width:980px;margin:18px auto 22px;padding:0 16px}
   .sec-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -100,8 +102,8 @@
 <section class="kahraman">
   <div class="tai"><img src="gorsel/tai.png" alt="TaiFA maskotu Tai" width="535" height="615"></div>
   <div class="sag">
-    <div class="rozet">Ücretsiz · kayıt yok</div>
-    <img class="logo" src="gorsel/logo-yazi.png" alt="TaiFA" width="635" height="206">
+    <img class="logo" src="gorsel/logo.png" alt="TaiFA" width="1000" height="331">
+    <div class="slogan"><i></i><span>Yapay Zekâ Destekli Eğitim Asistanı</span><i></i></div>
     <h1>Ölçme ve Değerlendirme <span>Araçları</span></h1>
     <div class="balon">
       <img src="gorsel/tai-merhaba.png" alt="" width="160" height="158">

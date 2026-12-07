@@ -4,7 +4,7 @@
    (sınava özel araç LGS / YKS grubunun alt listesine, ortak araç düz satır olarak).
    Menü sayfa kaydırılınca da en üstte sabit kalır; yüksekliğini --umut-nav-h değişkeniyle sayfaya bildirir.
    2026-12-07: LGS ▾ ve YKS ▾ açılır grupları (ana sayfadaki LGS / YKS düğmeleriyle aynı düzen). Eski düz menü: _eski/menu_2026-12-07_gruplama_oncesi.js
-   2026-12-08: TaiFA kimliği — beyaz şerit, solda logo (/gorsel/logo-ad.png), turuncu #FF7A00 / mavi #0D47A1 / koyu #1F2937. Önceki: _eski/menu_2026-12-08_taifa_tasarim_oncesi.js */
+   2026-12-08: TaiFA kimliği — beyaz şerit, solda logo (/gorsel/logo.png; PDF logodan, alt yazısız), turuncu #FF7A00 / mavi #0D47A1 / koyu #1F2937. Önceki: _eski/menu_2026-12-08_taifa_tasarim_oncesi.js */
 (function () {
   var MODULLER = [
     ["/", "Ana Sayfa"],  // 2026-12-05: kök adres "Ölçme ve Değerlendirme Araçları" giriş sayfası; Ek Yerleştirme Robotu kaldırıldı (yedek: GitHub_yukleme/_eski)
@@ -61,13 +61,19 @@
   stil.textContent = css;
   (document.head || html).appendChild(stil);
 
+  // sekme ve telefon ana ekranı simgesi (sayfanın kendi simgesi yoksa)
+  if (!document.querySelector("link[rel~='icon']")) {
+    [["icon", "/gorsel/simge-32.png"], ["apple-touch-icon", "/gorsel/simge-180.png"]].forEach(function (s) {
+      var l = document.createElement("link"); l.rel = s[0]; l.href = s[1]; (document.head || html).appendChild(l); });
+  }
+
   var nav = document.createElement("nav");
   nav.id = "umut-modul-nav";
   nav.setAttribute("aria-label", "Modüller");
   var aktifA = null;
   // solda logo (ana sayfaya götürür); "Ana Sayfa" düğmesi de kalır
   var logo = document.createElement("a"); logo.className = "umut-logo"; logo.href = "/"; logo.setAttribute("aria-label", "TaiFA ana sayfa");
-  var li = document.createElement("img"); li.src = "/gorsel/logo-ad.png"; li.alt = "TaiFA"; li.width = 134; li.height = 34; logo.appendChild(li); nav.appendChild(logo);
+  var li = document.createElement("img"); li.src = "/gorsel/logo.png"; li.alt = "TaiFA"; li.width = 103; li.height = 34; logo.appendChild(li); nav.appendChild(logo);
   var bag = function (m) {
     var a = document.createElement("a");
     a.href = m[0];
