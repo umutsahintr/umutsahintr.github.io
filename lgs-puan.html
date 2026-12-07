@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGS Puan ve Yüzdelik Hesaplama 2026 - @umutsahin.tr</title>
+<meta name="description" content="Doğru ve yanlışlarını gir; 2026 LGS katsayılarıyla netini, puanını, yüzdelik dilimini ve 81 ilde bu puanla hangi liselere yerleşebileceğini gör.">
+<style>
+  :root{
+    --bg:#eef1f6; --surface:#ffffff; --surface-2:#f6f8fb; --border:#dbe1ea;
+    --text:#152036; --text-2:#5b6478; --text-mute:#8791a3;
+    --accent:#1e3a5f; --accent-ink:#ffffff; --accent-soft:#e6edf6;
+    --gold:#c68a1f; --gold-soft:#fbeecd; --good:#1c8a5a; --good-soft:#e2f5ec; --bad:#b42318; --bad-soft:#fdecea;
+    --shadow:0 1px 2px rgba(21,32,54,.06), 0 8px 24px -12px rgba(21,32,54,.18);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1420; --surface:#161d2c; --surface-2:#1c2437; --border:#2b3550;
+      --text:#e9edf6; --text-2:#aab3c8; --text-mute:#77809a;
+      --accent:#5b8fc7; --accent-ink:#0b1220; --accent-soft:#1d2c42;
+      --gold:#e0ad4e; --gold-soft:#3a2f16; --good:#4fd396; --good-soft:#123526; --bad:#ff8a80; --bad-soft:#3a1714;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1420; --surface:#161d2c; --surface-2:#1c2437; --border:#2b3550;
+    --text:#e9edf6; --text-2:#aab3c8; --text-mute:#77809a;
+    --accent:#5b8fc7; --accent-ink:#0b1220; --accent-soft:#1d2c42;
+    --gold:#e0ad4e; --gold-soft:#3a2f16; --good:#4fd396; --good-soft:#123526; --bad:#ff8a80; --bad-soft:#3a1714;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:clamp(24px,4.5vw,34px);line-height:1.2;margin:8px 0 6px;color:var(--text)}
+  .alt{color:var(--text-2);margin:0 0 20px}
+  .izgara{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+  @media (max-width:760px){.izgara{grid-template-columns:1fr}}
+  .kart{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+  .kart h2{font-size:18px;margin:0 0 12px}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:13px;color:var(--text-2);font-weight:700;text-align:center;padding:6px 4px;border-bottom:1px solid var(--border)}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:7px 4px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .ders{font-weight:700}
+  .ders small{display:block;font-weight:400;color:var(--text-mute);font-size:12px}
+  input[type=number]{width:64px;max-width:100%;padding:8px 6px;font:700 16px Arial,Helvetica,sans-serif;text-align:center;color:var(--text);background:var(--surface-2);border:1.5px solid var(--border);border-radius:9px;-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus{outline:none;border-color:var(--accent)}
+  @media (max-width:480px){input[type=number]{width:50px;padding:8px 2px} .kart{padding:14px 12px} td,th{padding-left:2px;padding-right:2px}}
+  input.hata{border-color:var(--bad);background:var(--bad-soft)}
+  .net{font-weight:700;color:var(--accent);min-width:48px;display:inline-block}
+  .bos{color:var(--text-mute)}
+  .uyari{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}
+  .dugmeler{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button{font:700 14px Arial,Helvetica,sans-serif;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid var(--accent);background:transparent;color:var(--accent)}
+  button.dolu{background:var(--accent);color:var(--accent-ink)}
+  .sonuc{position:sticky;top:12px}
+  .buyuk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .kutu{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px}
+  .kutu .e{font-size:13px;color:var(--text-2)}
+  .kutu .d{font-size:clamp(26px,6vw,34px);font-weight:700;line-height:1.15;color:var(--text);font-variant-numeric:tabular-nums}
+  .kutu.vurgu{background:var(--accent-soft);border-color:transparent}
+  .kutu.vurgu .d{color:var(--accent)}
+  .kutu.genis{grid-column:1/-1}
+  .serit{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--good) 0%,var(--gold) 50%,var(--bad) 100%);position:relative;margin:16px 0 6px;opacity:.85}
+  .imlec{position:absolute;top:-5px;width:4px;height:22px;border-radius:2px;background:var(--text);transform:translateX(-2px);transition:left .25s}
+  .serit-etk{display:flex;justify-content:space-between;font-size:12px;color:var(--text-mute)}
+  .not{font-size:13px;color:var(--text-2);margin:10px 0 0}
+  .sayac{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--text-2);font-size:13px}
+  .sayac b{color:var(--accent);font-variant-numeric:tabular-nums}
+  .katsayi td,.katsayi th{text-align:center}
+  details{margin-top:20px}
+  summary{cursor:pointer;font-weight:700}
+  .kaynak{font-size:13px;color:var(--text-2)}
+  .kaynak a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* Bu puanla hangi liseler? (2026-12-05) — satır zemini grubu gösterir: yeşil rahat, sarı sınırda, gül kurusu zor */
+  :root{--g-r:#F2FAF3;--g-r2:#E3F3E6;--g-s:#FFF9E3;--g-s2:#FFF0C7;--g-h:#FBF0F0;--g-h2:#F4DEDE;--g-u:#F8EAEA;--g-u2:#EFD3D3;--g-y:#F7F8FA;--g-y2:#E9ECF1;--g-ink:#2A3446}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--g-r:#16291f;--g-r2:#1d3a2a;--g-s:#2c2714;--g-s2:#3d3418;--g-h:#2e1c1f;--g-h2:#40262a;--g-u:#2a1a1c;--g-u2:#3a2326;--g-y:#1a2030;--g-y2:#242c40;--g-ink:#e9edf6}}
+  :root[data-theme="dark"]{--g-r:#16291f;--g-r2:#1d3a2a;--g-s:#2c2714;--g-s2:#3d3418;--g-h:#2e1c1f;--g-h2:#40262a;--g-u:#2a1a1c;--g-u2:#3a2326;--g-y:#1a2030;--g-y2:#242c40;--g-ink:#e9edf6}
+  .lfil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  @media (max-width:640px){.lfil{grid-template-columns:1fr 1fr}}
+  .lfil label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text-2);font-weight:700}
+  .lfil select,.lfil input{font:16px Arial,Helvetica,sans-serif;padding:8px;border:1.5px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text);width:100%;min-width:0}
+  .lfil input{font-weight:700}
+  .lbilgi{font-size:14px;color:var(--text-2);margin:0 0 10px}
+  .lgrp{border-radius:12px;margin-top:10px;overflow:hidden;border:1px solid var(--border)}
+  .lgrp>h3{margin:0;padding:9px 12px;font-size:15px;color:var(--g-ink);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .lgrp>h3 small{font-weight:400;color:var(--g-ink);opacity:.8}
+  .lgrp table td,.lgrp table th{color:var(--g-ink)}
+  .lgrp table th{background:transparent}
+  .lgrp table td{font-variant-numeric:tabular-nums}
+  .lg-r h3{background:var(--g-r2)} .lg-r td,.lg-r th{background:var(--g-r)}
+  .lg-s h3{background:var(--g-s2)} .lg-s td,.lg-s th{background:var(--g-s)}
+  .lg-h h3{background:var(--g-h2)} .lg-h td,.lg-h th{background:var(--g-h)}
+  .lg-u h3{background:var(--g-u2)} .lg-u td,.lg-u th{background:var(--g-u)}
+  .lg-y h3{background:var(--g-y2)} .lg-y td,.lg-y th{background:var(--g-y)}
+  .lok b{display:block;font-size:14.5px}
+  .lok small{display:block;font-size:12.5px;opacity:.75}
+  .lfark{font-weight:700}
+  .ldaha{display:block;margin:8px auto 10px;font-size:13px;padding:6px 14px}
+  details.luzak{margin-top:10px}
+  details.luzak>summary{padding:6px 2px}
+  @media (max-width:520px){.lgrp .lkont{display:none}}
+</style>
+</head>
+<body>
+<script src="/menu.js"></script>
+
+<main>
+  <h1>LGS Puan ve Yüzdelik Hesaplama</h1>
+  <p class="alt">Doğru ve yanlışlarını gir; 2026 LGS'ye göre netini, puanını ve yüzdelik dilimini gör. 3 yanlış 1 doğruyu götürür.</p>
+  <p class="sayac" id="sayac" hidden></p>
+
+  <div class="izgara">
+    <section class="kart" aria-labelledby="g-baslik">
+      <h2 id="g-baslik">Doğru ve yanlışların</h2>
+      <table>
+        <thead><tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Net</th></tr></thead>
+        <tbody id="satirlar"></tbody>
+      </table>
+      <div class="uyari" id="uyari" role="alert"></div>
+      <div class="dugmeler">
+        <button type="button" class="dolu" id="tam">Hepsi doğru</button>
+        <button type="button" id="temizle">Temizle</button>
+      </div>
+    </section>
+
+    <section class="kart sonuc" aria-labelledby="s-baslik" aria-live="polite">
+      <h2 id="s-baslik">Sonuç (2026 LGS'ye göre)</h2>
+      <div class="buyuk">
+        <div class="kutu"><div class="e">Toplam net</div><div class="d" id="o-net">0</div></div>
+        <div class="kutu vurgu"><div class="e">LGS puanı</div><div class="d" id="o-puan">–</div></div>
+        <div class="kutu vurgu genis"><div class="e">Yüzdelik dilim</div><div class="d" id="o-yuzde">–</div></div>
+        <div class="kutu genis"><div class="e">Türkiye sıralaması (yaklaşık, 994.358 aday)</div><div class="d" id="o-sira">–</div></div>
+      </div>
+      <div class="serit" aria-hidden="true"><div class="imlec" id="imlec" style="left:100%"></div></div>
+      <div class="serit-etk"><span>%0 · en iyi</span><span>%50</span><span>%100</span></div>
+      <p class="not" id="o-yorum"></p>
+    </section>
+  </div>
+
+  <section class="kart" style="margin-top:20px" aria-labelledby="l-baslik" id="liseler">
+    <h2 id="l-baslik">Bu puanla hangi liseler? (2026 taban puanlarına göre)</h2>
+    <div class="lfil">
+      <label>İl<select id="l-il"><option value="">Yükleniyor…</option></select></label>
+      <label>İlçe<select id="l-ilce"><option value="">Tüm ilçeler</option></select></label>
+      <label>Okul türü<select id="l-tur"><option value="">Tüm türler</option></select></label>
+      <label>Puanın<input type="number" inputmode="decimal" min="100" max="500" step="0.01" id="l-puan" placeholder="ör. 420"></label>
+    </div>
+    <p class="lbilgi" id="l-bilgi">Yukarıya doğru ve yanlışlarını gir ya da puanını doğrudan yaz; sonra ilini seç.</p>
+    <div id="l-liste"></div>
+    <p class="not">Yeşil: puanın 2026 tabanının rahatça üstünde. Sarı: sınırda, yıldan yıla değişebilir. Gül kurusu: zor, puanını biraz yükseltmen gerekir. Yalnız merkezî sınavla öğrenci alan liseler listededir; adrese dayalı (yerel) yerleştirme ile alan okullar burada yok. Liste 2026 tabanlarına göredir, fikir vermek içindir.</p>
+  </section>
+
+  <section class="kart" style="margin-top:20px" aria-labelledby="k-baslik">
+    <h2 id="k-baslik">2026 LGS'de 1 net kaç puan?</h2>
+    <table class="katsayi">
+      <thead><tr><th>Matematik</th><th>Türkçe</th><th>Fen</th><th>Din</th><th>İnkılap</th><th>İngilizce</th></tr></thead>
+      <tbody><tr><td>4,98</td><td>4,18</td><td>3,83</td><td>1,93</td><td>1,68</td><td>1,62</td></tr></tbody>
+    </table>
+    <p class="not">Hiç net yapmayan öğrenci yaklaşık 188 puan alır. 2026'da Matematik en zor test olduğu için matematik netinin değeri en yüksek oldu.</p>
+
+    <p class="not">Sonuç tahminidir; resmî puan yalnız MEB sonuç belgesinde yazar. 2027 LGS sonuçları farklı olabilir.</p>
+  </section>
+</main>
+
+<script>(function(){
+var LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],
+LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],
+DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],
+SR=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+function ag(l,o,n){var c=new Uint16Array(16),t=new Uint16Array(n),f=new Uint16Array(16),i,s=0;
+for(i=0;i<n;i++)c[l[o+i]]++;c[0]=0;for(i=0;i<16;i++){f[i]=s;s+=c[i]}
+for(i=0;i<n;i++)if(l[o+i])t[f[l[o+i]]++]=i;return{c:c,t:t}}
+function ac(s,n){var o=new Uint8Array(n),op=0,ip=0,bb=0,bn=0,son,tip,i,lt,dt,sy,u,d,j,e;
+function b(k){while(bn<k){bb|=s[ip++]<<bn;bn+=8}var v=bb&((1<<k)-1);bb>>>=k;bn-=k;return v}
+function al(h){var t=0,c=0,u=0;do{c=2*c+b(1);++u;t+=h.c[u];c-=h.c[u]}while(c>=0&&u<15);return h.t[t+c]}
+do{son=b(1);tip=b(2);
+if(tip===0){bb=0;bn=0;u=s[ip]|s[ip+1]<<8;ip+=4;o.set(s.subarray(ip,ip+u),op);op+=u;ip+=u}
+else{if(tip===1){var L=new Uint8Array(318);for(i=0;i<288;i++)L[i]=i<144?8:i<256?9:i<280?7:8;for(i=288;i<318;i++)L[i]=5;lt=ag(L,0,288);dt=ag(L,288,30)}
+else{var hl=b(5)+257,hd=b(5)+1,hc=b(4)+4,cl=new Uint8Array(19);for(i=0;i<hc;i++)cl[SR[i]]=b(3);
+var ch=ag(cl,0,19),K=new Uint8Array(hl+hd),n2=0,on,tk;
+while(n2<hl+hd){sy=al(ch);if(sy<16)K[n2++]=sy;else{on=0;if(sy===16){on=K[n2-1];tk=3+b(2)}else if(sy===17)tk=3+b(3);else tk=11+b(7);while(tk--)K[n2++]=on}}
+lt=ag(K,0,hl);dt=ag(K,hl,hd)}
+for(;;){sy=al(lt);if(sy<256)o[op++]=sy;else if(sy===256)break;else{sy-=257;u=LB[sy]+b(LE[sy]);d=al(dt);d=DB[d]+b(DE[d]);for(j=op-d,e=op+u;op<e;)o[op++]=o[j++]}}}
+}while(!son);return o}
+function coz(p){var z=atob(p),n=z.length,a=new Uint8Array(n),i,x;for(i=0;i<n;i++)a[i]=z.charCodeAt(i);
+x=a[0]|a[1]<<8|a[2]<<16|a[3]<<24;var uz=(a[4]|a[5]<<8|a[6]<<16|a[7]<<24)>>>0;
+for(i=8;i<n;i++){x^=x<<13;x^=x>>>17;x^=x<<5;a[i]^=x&255}
+return new TextDecoder("utf-8").decode(ac(a.subarray(8),uz))}
+window._tfk=function(p){var k=coz(p);if(typeof document==="undefined")return k;var s=document.createElement("script");s.text=k;(document.head||document.documentElement).appendChild(s);s.parentNode.removeChild(s)};
+})();_tfk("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")</script>
+</body>
+</html>
