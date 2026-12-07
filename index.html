@@ -3,51 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ölçme ve Değerlendirme Araçları - @umutsahin.tr</title>
-<meta name="description" content="Ücretsiz ölçme ve değerlendirme araçları: deneme karnesi analizi, LGS puan ve yüzdelik hesaplama, Bağlam Gücü antrenmanı, Rengimi Belli Ediyorum.">
+<title>TaiFA · Ölçme ve Değerlendirme Araçları</title>
+<meta name="description" content="Ücretsiz ölçme ve değerlendirme araçları: deneme karnesi analizi, LGS ve YKS puan hesaplama, konu dağılımları, Bağlam Gücü antrenmanı, Rengimi Belli Ediyorum.">
+<link rel="icon" href="gorsel/tai-merhaba.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--lacivert:#13294B;--lacivert2:#1E3F73;--zemin:#F4F2EE;--kart:#fff;--cizgi:#E6E1D8;--soluk:#5E6B7B;--ink:#13223A}
+  /* 2026-12-08: TaiFA kimliği (konsept: belgeler/kimlik/). Renkler: turuncu #FF7A00, mavi #0D47A1, koyu #1F2937, açık #F2F4F7.
+     Önceki (fotoğraflı lacivert) sürüm: _eski/index_2026-12-08_taifa_tasarim_oncesi.html */
+  :root{--turuncu:#FF7A00;--mavi:#0D47A1;--koyu:#1F2937;--acik:#F2F4F7;--kart:#fff;--cizgi:#E5E7EB;--soluk:#5B6472;--ink:#1F2937}
   *{box-sizing:border-box}
-  html{background:var(--lacivert)}
-  body{margin:0;min-height:100vh;background:transparent;color:var(--ink);font:500 16px/1.5 "Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  /* arka plan: Umut Şahin fotoğrafı, ekranı kaplar, silik (lacivert örtü) — telefon ve bilgisayar; position:fixed iOS'ta da çalışır */
-  .arka{position:fixed;inset:0;z-index:-2;background:url(umut_arka.jpg) center 30%/cover no-repeat}
-  .arka::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,41,75,.80) 0%,rgba(19,41,75,.86) 45%,rgba(14,30,56,.93) 100%)}
-  /* yatay ekran (bilgisayar): fotoğrafın tamamı sağda, sol taraf koyu lacivertle birleşir; yüz kartların sağında görünür */
-  @media(min-aspect-ratio:1/1){.arka{background-color:#13294B;background-size:auto 100%;background-position:right center}.arka::after{background:linear-gradient(90deg,#13294B 0,#13294B calc(100% - 77vh),rgba(19,41,75,.78) calc(100% - 77vh + 34vh),rgba(19,41,75,.58) 100%)}}
-  header{position:relative;color:#fff;padding:60px 20px 40px;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.25)}
-  .rozet{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;margin-bottom:14px}
-  header h1{position:relative;margin:0;font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.3px}
-  header p{position:relative;margin:12px auto 0;max-width:520px;color:rgba(255,255,255,.78);font-size:16.5px}
-  main{position:relative;max-width:880px;margin:0 auto 26px;padding:0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  @media(max-width:680px){main{grid-template-columns:1fr;gap:10px}}
-  a.kart{position:relative;display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--rs);border:1px solid color-mix(in srgb,var(--r) 22%,var(--rs));border-radius:16px;padding:14px 18px;box-shadow:0 1px 2px rgba(19,34,58,.05),0 10px 28px -14px rgba(19,34,58,.22);transition:transform .15s,box-shadow .15s,border-color .15s}
-  a.kart:hover,a.kart:focus-visible{transform:translateY(-3px);border-color:var(--r);box-shadow:0 2px 4px rgba(19,34,58,.06),0 18px 36px -16px rgba(19,34,58,.32);outline:none}
-  .ikon{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--r)}
-  .ikon svg{width:23px;height:23px}
+  html{background:var(--acik)}
+  body{margin:0;min-height:100vh;background:radial-gradient(1200px 520px at 15% 0,#E6ECF7 0,rgba(230,236,247,0) 70%),var(--acik);color:var(--ink);font:500 16px/1.5 "Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  /* Üst bölüm: solda Tai, sağda logo + karşılama */
+  .kahraman{max-width:980px;margin:0 auto;padding:26px 16px 8px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px;align-items:center}
+  .tai{position:relative;display:flex;justify-content:center}
+  .tai img{width:100%;max-width:340px;height:auto;display:block;filter:drop-shadow(0 18px 26px rgba(31,41,55,.14))}
+  .sag{min-width:0}
+  .rozet{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--turuncu);background:#FFF1E5;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+  .logo{display:block;width:100%;max-width:430px;height:auto;margin:0 0 6px}
+  h1{margin:10px 0 0;font-size:clamp(24px,3.6vw,32px);line-height:1.2;letter-spacing:-.3px;color:var(--koyu);font-weight:800}
+  h1 span{color:var(--turuncu)}
+  .balon{display:flex;gap:14px;align-items:flex-start;margin-top:18px;background:var(--kart);border:1px solid var(--cizgi);border-radius:20px;padding:14px 16px;box-shadow:0 12px 30px -18px rgba(31,41,55,.30)}
+  .balon img{flex:none;width:64px;height:64px;border-radius:50%;background:#EEF2F8;object-fit:cover}
+  .balon b{display:block;color:var(--mavi);font-size:18px;font-weight:800}
+  .balon p{margin:2px 0 0;color:#374151;font-size:14.5px;line-height:1.5}
+  .balon p strong{color:var(--turuncu)}
+  @media(max-width:760px){.kahraman{grid-template-columns:1fr;gap:6px;padding-top:14px;text-align:center}.tai img{max-width:210px}.logo{margin:0 auto 4px;max-width:330px}.balon{text-align:left}}
+  /* LGS / YKS seçimi: tıklanan sınavın araçları altında açılır */
+  .secim{max-width:980px;margin:18px auto 22px;padding:0 16px}
+  .sec-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  button.sec{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;color:var(--koyu);background:var(--kart);border:2px solid var(--cizgi);border-radius:20px;padding:16px 12px;box-shadow:0 10px 26px -18px rgba(31,41,55,.35);transition:border-color .15s,transform .15s,background .15s}
+  button.sec b{font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:.5px;line-height:1.1;color:var(--mavi)}
+  button.sec span{font-size:13.5px;color:var(--soluk);font-weight:600}
+  button.sec b::after{content:" ▾";font-size:.6em;vertical-align:middle;color:var(--turuncu)}
+  button.sec[aria-expanded=true] b::after{content:" ▴"}
+  button.sec:hover{transform:translateY(-2px);border-color:var(--turuncu)}
+  button.sec[aria-expanded=true]{background:var(--mavi);border-color:var(--mavi)}
+  button.sec[aria-expanded=true] b,button.sec[aria-expanded=true] span{color:#fff}
+  button.sec[aria-expanded=true] b::after{color:#FFB066}
+  .grup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+  .grup[hidden]{display:none}
+  .ortak-baslik{max-width:980px;margin:0 auto 10px;padding:0 16px;color:var(--koyu);font-size:16px;font-weight:800;letter-spacing:.2px}
+  main{max-width:980px;margin:0 auto 30px;padding:0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(max-width:760px){.grup,main{grid-template-columns:1fr;gap:10px}button.sec{padding:13px 8px}}
+  /* Araç kartları: solda Tai'nin pozu, renk şeridi kartın üstünde */
+  a.kart{position:relative;display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--kart);border:1px solid var(--cizgi);border-top:4px solid var(--r);border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px rgba(31,41,55,.05),0 12px 28px -18px rgba(31,41,55,.30);transition:transform .15s,box-shadow .15s,border-color .15s}
+  a.kart:hover,a.kart:focus-visible{transform:translateY(-3px);border-color:var(--r);box-shadow:0 2px 4px rgba(31,41,55,.06),0 18px 36px -16px rgba(31,41,55,.34);outline:none}
+  .poz{flex:none;width:68px;height:68px;border-radius:50%;background:#EEF2F8;overflow:hidden}
+  .poz img{width:100%;height:100%;object-fit:cover;display:block}
   .metin{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .metin b{font-size:17.5px;line-height:1.25;font-weight:800;letter-spacing:-.2px}
-  .metin span{color:#3F4B5C;font-size:13.5px;font-weight:600;line-height:1.4}
+  .metin b{font-size:17px;line-height:1.25;font-weight:800;letter-spacing:-.2px;color:var(--koyu)}
+  .metin span{color:#4B5563;font-size:13.5px;font-weight:600;line-height:1.4}
   .metin em{margin-top:3px;font-style:normal;font-weight:800;font-size:13.5px;color:var(--r);display:inline-flex;align-items:center;gap:6px}
   .metin em i{font-style:normal;transition:transform .15s}
   a.kart:hover .metin em i{transform:translateX(4px)}
-  .metin span.yeni{align-self:flex-start;order:-1;margin-bottom:2px;font-size:10.5px;font-weight:800;letter-spacing:.5px;line-height:1.5;color:var(--r);background:#fff;padding:1px 8px;border-radius:999px}
-  footer{text-align:center;padding:18px 16px 40px;color:rgba(255,255,255,.75);font-size:14px}
-  footer a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
-  @media(max-width:600px){header{padding:40px 16px 28px}a.kart{padding:13px 14px}}
+  .metin span.yeni{align-self:flex-start;order:-1;margin-bottom:2px;font-size:10.5px;font-weight:800;letter-spacing:.5px;line-height:1.5;color:#fff;background:var(--turuncu);padding:1px 8px;border-radius:999px}
+  .grup a.kart{flex-direction:column;align-items:flex-start;text-align:left}
+  @media(max-width:760px){.grup a.kart{flex-direction:row;align-items:center}}
   /* Sınav geri sayım şeritleri: en yakın üstte, biten kalkar */
-  .ss-wrap{position:relative;max-width:880px;margin:0 auto 22px;padding:0 16px}
-  .ss-baslik{margin:0 0 10px;color:#fff;font-size:15px;font-weight:700;letter-spacing:.3px}
+  .ss-wrap{max-width:980px;margin:0 auto 22px;padding:0 16px}
+  .ss-baslik{margin:0 0 10px;color:var(--koyu);font-size:15px;font-weight:800;letter-spacing:.3px}
   .ss-liste{display:flex;flex-direction:column;gap:10px}
-  .ss-ana{font-size:18px!important;margin-bottom:14px!important}
+  .ss-ana{font-size:18px!important;margin-bottom:14px!important;display:flex;align-items:center;gap:10px}
+  .ss-ana img{width:40px;height:40px;border-radius:50%;background:#EEF2F8}
   .ss-bolum{margin:0 0 20px}
   .ss-serit[hidden]{display:none}
-  .ss-daha{display:block;width:100%;margin-top:10px;padding:11px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);color:#fff;font:700 14.5px "Plus Jakarta Sans",Arial,sans-serif;cursor:pointer}
-  .ss-daha:hover{background:rgba(255,255,255,.16)}
-  .ss-bolum h3.ss-baslik{font-size:14px;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:6px}
-  .ss-serit{display:flex;align-items:center;gap:16px;background:var(--kart);border:1px solid var(--cizgi);border-left:5px solid var(--r);border-radius:14px;padding:13px 16px;box-shadow:0 1px 2px rgba(19,34,58,.05),0 10px 28px -18px rgba(19,34,58,.25)}
+  .ss-daha{display:block;width:100%;margin-top:10px;padding:11px;border-radius:12px;border:1.5px solid var(--mavi);background:#fff;color:var(--mavi);font:700 14.5px "Plus Jakarta Sans",Arial,sans-serif;cursor:pointer}
+  .ss-daha:hover{background:#EAF0FA}
+  .ss-bolum h3.ss-baslik{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--soluk);border-bottom:2px solid var(--cizgi);padding-bottom:6px}
+  .ss-serit{display:flex;align-items:center;gap:16px;background:var(--kart);border:1px solid var(--cizgi);border-left:5px solid var(--r);border-radius:14px;padding:13px 16px;box-shadow:0 1px 2px rgba(31,41,55,.05),0 10px 28px -18px rgba(31,41,55,.25)}
   .ss-sol{flex:1;min-width:0}
   .ss-ust{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .ss-rozet{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--r);background:var(--rs);padding:2px 9px;border-radius:999px}
@@ -61,81 +86,77 @@
   .ss-sayac{display:flex;gap:10px}
   .ss-birim{text-align:center;min-width:34px}
   .ss-birim b{display:block;font-size:21px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
-  .ss-birim:first-child b{color:var(--r)}
+  .ss-birim:first-child b{color:var(--turuncu)}
   .ss-birim span{font-size:10px;color:var(--soluk);text-transform:uppercase;letter-spacing:.5px}
   .ss-durum{font-weight:700;color:#15803D;white-space:nowrap}
   @media(max-width:680px){.ss-serit{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px}.ss-sag{justify-content:space-between}}
-  /* LGS / YKS seçimi (2026-12-07): sayacın üstünde iki büyük düğme; tıklanan sınavın araçları altında açılır */
-  .secim{position:relative;max-width:880px;margin:0 auto 22px;padding:0 16px}
-  .sec-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  button.sec{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.55);border-radius:18px;padding:18px 12px;transition:background .15s,border-color .15s,transform .15s}
-  button.sec b{font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:.5px;line-height:1.1}
-  button.sec span{font-size:13.5px;color:rgba(255,255,255,.8);font-weight:600}
-  button.sec b::after{content:" ▾";font-size:.6em;vertical-align:middle}
-  button.sec[aria-expanded=true] b::after{content:" ▴"}
-  button.sec:hover{transform:translateY(-2px);border-color:#fff}
-  button.sec[aria-expanded=true]{background:#fff;color:var(--r);border-color:#fff}
-  button.sec[aria-expanded=true] span{color:var(--soluk)}
-  .grup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-  .grup[hidden]{display:none}
-  .ortak-baslik{position:relative;max-width:880px;margin:0 auto 10px;padding:0 16px;color:#fff;font-size:15px;font-weight:700;letter-spacing:.3px}
-  @media(max-width:680px){.grup{grid-template-columns:1fr;gap:10px}button.sec{padding:14px 8px}}
+  footer{background:var(--koyu);color:rgba(255,255,255,.78);text-align:center;padding:22px 16px 30px;font-size:14px;border-top:4px solid var(--turuncu)}
+  footer .ad{display:block;margin-bottom:6px;font-size:20px;font-weight:800;letter-spacing:.3px;color:#fff}
+  footer .ad i{font-style:normal;color:var(--turuncu)}
+  footer a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--turuncu)}
 </style>
 </head>
 <body>
-<div class="arka" aria-hidden="true"></div>
-<header>
-  <div class="rozet">Ücretsiz · kayıt yok</div>
-  <h1>Ölçme ve Değerlendirme Araçları</h1>
-  <p>Öğrenciler, veliler ve öğretmenler için deneme, puan ve okuma araçları.</p>
-</header>
+<section class="kahraman">
+  <div class="tai"><img src="gorsel/tai.png" alt="TaiFA maskotu Tai" width="535" height="615"></div>
+  <div class="sag">
+    <div class="rozet">Ücretsiz · kayıt yok</div>
+    <img class="logo" src="gorsel/logo-yazi.png" alt="TaiFA" width="635" height="206">
+    <h1>Ölçme ve Değerlendirme <span>Araçları</span></h1>
+    <div class="balon">
+      <img src="gorsel/tai-merhaba.png" alt="" width="160" height="158">
+      <div><b>Merhaba! Ben Tai.</b>
+      <p>Deneme karneni okurum, eksik konularını bulurum, puanını hesaplarım. <strong>Hangi sınava hazırlanıyorsun?</strong></p></div>
+    </div>
+  </div>
+</section>
 <section class="secim" aria-label="Sınav seç">
   <div class="sec-dugmeler">
-    <button type="button" class="sec" data-g="lgs" aria-expanded="false" style="--r:#1D4ED8"><b>LGS</b><span>8. sınıf · liseye geçiş</span></button>
-    <button type="button" class="sec" data-g="yks" aria-expanded="false" style="--r:#0F766E"><b>YKS</b><span>11–12. sınıf ve mezun · üniversite</span></button>
+    <button type="button" class="sec" data-g="lgs" aria-expanded="false"><b>LGS</b><span>8. sınıf · liseye geçiş</span></button>
+    <button type="button" class="sec" data-g="yks" aria-expanded="false"><b>YKS</b><span>11–12. sınıf ve mezun · üniversite</span></button>
   </div>
   <div class="grup" id="g-lgs" hidden>
-  <a class="kart" href="lgs-puan.html" style="--r:#1D4ED8;--rs:#E7EEFD">
-    <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 5l9 5-9 5z"/><path d="M7 12v4c0 1.2 2.2 3 5 3s5-1.8 5-3v-4"/><path d="M21 10v5"/></svg></div>
+  <a class="kart" href="lgs-puan.html" style="--r:#0D47A1">
+    <div class="poz" aria-hidden="true"><img src="gorsel/tai-secim.png" alt="" loading="lazy"></div>
     <div class="metin"><b>LGS Puan ve Yüzdelik</b><span>Doğru ve yanlışlarını gir; puanını, yüzdelik dilimini ve ilindeki hangi liselere yerleşebileceğini gör.</span><em>Aç <i>→</i></em></div>
   </a>
-  <a class="kart" href="lgs-konu-dagilimi.html" style="--r:#B45309;--rs:#FBF0E1">
-    <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+  <a class="kart" href="lgs-konu-dagilimi.html" style="--r:#FF7A00">
+    <div class="poz" aria-hidden="true"><img src="gorsel/tai-planlayalim.png" alt="" loading="lazy"></div>
     <div class="metin"><span class="yeni">YENİ</span><b>LGS Konu Dağılımı</b><span>2018–2026 LGS’de her dersten, ünite ve konudan yıl yıl kaç soru çıktı.</span><em>Aç <i>→</i></em></div>
   </a>
-  <a class="kart" href="karnemi-analiz-et.html?sinav=lgs" style="--r:#C2410C;--rs:#FDEEE4">
-    <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17v-3M12 17v-6M15 17v-2"/></svg></div>
+  <a class="kart" href="karnemi-analiz-et.html?sinav=lgs" style="--r:#0D47A1">
+    <div class="poz" aria-hidden="true"><img src="gorsel/tai-analiz.png" alt="" loading="lazy"></div>
     <div class="metin"><b>Karnemi Analiz Et</b><span>Deneme karneni yükle: eksik konuların, öncelikli konuların ve haftalık çalışma planın.</span><em>Aç <i>→</i></em></div>
   </a>
   </div>
   <div class="grup" id="g-yks" hidden>
-  <a class="kart" href="yks-puan.html" style="--r:#0F766E;--rs:#E2F4F1">
-    <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+  <a class="kart" href="yks-puan.html" style="--r:#0D47A1">
+    <div class="poz" aria-hidden="true"><img src="gorsel/tai-secim.png" alt="" loading="lazy"></div>
     <div class="metin"><span class="yeni">YENİ</span><b>YKS Puan ve Sıra</b><span>Netlerini ve diploma notunu gir; 2026 YKS puanını, başarı sıranı ve bu sırayla yerleşebileceğin programları gör.</span><em>Aç <i>→</i></em></div>
   </a>
-  <a class="kart" href="yks-konu-dagilimi.html" style="--r:#BE185D;--rs:#FCE7F1">
-    <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+  <a class="kart" href="yks-konu-dagilimi.html" style="--r:#FF7A00">
+    <div class="poz" aria-hidden="true"><img src="gorsel/tai-planlayalim.png" alt="" loading="lazy"></div>
     <div class="metin"><span class="yeni">YENİ</span><b>YKS Konu Dağılımı</b><span>TYT ve AYT (sayısal, eşit ağırlık, sözel): 2018–2026 YKS’de her konudan yıl yıl kaç soru çıktı.</span><em>Aç <i>→</i></em></div>
   </a>
-  <a class="kart" href="karnemi-analiz-et.html?sinav=yks" style="--r:#C2410C;--rs:#FDEEE4">
-    <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17v-3M12 17v-6M15 17v-2"/></svg></div>
+  <a class="kart" href="karnemi-analiz-et.html?sinav=yks" style="--r:#0D47A1">
+    <div class="poz" aria-hidden="true"><img src="gorsel/tai-analiz.png" alt="" loading="lazy"></div>
     <div class="metin"><b>Karnemi Analiz Et</b><span>Deneme karneni yükle: eksik konuların, öncelikli konuların ve haftalık çalışma planın.</span><em>Aç <i>→</i></em></div>
   </a>
   </div>
 </section>
 <h2 class="ortak-baslik">Herkes için</h2>
 <main>
-  <a class="kart" href="baglam-gucu.html" style="--r:#4338CA;--rs:#ECEBFC">
-    <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg></div>
+  <a class="kart" href="baglam-gucu.html" style="--r:#FF7A00">
+    <div class="poz" aria-hidden="true"><img src="gorsel/tai-basarabilirsin.png" alt="" loading="lazy"></div>
     <div class="metin"><b>Bağlam Gücü</b><span>Uzun metinli sorular için dikkat, anlayarak okuma, süre ve grafik-tablo yorumlama antrenmanı.</span><em>Aç <i>→</i></em></div>
   </a>
-  <a class="kart" href="renk/" style="--r:#15803D;--rs:#E5F5EA">
-    <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></div>
+  <a class="kart" href="renk/" style="--r:#0D47A1">
+    <div class="poz" aria-hidden="true"><img src="gorsel/tai-yanindayim.png" alt="" loading="lazy"></div>
     <div class="metin"><b>Rengimi Belli Ediyorum</b><span>Kendini tanıma testi: sorulara cevap ver, baskın rengini öğren.</span><em>Aç <i>→</i></em></div>
   </a>
 </main>
 <section class="ss-wrap" aria-label="Sınavlara kalan süre">
-  <h2 class="ss-baslik ss-ana">Sınavlara kalan süre</h2>
+  <h2 class="ss-baslik ss-ana"><img src="gorsel/tai-planlayalim.png" alt="" width="40" height="40" loading="lazy">Sınavlara kalan süre</h2>
   <div class="ss-bolum" id="b-merkez"><h3 class="ss-baslik">Merkezî sınavlar</h3><div class="ss-liste"></div></div>
   <div class="ss-bolum" id="b-lgs"><h3 class="ss-baslik">LGS deneme sınavları</h3><div class="ss-liste"></div></div>
   <div class="ss-bolum" id="b-yks"><h3 class="ss-baslik">YKS deneme sınavları</h3><div class="ss-liste"></div></div>
@@ -167,7 +188,7 @@ for(i=8;i<n;i++){x^=x<<13;x^=x>>>17;x^=x<<5;a[i]^=x&255}
 return new TextDecoder("utf-8").decode(ac(a.subarray(8),uz))}
 window._tfk=function(p){var k=coz(p);if(typeof document==="undefined")return k;var s=document.createElement("script");s.text=k;(document.head||document.documentElement).appendChild(s);s.parentNode.removeChild(s)};
 })();_tfk("woc7tiYCAAC+heGJJrA9NIfoZL2X3sJ7F1JsnSctMtXbnFO060yguI5xiXJmOEQItqPJ+3A9k5xXXfuEohVAdI+PgXZFvNf5y69KptX7DlvbfVXmu/sfh5XITDiVEIlmRubZhdBi6acJdIVHINM5ZcSjuG9AYOryhsYoZEeH2rZsv1ogfCdmwH2nVM/gvLLpywV13XYayLRdoV6Ia/kAqhlZtkqgp/4NYDO2snPy3bND5B8LH3ZCivg0FV0BZISO2TFI8J4Dj1ubQA4NRjv4/7t9vq0seuqdozegOy8/7P6DJZb+Dia6fjEFJHNYCWjyPbQ6ysAhotpAIXN20JVdT6imfYNIAlVxtveV4TJ2x8ql1haZXeR98DiPVEbis4wbE3z8LJOPzBbQlKvBVXtQn473xMVg448PW1aYlAsDcs7/lU7pY53vsK1nQr6o9tWRyBcUrOQksUdpMmvo5eBolWndw1C+j6TnUzgO+kLZsfBkn+Im")</script>
-<footer>Bu araçlar tamamen ücretsizdir. Gelişmeleri takip etmek için <a href="https://www.instagram.com/umutsahin.tr" rel="noopener">@umutsahin.tr</a></footer>
+<footer><span class="ad">Tai<i>FA</i></span>Bu araçlar tamamen ücretsizdir. Gelişmeleri takip etmek için <a href="https://www.instagram.com/umutsahin.tr" rel="noopener">@umutsahin.tr</a></footer>
 <script>_tfk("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")</script>
 </body>
 </html>
