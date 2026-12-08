@@ -77,7 +77,6 @@
   .metin em{margin-top:3px;font-style:normal;font-weight:800;font-size:16px;color:var(--r);display:inline-flex;align-items:center;gap:6px}
   .metin em i{font-style:normal;transition:transform .15s}
   a.kart:hover .metin em i{transform:translateX(4px)}
-  .metin span.yeni{align-self:flex-start;order:-1;margin-bottom:2px;font-size:12.5px;font-weight:800;letter-spacing:.5px;line-height:1.5;color:#fff;background:var(--turuncu);padding:1px 8px;border-radius:999px}
   .grup a.kart{flex-direction:column;align-items:flex-start;text-align:left}
   @media(max-width:760px){.grup a.kart{flex-direction:row;align-items:center}}
   /* Sınav geri sayım şeritleri: en yakın üstte, biten kalkar */
@@ -110,6 +109,13 @@
   .ss-durum{font-weight:700;color:#15803D;white-space:nowrap}
   @media(max-width:680px){.ss-serit{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px}.ss-sag{justify-content:space-between}}
   footer{background:var(--koyu);color:rgba(255,255,255,.78);text-align:center;padding:22px 16px 30px;font-size:14px;border-top:4px solid var(--turuncu)}
+  /* 2026-12-08: sınav sayacında ve altta yazı en az 16 px (rozetler 14 px). Logonun altındaki slogan tek satıra sığsın diye telefonda küçük kalır. Önceki: _eski/index_2026-12-08_hizli_duzeltme_oncesi.html */
+  .ss-baslik,.ss-bolum h3.ss-baslik,.ss-acik,.ss-daha,footer{font-size:16px}
+  .ss-bolum h3.ss-baslik{letter-spacing:.4px}
+  .ss-rozet{font-size:14px;letter-spacing:.4px}
+  .ss-birim span{font-size:16px;text-transform:none;letter-spacing:0}
+  .ss-birim{min-width:40px}
+  .metin span{font-size:clamp(16px,1.9vw,16.5px)}
   footer .ad{display:block;margin-bottom:6px;font-size:20px;font-weight:800;letter-spacing:.3px;color:#fff}
   footer .ad i{font-style:normal;color:var(--turuncu)}
   footer a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--turuncu)}
@@ -142,7 +148,7 @@
   </a>
   <a class="kart" href="lgs-konu-dagilimi.html" style="--r:#FF7A00">
     <div class="poz" aria-hidden="true"><img src="gorsel/tai-planlayalim.png" alt="" loading="lazy"></div>
-    <div class="metin"><span class="yeni">YENİ</span><b>LGS Konu Dağılımı</b><span>2018–2026 LGS’de her dersten, ünite ve konudan yıl yıl kaç soru çıktı.</span><em>Aç <i>→</i></em></div>
+    <div class="metin"><b>LGS Konu Dağılımı</b><span>2018–2026 LGS’de her dersten, ünite ve konudan yıl yıl kaç soru çıktı.</span><em>Aç <i>→</i></em></div>
   </a>
   <a class="kart" href="karnemi-analiz-et.html?sinav=lgs" style="--r:#0D47A1">
     <div class="poz" aria-hidden="true"><img src="gorsel/tai-analiz.png" alt="" loading="lazy"></div>
@@ -152,11 +158,11 @@
   <div class="grup" id="g-yks" hidden>
   <a class="kart" href="yks-puan.html" style="--r:#0D47A1">
     <div class="poz" aria-hidden="true"><img src="gorsel/tai-secim.png" alt="" loading="lazy"></div>
-    <div class="metin"><span class="yeni">YENİ</span><b>YKS Puan ve Sıra</b><span>Netlerini ve diploma notunu gir; 2026 YKS puanını, başarı sıranı ve bu sırayla yerleşebileceğin programları gör.</span><em>Aç <i>→</i></em></div>
+    <div class="metin"><b>YKS Puan ve Sıra</b><span>Netlerini ve diploma notunu gir; 2026 YKS puanını, başarı sıranı ve bu sırayla yerleşebileceğin programları gör.</span><em>Aç <i>→</i></em></div>
   </a>
   <a class="kart" href="yks-konu-dagilimi.html" style="--r:#FF7A00">
     <div class="poz" aria-hidden="true"><img src="gorsel/tai-planlayalim.png" alt="" loading="lazy"></div>
-    <div class="metin"><span class="yeni">YENİ</span><b>YKS Konu Dağılımı</b><span>TYT ve AYT (sayısal, eşit ağırlık, sözel): 2018–2026 YKS’de her konudan yıl yıl kaç soru çıktı.</span><em>Aç <i>→</i></em></div>
+    <div class="metin"><b>YKS Konu Dağılımı</b><span>TYT ve AYT (sayısal, eşit ağırlık, sözel): 2018–2026 YKS’de her konudan yıl yıl kaç soru çıktı.</span><em>Aç <i>→</i></em></div>
   </a>
   <a class="kart" href="karnemi-analiz-et.html?sinav=yks" style="--r:#0D47A1">
     <div class="poz" aria-hidden="true"><img src="gorsel/tai-analiz.png" alt="" loading="lazy"></div>
@@ -168,11 +174,11 @@
 <main>
   <a class="kart" href="baglam-gucu.html" style="--r:#FF7A00">
     <div class="poz" aria-hidden="true"><img src="gorsel/tai-basarabilirsin.png" alt="" loading="lazy"></div>
-    <div class="metin"><b>Bağlam Gücü</b><span>Uzun metinli sorular için dikkat, anlayarak okuma, süre ve grafik-tablo yorumlama antrenmanı.</span><em>Aç <i>→</i></em></div>
+    <div class="metin"><b>Okuma Antrenmanı</b><span>Uzun metinli sorular için dikkat, anlayarak okuma, süre ve grafik-tablo yorumlama antrenmanı.</span><em>Aç <i>→</i></em></div>
   </a>
   <a class="kart" href="renk/" style="--r:#0D47A1">
     <div class="poz" aria-hidden="true"><img src="gorsel/tai-yanindayim.png" alt="" loading="lazy"></div>
-    <div class="metin"><b>Rengimi Belli Ediyorum</b><span>Kendini tanıma testi: sorulara cevap ver, baskın rengini öğren.</span><em>Aç <i>→</i></em></div>
+    <div class="metin"><b>Rengini Bul</b><span>Kendini tanıma etkinliği: sorulara cevap ver, baskın rengini öğren.</span><em>Aç <i>→</i></em></div>
   </a>
 </main>
 <section class="ss-wrap" aria-label="Sınavlara kalan süre">

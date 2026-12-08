@@ -19,8 +19,8 @@
       ["/yks-puan.html", "YKS Puan ve Sıra"],  // 2026-12-06: Karnemi Analiz Et içinden ayrı modül yapıldı
       ["/yks-konu-dagilimi.html", "YKS Konu Dağılımı"],  // 2026-12-07 (TYT, SAY, EA, SÖZ, DİL)
       ["/karnemi-analiz-et.html?sinav=yks", "Karnemi Analiz Et"] ] },
-    ["/baglam-gucu.html", "Okuma Antrenmanı"],  // sayfanın başlığı "Bağlam Gücü" (kullanıcı kararı 2026-12-08)
-    ["/renk/", "Rengini Bul"]  // sayfanın başlığı "Rengimi Belli Ediyorum" (kullanıcı kararı 2026-12-08)
+    ["/baglam-gucu.html", "Okuma Antrenmanı"],  // 2026-12-08: sayfa, kart ve arama başlığı da bu adı taşır (kullanıcı kararı: her aracın tek adı)
+    ["/renk/", "Rengini Bul"]  // 2026-12-08: sayfa, kart ve arama başlığı da bu adı taşır
   ];
   var yol = location.pathname.replace(/index\.html$/, "");
   var html = document.documentElement;
@@ -89,7 +89,7 @@
     ".tai-bas h1{margin:0;padding:0;font:800 clamp(21px,3.6vw,30px)/1.2 " + YT + ";letter-spacing:-.3px;color:inherit;text-transform:none}" +
     ".tai-bas h1 span{color:" + T + "}" +
     ".tai-bas p{margin:4px 0 0;font:500 16px/1.5 " + YT + ";color:inherit;opacity:.78}" +
-    "@media(max-width:560px){.tai-bas{gap:12px;padding:12px 14px;border-radius:16px}.tai-bas>img{width:58px;height:58px}.tai-bas p{font-size:15.5px}}" +
+    "@media(max-width:560px){.tai-bas{gap:12px;padding:12px 14px;border-radius:16px}.tai-bas>img{width:58px;height:58px}.tai-bas p{font-size:16px}}" +
     "@media print{.tai-bas>img{display:none}}";
   (document.head || html).appendChild(stil2);
 
