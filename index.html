@@ -50,9 +50,10 @@
   /* LGS / YKS seçimi: tıklanan sınavın araçları altında açılır */
   .secim{max-width:980px;margin:18px auto 22px;padding:0 16px}
   .sec-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  button.sec{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;color:var(--koyu);background:var(--kart);border:2px solid var(--cizgi);border-radius:20px;padding:16px 12px;box-shadow:0 10px 26px -18px rgba(31,41,55,.35);transition:border-color .15s,transform .15s,background .15s}
-  button.sec b{font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:.5px;line-height:1.1;color:var(--mavi)}
-  button.sec span{font-size:13.5px;color:var(--soluk);font-weight:600}
+  button.sec{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:inherit;color:var(--koyu);background:var(--kart);border:2px solid var(--cizgi);border-radius:20px;padding:20px 14px 18px;box-shadow:0 10px 26px -18px rgba(31,41,55,.35);transition:border-color .15s,transform .15s,background .15s}
+  button.sec b{font-size:clamp(38px,7.4vw,52px);font-weight:800;letter-spacing:.5px;line-height:1.1;color:var(--mavi)}
+  button.sec span{font-size:clamp(17px,2.5vw,22px);line-height:1.25;color:var(--koyu);font-weight:700}
+  button.sec span i{font-style:normal}button.sec span br{display:none}
   button.sec b::after{content:" ▾";font-size:.6em;vertical-align:middle;color:var(--turuncu)}
   button.sec[aria-expanded=true] b::after{content:" ▴"}
   button.sec:hover{transform:translateY(-2px);border-color:var(--turuncu)}
@@ -61,21 +62,21 @@
   button.sec[aria-expanded=true] b::after{color:#FFB066}
   .grup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
   .grup[hidden]{display:none}
-  .ortak-baslik{max-width:980px;margin:0 auto 10px;padding:0 16px;color:var(--koyu);font-size:16px;font-weight:800;letter-spacing:.2px}
+  .ortak-baslik{max-width:980px;margin:0 auto 10px;padding:0 16px;color:var(--koyu);font-size:21px;font-weight:800;letter-spacing:.2px}
   main{max-width:980px;margin:0 auto 30px;padding:0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  @media(max-width:760px){.grup,main{grid-template-columns:1fr;gap:10px}button.sec{padding:13px 8px}}
+  @media(max-width:760px){.grup,main{grid-template-columns:1fr;gap:10px}button.sec{padding:16px 8px 14px}button.sec span i{display:none}button.sec span br{display:inline}}
   /* Araç kartları: solda Tai'nin pozu, renk şeridi kartın üstünde */
   a.kart{position:relative;display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--kart);border:1px solid var(--cizgi);border-top:4px solid var(--r);border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px rgba(31,41,55,.05),0 12px 28px -18px rgba(31,41,55,.30);transition:transform .15s,box-shadow .15s,border-color .15s}
   a.kart:hover,a.kart:focus-visible{transform:translateY(-3px);border-color:var(--r);box-shadow:0 2px 4px rgba(31,41,55,.06),0 18px 36px -16px rgba(31,41,55,.34);outline:none}
   .poz{flex:none;width:68px;height:68px;border-radius:50%;background:#EEF2F8;overflow:hidden}
   .poz img{width:100%;height:100%;object-fit:cover;display:block}
   .metin{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .metin b{font-size:17px;line-height:1.25;font-weight:800;letter-spacing:-.2px;color:var(--koyu)}
-  .metin span{color:#4B5563;font-size:13.5px;font-weight:600;line-height:1.4}
-  .metin em{margin-top:3px;font-style:normal;font-weight:800;font-size:13.5px;color:var(--r);display:inline-flex;align-items:center;gap:6px}
+  .metin b{font-size:clamp(19px,2.4vw,21px);line-height:1.25;font-weight:800;letter-spacing:-.2px;color:var(--koyu)}
+  .metin span{color:#4B5563;font-size:clamp(15.5px,1.9vw,16.5px);font-weight:600;line-height:1.4}
+  .metin em{margin-top:3px;font-style:normal;font-weight:800;font-size:16px;color:var(--r);display:inline-flex;align-items:center;gap:6px}
   .metin em i{font-style:normal;transition:transform .15s}
   a.kart:hover .metin em i{transform:translateX(4px)}
-  .metin span.yeni{align-self:flex-start;order:-1;margin-bottom:2px;font-size:10.5px;font-weight:800;letter-spacing:.5px;line-height:1.5;color:#fff;background:var(--turuncu);padding:1px 8px;border-radius:999px}
+  .metin span.yeni{align-self:flex-start;order:-1;margin-bottom:2px;font-size:12.5px;font-weight:800;letter-spacing:.5px;line-height:1.5;color:#fff;background:var(--turuncu);padding:1px 8px;border-radius:999px}
   .grup a.kart{flex-direction:column;align-items:flex-start;text-align:left}
   @media(max-width:760px){.grup a.kart{flex-direction:row;align-items:center}}
   /* Sınav geri sayım şeritleri: en yakın üstte, biten kalkar */
@@ -130,8 +131,8 @@
 </section>
 <section class="secim" aria-label="Sınav seç">
   <div class="sec-dugmeler">
-    <button type="button" class="sec" data-g="lgs" aria-expanded="false"><b>LGS</b><span>8. sınıf · liseye geçiş</span></button>
-    <button type="button" class="sec" data-g="yks" aria-expanded="false"><b>YKS</b><span>11–12. sınıf ve mezun · üniversite</span></button>
+    <button type="button" class="sec" data-g="lgs" aria-expanded="false"><b>LGS</b><span>8. sınıf<i> · </i><br>liseye geçiş</span></button>
+    <button type="button" class="sec" data-g="yks" aria-expanded="false"><b>YKS</b><span>11–12. sınıf ve mezun<i> · </i><br>üniversite</span></button>
   </div>
   <div class="grup" id="g-lgs" hidden>
   <a class="kart" href="lgs-puan.html" style="--r:#0D47A1">
