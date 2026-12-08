@@ -46,7 +46,8 @@
   .balon b{display:block;color:var(--mavi);font-size:clamp(23px,3.2vw,28px);line-height:1.2;font-weight:800}
   .balon p{margin:4px 0 0;color:#374151;font-size:clamp(16px,2vw,17.5px);line-height:1.45}
   .balon .soru{flex:1 0 100%;display:block;color:var(--turuncu);font-size:clamp(30px,4.6vw,38px);font-weight:800;line-height:1.12;letter-spacing:-.6px}
-  @media(max-width:760px){.kahraman{grid-template-columns:1fr;gap:6px;padding-top:14px;text-align:center}.tai img{max-width:210px}.logo{margin:0 auto;max-width:300px}.slogan{margin:8px auto 2px;max-width:330px}.balon{text-align:left}}
+  /* telefon: Tai küçük, logonun yanında; alt yazı, başlık ve balon tam genişlik. Amaç: soru ve LGS / YKS düğmeleri ilk ekranda görünsün */
+  @media(max-width:760px){.kahraman{grid-template-columns:92px minmax(0,1fr);gap:4px 12px;padding-top:12px}.sag{display:contents}.tai img{max-width:92px;filter:drop-shadow(0 8px 12px rgba(31,41,55,.14))}.logo{max-width:250px;margin:0}.slogan,h1,.balon{grid-column:1/-1}.slogan{justify-content:center;max-width:none;margin:4px 0 0;font-size:min(3.7vw,15.5px);letter-spacing:.3px}.slogan i{display:none}h1{margin:2px 0 0;text-align:center;font-size:min(6.3vw,27px)}.balon{margin-top:10px;padding:12px 14px}.balon img{width:60px;height:60px}}
   /* LGS / YKS seçimi: tıklanan sınavın araçları altında açılır */
   .secim{max-width:980px;margin:18px auto 22px;padding:0 16px}
   .sec-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -120,7 +121,7 @@
   <div class="sag">
     <img class="logo" src="gorsel/logo.png" alt="TaiFA" width="1000" height="331">
     <div class="slogan"><i></i><span>Yapay Zekâ Destekli Eğitim Asistanı</span><i></i></div>
-    <h1>Ölçme ve Değerlendirme <span>Araçları</span></h1>
+    <h1>Sınava Hazırlık <span>Araçları</span></h1>
     <div class="balon">
       <img src="gorsel/tai-merhaba.png" alt="" width="160" height="158">
       <div><b>Merhaba! Ben Tai.</b>

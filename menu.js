@@ -5,7 +5,9 @@
    Menü sayfa kaydırılınca da en üstte sabit kalır; yüksekliğini --umut-nav-h değişkeniyle sayfaya bildirir.
    2026-12-07: LGS ▾ ve YKS ▾ açılır grupları (ana sayfadaki LGS / YKS düğmeleriyle aynı düzen). Eski düz menü: _eski/menu_2026-12-07_gruplama_oncesi.js
    2026-12-08: TaiFA kimliği — beyaz şerit, solda logo (/gorsel/logo.png; PDF logodan, alt yazısız), turuncu #FF7A00 / mavi #0D47A1 / koyu #1F2937. Önceki: _eski/menu_2026-12-08_taifa_tasarim_oncesi.js
-   2026-12-08: iç sayfaların ortak yazı tipi ve sayfa başı (.tai-bas: Tai + başlık) da buradan gelir. Önceki: _eski/menu_2026-12-08_ortak_baslik_oncesi.js */
+   2026-12-08: iç sayfaların ortak yazı tipi ve sayfa başı (.tai-bas: Tai + başlık) da buradan gelir. Önceki: _eski/menu_2026-12-08_ortak_baslik_oncesi.js
+   2026-12-08: telefonda iki düzenli satır (üstte logo + LGS / YKS, altta öbür bağlantılar), yazı 15 px, dokunma alanı en az 40 px; menüde işi anlatan adlar
+   ("Okuma Antrenmanı", "Rengini Bul"; sayfaların kendi başlıkları değişmedi). Önceki: _eski/menu_2026-12-08_telefon_menusu_oncesi.js */
 (function () {
   var MODULLER = [
     ["/", "Ana Sayfa"],  // 2026-12-05: kök adres "Ölçme ve Değerlendirme Araçları" giriş sayfası; Ek Yerleştirme Robotu kaldırıldı (yedek: GitHub_yukleme/_eski)
@@ -17,8 +19,8 @@
       ["/yks-puan.html", "YKS Puan ve Sıra"],  // 2026-12-06: Karnemi Analiz Et içinden ayrı modül yapıldı
       ["/yks-konu-dagilimi.html", "YKS Konu Dağılımı"],  // 2026-12-07 (TYT, SAY, EA, SÖZ, DİL)
       ["/karnemi-analiz-et.html?sinav=yks", "Karnemi Analiz Et"] ] },
-    ["/baglam-gucu.html", "Bağlam Gücü"],
-    ["/renk/", "Rengimi Belli Ediyorum"]
+    ["/baglam-gucu.html", "Okuma Antrenmanı"],  // sayfanın başlığı "Bağlam Gücü" (kullanıcı kararı 2026-12-08)
+    ["/renk/", "Rengini Bul"]  // sayfanın başlığı "Rengimi Belli Ediyorum" (kullanıcı kararı 2026-12-08)
   ];
   var yol = location.pathname.replace(/index\.html$/, "");
   var html = document.documentElement;
@@ -32,23 +34,29 @@
     "#umut-modul-nav .umut-logo{margin-right:auto;border:none!important;padding:0!important;background:none!important;display:flex;align-items:center}" +
     "#umut-modul-nav .umut-logo img{height:34px;width:auto;display:block}" +
     "#umut-modul-nav a{flex:none;background:transparent;color:" + K + ";border:1.5px solid transparent;border-radius:999px;padding:7px 14px;" +
-    "font:700 14px 'Plus Jakarta Sans','Segoe UI',Arial,Helvetica,sans-serif;line-height:1.3;text-decoration:none;white-space:nowrap;display:inline-block}" +
+    "font:700 15px 'Plus Jakarta Sans','Segoe UI',Arial,Helvetica,sans-serif;line-height:1.3;text-decoration:none;white-space:nowrap;display:inline-block}" +
     "#umut-modul-nav a:hover{color:" + T + "}" +
     "#umut-modul-nav a[aria-current]{background:" + M + ";color:#fff}" +
     // LGS ▾ / YKS ▾ grupları: düğmeye basınca altında beyaz liste açılır
     ".umut-grup{position:relative;flex:none}" +
-    ".umut-grup>button{background:transparent;color:" + K + ";border:1.5px solid transparent;border-radius:999px;padding:7px 12px 7px 14px;font:700 14px 'Plus Jakarta Sans','Segoe UI',Arial,Helvetica,sans-serif;line-height:1.3;cursor:pointer;white-space:nowrap}" +
+    ".umut-grup>button{background:transparent;color:" + K + ";border:1.5px solid transparent;border-radius:999px;padding:7px 12px 7px 14px;font:700 15px 'Plus Jakarta Sans','Segoe UI',Arial,Helvetica,sans-serif;line-height:1.3;cursor:pointer;white-space:nowrap}" +
     ".umut-grup>button:hover{color:" + T + "}" +
     ".umut-grup>button::after{content:' \\25BE';color:" + T + "}" +
     ".umut-grup.aktif>button{background:" + M + ";color:#fff}.umut-grup.aktif>button::after{color:#fff}" +
     ".umut-acilir{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:220px;background:#fff;border-radius:14px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 14px 34px rgba(31,41,55,.18);z-index:1001}" +
     ".umut-grup.acik .umut-acilir{display:block}" +
-    "#umut-modul-nav .umut-acilir a{display:block;border:none;border-radius:9px;color:" + K + ";background:transparent;padding:9px 12px;font-size:14px}" +
+    "#umut-modul-nav .umut-acilir a{display:block;border:none;border-radius:9px;color:" + K + ";background:transparent;padding:10px 12px;font-size:15px}" +
     "#umut-modul-nav .umut-acilir a:hover{background:#FFF1E5;color:" + T + "}" +
     "#umut-modul-nav .umut-acilir a[aria-current]{background:" + M + ";color:#fff}" +
-    // telefonda logo üst satırda ortada, düğmeler altında sarar: hepsi görünür, yana kaydırmak gerekmez
+    // telefonda iki satır: üstte logo + LGS / YKS düğmeleri, altta öbür bağlantılar (araya .umut-kir satır başı girer); açılır liste sağa yaslanır
     // birkaç satır olduğu için telefonda sabit değil: sayfanın en üstünde durur, kaydırınca yukarı gider
-    "@media(max-width:700px){#umut-modul-nav{position:absolute;gap:4px;padding:8px 8px 7px}#umut-modul-nav .umut-logo{flex-basis:100%;justify-content:center;margin:0 0 4px}#umut-modul-nav .umut-logo img{height:28px}#umut-modul-nav a,.umut-grup>button{padding:5px 10px;font-size:12.5px}#umut-modul-nav .umut-acilir a{font-size:14px;padding:10px 12px}}" +
+    ".umut-kir{display:none}" +
+    "@media(max-width:700px){#umut-modul-nav{position:absolute;gap:6px 4px;padding:8px}#umut-modul-nav .umut-logo img{height:32px}.umut-grup{order:1}.umut-kir{order:2;display:block;flex-basis:100%;height:0}" +
+    "#umut-modul-nav>a:not(.umut-logo){order:3;flex:1 1 auto;text-align:center}#umut-modul-nav a,.umut-grup>button{padding:10px 8px;font-size:15px}" +
+    ".umut-grup>button{padding:10px 12px 10px 14px;border-color:#D5DAE1}.umut-grup.aktif>button{border-color:" + M + "}.umut-acilir{left:auto;right:0;transform:none;min-width:240px}" +
+    "#umut-modul-nav .umut-acilir a{font-size:16px;padding:12px 14px;text-align:left}}" +
+    // dar telefon (360 px ve altı): alt satır tek satırda kalsın diye iç boşluk azalır; çok dar ekranda "Ana Sayfa" gizlenir (logo ana sayfaya götürür)
+    "@media(max-width:374px){#umut-modul-nav>a:not(.umut-logo){padding:10px 3px;font-size:14.5px}}@media(max-width:339px){#umut-modul-nav>a[href='/']:not(.umut-logo){display:none}}" +
     "@media print{#umut-modul-nav{display:none!important}}" +
     // sayfa içi bağlantılar menünün altında kalmasın
     "html{scroll-padding-top:var(--umut-nav-h,0px)}";
@@ -80,8 +88,8 @@
     ".tai-bas>div{flex:1;min-width:0}" +
     ".tai-bas h1{margin:0;padding:0;font:800 clamp(21px,3.6vw,30px)/1.2 " + YT + ";letter-spacing:-.3px;color:inherit;text-transform:none}" +
     ".tai-bas h1 span{color:" + T + "}" +
-    ".tai-bas p{margin:4px 0 0;font:500 14.5px/1.5 " + YT + ";color:inherit;opacity:.78}" +
-    "@media(max-width:560px){.tai-bas{gap:12px;padding:12px 14px;border-radius:16px}.tai-bas>img{width:58px;height:58px}.tai-bas p{font-size:13.5px}}" +
+    ".tai-bas p{margin:4px 0 0;font:500 16px/1.5 " + YT + ";color:inherit;opacity:.78}" +
+    "@media(max-width:560px){.tai-bas{gap:12px;padding:12px 14px;border-radius:16px}.tai-bas>img{width:58px;height:58px}.tai-bas p{font-size:15.5px}}" +
     "@media print{.tai-bas>img{display:none}}";
   (document.head || html).appendChild(stil2);
 
@@ -121,6 +129,7 @@
     });
     g.appendChild(d); g.appendChild(l); gruplar.push(g); nav.appendChild(g);
   });
+  var kir = document.createElement("span"); kir.className = "umut-kir"; kir.setAttribute("aria-hidden", "true"); nav.appendChild(kir); // telefonda satır başı
   var kapat = function () { gruplar.forEach(function (x) { x.classList.remove("acik"); x.firstChild.setAttribute("aria-expanded", "false"); }); };
   document.addEventListener("click", kapat);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") kapat(); });
