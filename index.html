@@ -3,9 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TaiFA · Ölçme ve Değerlendirme Araçları</title>
-<meta name="description" content="Ücretsiz ölçme ve değerlendirme araçları: deneme karnesi analizi, LGS ve YKS puan hesaplama, konu dağılımları, Bağlam Gücü antrenmanı, Rengimi Belli Ediyorum.">
-<link rel="icon" href="gorsel/simge-32.png"><link rel="apple-touch-icon" href="gorsel/simge-180.png">
+<title>TaiFA | LGS ve YKS Puan Hesaplama, Konu Dağılımı, Karne Analizi</title>
+<meta name="description" content="LGS ve YKS için ücretsiz araçlar: puan ve yüzdelik hesaplama, 2018–2026 konu dağılımları, deneme karnesi analizi, haftalık çalışma planı ve sınav sayacı.">
+<link rel="canonical" href="https://taifakocluk.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TaiFA">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="TaiFA | LGS ve YKS Puan Hesaplama, Konu Dağılımı, Karne Analizi">
+<meta property="og:description" content="LGS ve YKS için ücretsiz araçlar: puan ve yüzdelik hesaplama, 2018–2026 konu dağılımları, deneme karnesi analizi, haftalık çalışma planı ve sınav sayacı.">
+<meta property="og:url" content="https://taifakocluk.com/">
+<meta property="og:image" content="https://taifakocluk.com/gorsel/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D47A1">
+<link rel="icon" type="image/png" sizes="32x32" href="/gorsel/simge-32.png">
+<link rel="apple-touch-icon" href="/gorsel/simge-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://taifakocluk.com/#site","name":"TaiFA","url":"https://taifakocluk.com/","inLanguage":"tr"},{"@type":"Organization","@id":"https://taifakocluk.com/#kurum","name":"TaiFA","url":"https://taifakocluk.com/","logo":"https://taifakocluk.com/gorsel/logo.png"},{"@type":"WebPage","@id":"https://taifakocluk.com/#sayfa","url":"https://taifakocluk.com/","name":"TaiFA | LGS ve YKS Puan Hesaplama, Konu Dağılımı, Karne Analizi","description":"LGS ve YKS için ücretsiz araçlar: puan ve yüzdelik hesaplama, 2018–2026 konu dağılımları, deneme karnesi analizi, haftalık çalışma planı ve sınav sayacı.","inLanguage":"tr","isPartOf":{"@id":"https://taifakocluk.com/#site"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <style>
@@ -26,16 +40,20 @@
   .slogan i{flex:1;height:3px;border-radius:2px;background:var(--turuncu);min-width:16px}.slogan i:last-child{background:var(--mavi)}
   h1{margin:10px 0 0;font-size:clamp(24px,3.6vw,32px);line-height:1.2;letter-spacing:-.3px;color:var(--koyu);font-weight:800}
   h1 span{color:var(--turuncu)}
-  .balon{display:flex;gap:14px;align-items:flex-start;margin-top:18px;background:var(--kart);border:1px solid var(--cizgi);border-radius:20px;padding:14px 16px;box-shadow:0 12px 30px -18px rgba(31,41,55,.30)}
-  .balon img{flex:none;width:64px;height:64px;border-radius:50%;background:#EEF2F8;object-fit:cover}
-  .balon b{display:block;color:var(--mavi);font-size:18px;font-weight:800}
-  .balon p{margin:2px 0 0;color:#374151;font-size:14.5px;line-height:1.5}
-  .balon p strong{color:var(--turuncu)}
+  .balon{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:18px;background:var(--kart);border:1px solid var(--cizgi);border-radius:20px;padding:14px 16px;box-shadow:0 12px 30px -18px rgba(31,41,55,.30)}
+  .balon img{flex:none;width:76px;height:76px;border-radius:50%;background:#EEF2F8;object-fit:cover}
+  .balon>div{flex:1;min-width:0}
+  .balon b{display:block;color:var(--mavi);font-size:clamp(23px,3.2vw,28px);line-height:1.2;font-weight:800}
+  .balon p{margin:4px 0 0;color:#374151;font-size:clamp(16px,2vw,17.5px);line-height:1.45}
+  .balon .soru{flex:1 0 100%;display:block;color:var(--turuncu);font-size:clamp(30px,4.6vw,38px);font-weight:800;line-height:1.12;letter-spacing:-.6px}
   @media(max-width:760px){.kahraman{grid-template-columns:1fr;gap:6px;padding-top:14px;text-align:center}.tai img{max-width:210px}.logo{margin:0 auto;max-width:300px}.slogan{margin:8px auto 2px;max-width:330px}.balon{text-align:left}}
   /* LGS / YKS seçimi: tıklanan sınavın araçları altında açılır */
-  .secim{max-width:980px;margin:18px auto 22px;padding:0 16px}
+  .secim{--dw:150px;max-width:980px;margin:calc(var(--dw)*.91 + 22px) auto 22px;padding:0 16px}
   .sec-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  button.sec{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;color:var(--koyu);background:var(--kart);border:2px solid var(--cizgi);border-radius:20px;padding:16px 12px;box-shadow:0 10px 26px -18px rgba(31,41,55,.35);transition:border-color .15s,transform .15s,background .15s}
+  button.sec{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;color:var(--koyu);background:var(--kart);border:2px solid var(--cizgi);border-radius:20px;position:relative;padding:calc(var(--dw)*.235 + 8px) 12px 16px;box-shadow:0 10px 26px -18px rgba(31,41,55,.35);transition:border-color .15s,transform .15s,background .15s}
+  /* Tai, düğmeyi duvar gibi kullanır: görselin duvar satırı (%79,42) düğmenin üst kenarına, işaret parmağı (%45,01) düğmenin ortasına gelir */
+  button.sec img.duvar{position:absolute;left:50%;top:-2px;width:var(--dw);height:auto;transform:translate(-45.01%,-79.42%);pointer-events:none;filter:drop-shadow(0 5px 6px rgba(31,41,55,.16))}
+  button.sec[data-g=yks] img.duvar{transform:translate(-54.99%,-79.42%) scaleX(-1)}
   button.sec b{font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:.5px;line-height:1.1;color:var(--mavi)}
   button.sec span{font-size:13.5px;color:var(--soluk);font-weight:600}
   button.sec b::after{content:" ▾";font-size:.6em;vertical-align:middle;color:var(--turuncu)}
@@ -48,7 +66,7 @@
   .grup[hidden]{display:none}
   .ortak-baslik{max-width:980px;margin:0 auto 10px;padding:0 16px;color:var(--koyu);font-size:16px;font-weight:800;letter-spacing:.2px}
   main{max-width:980px;margin:0 auto 30px;padding:0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  @media(max-width:760px){.grup,main{grid-template-columns:1fr;gap:10px}button.sec{padding:13px 8px}}
+  @media(max-width:760px){.grup,main{grid-template-columns:1fr;gap:10px}button.sec{padding:calc(var(--dw)*.235 + 6px) 8px 13px}.secim{--dw:108px}}
   /* Araç kartları: solda Tai'nin pozu, renk şeridi kartın üstünde */
   a.kart{position:relative;display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--kart);border:1px solid var(--cizgi);border-top:4px solid var(--r);border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px rgba(31,41,55,.05),0 12px 28px -18px rgba(31,41,55,.30);transition:transform .15s,box-shadow .15s,border-color .15s}
   a.kart:hover,a.kart:focus-visible{transform:translateY(-3px);border-color:var(--r);box-shadow:0 2px 4px rgba(31,41,55,.06),0 18px 36px -16px rgba(31,41,55,.34);outline:none}
@@ -108,14 +126,15 @@
     <div class="balon">
       <img src="gorsel/tai-merhaba.png" alt="" width="160" height="158">
       <div><b>Merhaba! Ben Tai.</b>
-      <p>Deneme karneni okurum, eksik konularını bulurum, puanını hesaplarım. <strong>Hangi sınava hazırlanıyorsun?</strong></p></div>
+      <p>Deneme karneni okurum, eksik konularını bulurum, puanını hesaplarım.</p></div>
+      <strong class="soru">Hangi sınava hazırlanıyorsun?</strong>
     </div>
   </div>
 </section>
 <section class="secim" aria-label="Sınav seç">
   <div class="sec-dugmeler">
-    <button type="button" class="sec" data-g="lgs" aria-expanded="false"><b>LGS</b><span>8. sınıf · liseye geçiş</span></button>
-    <button type="button" class="sec" data-g="yks" aria-expanded="false"><b>YKS</b><span>11–12. sınıf ve mezun · üniversite</span></button>
+    <button type="button" class="sec" data-g="lgs" aria-expanded="false"><img class="duvar" src="gorsel/tai-duvar.png" alt="" width="313" height="358"><b>LGS</b><span>8. sınıf · liseye geçiş</span></button>
+    <button type="button" class="sec" data-g="yks" aria-expanded="false"><img class="duvar" src="gorsel/tai-duvar.png" alt="" width="313" height="358"><b>YKS</b><span>11–12. sınıf ve mezun · üniversite</span></button>
   </div>
   <div class="grup" id="g-lgs" hidden>
   <a class="kart" href="lgs-puan.html" style="--r:#0D47A1">
