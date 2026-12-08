@@ -9,19 +9,25 @@
    2026-12-08: telefonda iki düzenli satır (üstte logo + LGS / YKS, altta öbür bağlantılar), yazı 15 px, dokunma alanı en az 40 px; menüde işi anlatan adlar
    ("Okuma Antrenmanı", "Rengini Bul"; sayfaların kendi başlıkları değişmedi). Önceki: _eski/menu_2026-12-08_telefon_menusu_oncesi.js
    2026-12-08: geniş ekranda (1100 px ve üstü) menü solda sabit bir sütun olur: gruplar hep açık, başlıklı. Ana sayfada menü yalnız bu genişlikte görünür
-   (telefon ve tablette ana sayfa menüsüz kalır). OYSS başlığı eklendi. Önceki: _eski/menu_2026-12-08_sol_menu_oncesi.js */
+   (telefon ve tablette ana sayfa menüsüz kalır). OYSS başlığı eklendi. Önceki: _eski/menu_2026-12-08_sol_menu_oncesi.js
+   2026-12-08: üyelik — menünün sonunda "Giriş yap" düğmesi (#umut-hesap; girişten sonra baş harf → Hesabım) ve her sayfaya /hesap.js eklenir.
+   Firebase'i hesap.js yalnız gerekince yükler. Önceki: _eski/menu_2026-12-08_uyelik_oncesi.js
+   2026-12-08: sol menü tasarımı — LGS ve YKS birer pastel dosya (büyük ad dilde, yanında kimin için), "Karnemi Analiz Et" dosyada beyaz kâğıt;
+   bağlantılarda LGS/YKS öneki kalktı; hesap düğmesi koyu. Telefonda OYSS alt satırda, "Ana Sayfa" gizli (hesap düğmesi üst satıra sığsın). Önceki: _eski/menu_2026-12-08_sol_menu_tasarim_oncesi.js */
 (function () {
   var MODULLER = [
     ["/", "Ana Sayfa"],  // 2026-12-05: kök adres "Ölçme ve Değerlendirme Araçları" giriş sayfası; Ek Yerleştirme Robotu kaldırıldı (yedek: GitHub_yukleme/_eski)
-    { ad: "LGS", alt: [
-      ["/lgs-puan.html", "LGS Puan ve Yüzdelik"],
-      ["/lgs-konu-dagilimi.html", "LGS Konu Dağılımı"],  // 2026-12-07
-      ["/karnemi-analiz-et.html?sinav=lgs", "Karnemi Analiz Et"] ] },  // ?sinav: sayfa o sınavın örnek karnesini gösterir · karne sayfası LGS ve YKS karnesini okur: iki grupta da
-    { ad: "YKS", alt: [
-      ["/yks-puan.html", "YKS Puan ve Sıra"],  // 2026-12-06: Karnemi Analiz Et içinden ayrı modül yapıldı
-      ["/yks-konu-dagilimi.html", "YKS Konu Dağılımı"],  // 2026-12-07 (TYT, SAY, EA, SÖZ, DİL)
-      ["/karnemi-analiz-et.html?sinav=yks", "Karnemi Analiz Et"] ] },
-    { ad: "OYSS", tek: ["/oyss.html", "Senaryo Kitapçıkları"] },  // 2026-12-08: üst şeritte "OYSS" düğmesi; solda "OYSS" başlığı altında bağlantı
+    // 2026-12-08 (kullanıcı): "Karnemi Analiz Et" her grupta en üstte
+    // 2026-12-08 sol menü tasarımı: grup adı (LGS / YKS) zaten başlıkta durduğu için bağlantılarda tekrar edilmez; kim = sınavın kimin için olduğu (yalnız solda)
+    { ad: "LGS", kim: "8. sınıf", alt: [
+      ["/karnemi-analiz-et.html?sinav=lgs", "Karnemi Analiz Et"],  // ?sinav: sayfa o sınavın örnek karnesini gösterir · karne sayfası LGS ve YKS karnesini okur: iki grupta da
+      ["/lgs-puan.html", "Puan ve Yüzdelik"],
+      ["/lgs-konu-dagilimi.html", "Konu Dağılımı"] ] },  // 2026-12-07
+    { ad: "YKS", kim: "11–12. sınıf ve mezun", alt: [
+      ["/karnemi-analiz-et.html?sinav=yks", "Karnemi Analiz Et"],
+      ["/yks-puan.html", "Puan ve Sıra"],  // 2026-12-06: Karnemi Analiz Et içinden ayrı modül yapıldı
+      ["/yks-konu-dagilimi.html", "Konu Dağılımı"] ] },  // 2026-12-07 (TYT, SAY, EA, SÖZ, DİL)
+    { ad: "OYSS", kim: "5–11. sınıf", tek: ["/oyss.html", "Senaryo Kitapçıkları"] },  // 2026-12-08: üst şeritte "OYSS" düğmesi; solda "OYSS" başlığı altında bağlantı
     { baslik: "Herkes için" },  // yalnız sol menüde görünen ara başlık
     ["/baglam-gucu.html", "Okuma Antrenmanı"],  // 2026-12-08: sayfa, kart ve arama başlığı da bu adı taşır (kullanıcı kararı: her aracın tek adı)
     ["/renk/", "Rengini Bul"]  // 2026-12-08: sayfa, kart ve arama başlığı da bu adı taşır
@@ -65,26 +71,64 @@
     "@media(max-width:374px){#umut-modul-nav>a:not(.umut-logo){padding:10px 3px;font-size:14.5px}#umut-modul-nav .umut-logo img{height:28px}.umut-grup>button{padding:10px 8px 10px 10px}#umut-modul-nav .umut-grup>a.umut-tek{padding:10px 10px}}@media(max-width:339px){#umut-modul-nav>a[href='/']:not(.umut-logo){display:none}}" +
     // tek bağlantılı başlık (OYSS): üst şeritte başlık adı görünür, solda alt ad; ara başlıklar yalnız solda
     ".umut-grup>a.umut-tek{padding:7px 14px}.umut-tek .u-yan,.umut-baslik,.umut-gbas{display:none}" +
-    "@media(max-width:700px){#umut-modul-nav .umut-grup>a.umut-tek{padding:10px 14px;border-color:#D5DAE1}#umut-modul-nav .umut-grup>a.umut-tek[aria-current]{border-color:" + M + "}}" +
+    // telefon (2026-12-08): üst satır logo + LGS + YKS + hesap; OYSS alt satıra iner (üst satırda yer kalmayınca hesap düğmesi tek başına bir satıra düşüyordu);
+    // "Ana Sayfa" telefonda gizli (logo ana sayfaya götürür)
+    "@media(max-width:700px){#umut-modul-nav>a[href='/']:not(.umut-logo){display:none}.umut-grup.umut-tekli{order:3;flex:1 1 auto;text-align:center}" +
+    "#umut-modul-nav .umut-grup>a.umut-tek{display:block;padding:10px 8px}#umut-modul-nav .umut-grup>a.umut-tek[aria-current]{background:" + M + ";color:#fff}}" +
     // ana sayfa: menü yalnız geniş ekranda (telefon ve tablette ana sayfanın kendi düzeni kalır)
     "@media not all and " + GENIS + "{html.umut-ana #umut-modul-nav{display:none}html.umut-ana{padding-top:0!important}}" +
-    // geniş ekran: solda sabit sütun
+    // geniş ekran: solda sabit sütun (2026-12-08 tasarım: LGS ve YKS birer renkli dosya; dilli başlık + gövde, "Karnemi Analiz Et" gövdede beyaz kâğıt)
     "@media " + GENIS + "{html{padding-top:0!important;padding-left:" + YAN + "px!important}" +
-    "#umut-modul-nav{top:0;bottom:0;left:0;right:auto;width:" + YAN + "px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:2px;" +
-    "padding:20px 14px 28px;border-bottom:none;border-top:4px solid " + T + ";border-right:1px solid #E5E7EB;box-shadow:6px 0 28px -18px rgba(31,41,55,.30);overflow-y:auto}" +
-    "#umut-modul-nav .umut-logo{margin:0 0 14px;padding:0 8px!important}#umut-modul-nav .umut-logo img{width:170px;height:auto}" +
-    "#umut-modul-nav a{display:block;white-space:normal;text-align:left;border:none;border-radius:12px;padding:10px 14px;font-size:16px}" +
-    "#umut-modul-nav a:hover,#umut-modul-nav .umut-acilir a:hover{background:#FFF1E5;color:" + T + "}" +
-    "#umut-modul-nav a[aria-current],#umut-modul-nav a[aria-current]:hover{background:" + M + ";color:#fff}" +
-    ".umut-grup{margin-top:10px}.umut-grup>button{display:none}" +
-    ".umut-gbas,.umut-baslik{display:block;margin:12px 0 4px;padding:0 14px 6px;border-bottom:2px solid #E5E7EB;color:" + M + ";font:800 17px 'Plus Jakarta Sans','Segoe UI',Arial,Helvetica,sans-serif;letter-spacing:.2px}" +
-    ".umut-grup .umut-gbas{margin-top:0}" +
-    ".umut-acilir{display:block;position:static;transform:none;min-width:0;padding:0;border:none;border-radius:0;box-shadow:none;background:none}" +
-    "#umut-modul-nav .umut-acilir a{padding:10px 14px;font-size:16px}" +
+    "#umut-modul-nav{top:0;bottom:0;left:0;right:auto;width:" + YAN + "px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:0;" +
+    "padding:24px 16px 32px;background:#fff;border:none;border-right:1px solid #E6E8EC;box-shadow:none;overflow-y:auto;scrollbar-width:thin}" +
+    "#umut-modul-nav .umut-logo{order:-3;margin:0 0 20px;padding:0 4px!important}#umut-modul-nav .umut-logo img{width:150px;height:auto}" +
+    "#umut-modul-nav a{display:block;white-space:normal;text-align:left;border:none;border-radius:10px;padding:9px 12px;font:600 16px/1.35 " + "'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;color:" + K + "}" +
+    "#umut-modul-nav a:hover{background:#F2F4F7;color:" + K + "}" +
+    "#umut-modul-nav a:focus-visible,#umut-hesap:focus-visible{outline:2.5px solid " + T + ";outline-offset:2px}" +
+    "#umut-modul-nav>a[href='/']:not(.umut-logo){order:-1;margin:0}" +
+    "#umut-modul-nav>a[aria-current],#umut-modul-nav>a[aria-current]:hover{background:#F2F4F7;color:" + K + ";font-weight:800}" +
+    ".umut-grup{margin-top:22px}.umut-grup>button{display:none}" +
+    // dosya: dil (sınav adı) solda, yanında kimin için olduğu; gövde dilin altından başlar, dilin sağında içe kıvrık köşe
+    ".umut-gbas{display:flex;align-items:flex-end;gap:10px;margin:0}" +
+    ".umut-gbas .u-dil{position:relative;display:block;padding:9px 16px 5px;border-radius:14px 14px 0 0;background:var(--z);color:var(--m);font:800 28px/1 'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;letter-spacing:-.6px}" +
+    ".umut-gbas .u-dil::after{content:'';position:absolute;right:-12px;bottom:0;width:12px;height:12px;background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--z) 12px)}" +
+    ".umut-gbas .u-kim{padding:0 0 7px 4px;color:#5B6472;font:600 16px/1.2 'Plus Jakarta Sans','Segoe UI',Arial,sans-serif}" +
+    ".umut-acilir{display:block;position:static;transform:none;min-width:0;padding:8px;border:none;border-radius:0 16px 16px 16px;box-shadow:none;background:var(--z)}" +
+    "#umut-modul-nav .umut-acilir a{padding:9px 12px;font-size:16px;font-weight:600}" +
+    "#umut-modul-nav .umut-acilir a:hover{background:rgba(255,255,255,.65);color:var(--m)}" +
+    // Karnemi Analiz Et: gövdenin içindeki beyaz kâğıt (her grupta en üstte, en belirgin)
+    "#umut-modul-nav .umut-acilir a:first-child{background:#fff;color:var(--m);font-weight:800;font-size:17px;padding:13px 14px;margin:0 0 4px;box-shadow:0 1px 0 var(--c),0 0 0 1px var(--c)}" +
+    "#umut-modul-nav .umut-acilir a:first-child:hover{box-shadow:0 0 0 1.5px var(--m)}" +
+    "#umut-modul-nav .umut-acilir a[aria-current],#umut-modul-nav .umut-acilir a[aria-current]:hover{background:var(--m);color:#fff;font-weight:800;box-shadow:none}" +
+    ".g-lgs{--z:#DFE9FA;--c:#C3D5F2;--m:#0D47A1}.g-yks{--z:#FCE3CF;--c:#F2C6A2;--m:#B4430A}" +
+    // OYSS ve "Herkes için": dosya yok, yalnız başlık; böylece göz önce iki dosyaya gider
+    ".umut-tekli{margin-top:26px}" +
+    ".umut-tekli .umut-gbas{align-items:baseline;padding:0 12px 4px}.umut-tekli .u-dil{padding:0;border-radius:0;background:none;color:" + K + ";font-size:20px;letter-spacing:-.2px}.umut-tekli .u-dil::after{display:none}.umut-tekli .u-kim{padding:0}" +
+    ".umut-baslik{display:block;margin:22px 0 4px;padding:0 12px;color:" + K + ";font:800 20px/1.2 'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;letter-spacing:-.2px}" +
+    "#umut-modul-nav .umut-tekli a[aria-current],#umut-modul-nav>a[aria-current]:not([href='/']){background:" + K + ";color:#fff;font-weight:800}" +
     ".umut-tek .u-ust{display:none}.umut-tek .u-yan{display:inline}}" +
     // tablet (701–1099 px): üst şerit tek satırda kalsın diye iç boşluk azalır; 860 px altında "Ana Sayfa" gizlenir (logo ana sayfaya götürür)
     "@media(min-width:701px) and (max-width:1099px){#umut-modul-nav a,#umut-modul-nav .umut-grup>a.umut-tek,.umut-grup>button{padding-left:10px;padding-right:10px}}" +
     "@media(min-width:701px) and (max-width:859px){#umut-modul-nav>a[href='/']:not(.umut-logo){display:none}}" +
+    // 2026-12-08 (kullanıcı): LGS ve YKS grupları pastel renkle ayrılır (LGS açık mavi, YKS açık şeftali; ana sayfadaki sütunlarla aynı aile)
+    ".g-lgs>button{background:#EAF2FF}.g-yks>button{background:#FFF0E3}" +
+    ".g-lgs .umut-acilir{background:#F4F8FF}.g-yks .umut-acilir{background:#FFF7F0}" +
+    "@media not all and " + GENIS + "{#umut-modul-nav .g-yks a[aria-current],#umut-modul-nav .g-yks a[aria-current]:hover{background:#C2410C;color:#fff}}.umut-grup.g-yks.aktif>button{background:#C2410C}" +
+    // hesap düğmesi (hesap.js içini günceller): üst şeritte "Giriş yap" ya da baş harf yuvarlağı; telefonda yalnız simge; solda logonun hemen altında turuncu dolu (kullanıcı: altta görünmüyordu, 2026-12-08)
+    "#umut-hesap{flex:none;display:inline-flex;align-items:center;gap:8px;background:#fff;color:" + M + ";border:1.5px solid " + M + ";border-radius:999px;padding:6px 14px;margin-left:6px;" +
+    "font:700 15px 'Plus Jakarta Sans','Segoe UI',Arial,Helvetica,sans-serif;line-height:1.3;cursor:pointer;white-space:nowrap}" +
+    "#umut-hesap:hover{background:#FFF1E5;color:" + T + ";border-color:" + T + "}" +
+    "#umut-hesap .u-simge{display:none;width:20px;height:20px}#umut-hesap .u-harf{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:" + T + ";color:#fff;font-weight:800;font-size:16px}" +
+    "#umut-hesap.girildi{padding:3px;border-color:" + T + "}#umut-hesap.girildi .u-yazi{display:none}" +
+    "@media(max-width:700px){#umut-hesap{order:1;margin-left:2px;width:42px;height:42px;padding:0;justify-content:center}#umut-hesap .u-yazi{display:none}#umut-hesap .u-simge{display:block}#umut-hesap.girildi{padding:0}#umut-hesap .u-harf{width:34px;height:34px}}" +
+    // dar telefon: üst satıra sığsın diye 38 px; 360 px altında alt satıra iner, yer açılsın diye "Ana Sayfa" gizlenir (logo ana sayfaya götürür)
+    "@media(max-width:374px){#umut-hesap{width:38px;height:38px;margin-left:0}#umut-hesap .u-harf{width:30px;height:30px}}@media(max-width:359px){#umut-modul-nav>a[href='/']:not(.umut-logo){display:none}#umut-hesap{order:3}}" +
+    // dar tablet: tek satır kalsın diye yalnız simge
+    "@media(min-width:701px) and (max-width:919px){#umut-hesap{width:38px;height:38px;padding:0;justify-content:center;margin-left:2px}#umut-hesap .u-yazi{display:none}#umut-hesap .u-simge{display:block}#umut-hesap.girildi{padding:0}}" +
+    // solda hesap: logonun altında koyu, tam genişlik; girişten sonra açık zeminde turuncu baş harf + "Hesabım"
+    "@media " + GENIS + "{#umut-hesap{order:-2;margin:0 0 10px;padding:11px 14px;gap:10px;border-radius:12px;font-size:16px;justify-content:flex-start;background:" + K + ";border:none;color:#fff}" +
+    "#umut-hesap:hover{background:#111827;color:#fff}#umut-hesap .u-simge{display:block;width:22px;height:22px;padding:4px;border-radius:50%;background:" + T + ";color:#fff;box-sizing:content-box}" +
+    "#umut-hesap.girildi{padding:8px 12px;background:#F2F4F7;color:" + K + "}#umut-hesap.girildi:hover{background:#E9ECF1}#umut-hesap.girildi .u-yazi{display:inline}}" +
     "@media print{#umut-modul-nav{display:none!important}html{padding-left:0!important}}" +
     // sayfa içi bağlantılar menünün altında kalmasın
     "html{scroll-padding-top:var(--umut-nav-h,0px)}";
@@ -145,6 +189,9 @@
   };
   var gruplar = [];
   var bas = function (sinif, ad) { var s = document.createElement("span"); s.className = sinif; s.textContent = ad; return s; };
+  // grup başlığı (yalnız solda görünür): dil = sınav adı, yanında kimin için olduğu
+  var gbasKur = function (m) { var s = document.createElement("span"); s.className = "umut-gbas"; s.setAttribute("aria-hidden", "true");
+    s.appendChild(bas("u-dil", m.ad)); if (m.kim) s.appendChild(bas("u-kim", m.kim)); return s; };
   MODULLER.forEach(function (m) {
     if (m.baslik) { var h = bas("umut-baslik", m.baslik); h.setAttribute("aria-hidden", "true"); nav.appendChild(h); return; }
     if (m.tek) { // tek bağlantılı başlık: üst şeritte başlık adıyla düğme, solda başlık + alt ad
@@ -152,12 +199,12 @@
       var bt = bag(m.tek); bt.a.className = "umut-tek"; bt.a.textContent = "";
       bt.a.appendChild(bas("u-ust", m.ad)); bt.a.appendChild(bas("u-yan", m.tek[1]));
       if (bt.bu) { gt.classList.add("aktif"); aktifA = bt.a; }
-      var gb = bas("umut-gbas", m.ad); gb.setAttribute("aria-hidden", "true");
+      var gb = gbasKur(m);
       gt.appendChild(gb); gt.appendChild(bt.a); nav.appendChild(gt); return;
     }
     if (!m.alt) { var b = bag(m); if (b.bu) aktifA = b.a; nav.appendChild(b.a); return; }
-    var g = document.createElement("div"); g.className = "umut-grup";
-    var gbas = bas("umut-gbas", m.ad); gbas.setAttribute("aria-hidden", "true"); g.appendChild(gbas);
+    var g = document.createElement("div"); g.className = "umut-grup g-" + m.ad.toLowerCase();  // g-lgs / g-yks: pastel renk
+    g.appendChild(gbasKur(m));
     var d = document.createElement("button"); d.type = "button"; d.textContent = m.ad; d.setAttribute("aria-expanded", "false");
     var l = document.createElement("div"); l.className = "umut-acilir";
     m.alt.forEach(function (s) { var b = bag(s); if (b.bu) { g.classList.add("aktif"); if (!aktifA) aktifA = d; } l.appendChild(b.a); });
@@ -169,6 +216,12 @@
     g.appendChild(d); g.appendChild(l); gruplar.push(g); nav.appendChild(g);
   });
   var kir = document.createElement("span"); kir.className = "umut-kir"; kir.setAttribute("aria-hidden", "true"); nav.appendChild(kir); // telefonda satır başı
+  // hesap düğmesi: içini hesap.js günceller (giriş yapılınca baş harf); hesap.js her sayfaya buradan eklenir
+  var hd = document.createElement("button"); hd.type = "button"; hd.id = "umut-hesap"; hd.setAttribute("aria-label", "Üye ol / Giriş yap");
+  hd.innerHTML = '<svg class="u-simge" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="u-yazi">Üye ol / Giriş yap</span>';
+  hd.addEventListener("click", function (e) { e.stopPropagation(); if (window.Hesap) window.Hesap.ac(); });
+  nav.appendChild(hd);
+  if (!document.querySelector("script[src='/hesap.js']")) { var hs = document.createElement("script"); hs.src = "/hesap.js"; hs.async = true; (document.head || html).appendChild(hs); }
   var kapat = function () { gruplar.forEach(function (x) { x.classList.remove("acik"); x.querySelector("button").setAttribute("aria-expanded", "false"); }); };
   document.addEventListener("click", kapat);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") kapat(); });

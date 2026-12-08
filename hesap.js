@@ -1,0 +1,654 @@
+/* hesap.js — TaiFA üyelik kapısı (2026-12-08, 1. aşama "Öğrenci her cihazdan").
+   Tasarım: belgeler/uyelik/UYELIK_PLANI.md · Firebase ayarları: belgeler/uyelik/FIREBASE.md
+   Kurallar:
+   - Sayfalar Firebase'i doğrudan çağırmaz; hepsi bu dosyayı (window.Hesap) kullanır.
+   - Giriş yapmayanın tarayıcısından Google'a istek gitmez: Firebase yalnız "Giriş yap"a basınca,
+     daha önce giriş yapılmış cihazda (taifaGiris=1) ya da e-posta giriş bağlantısıyla gelince yüklenir.
+   - Onay verilmeden buluta hiçbir şey yazılmaz. Buluta yalnız IZINLI listedeki anahtarlar gider.
+   - Karne PDF'i asla gitmez; yalnız cihazda okunmuş sonuç (karneGecmis) deneme deneme gider.
+   - Çıkışta cihazdaki kayıtlar silinir (kullanıcı kararı 3).
+   menu.js bu dosyayı her sayfaya ekler; koru.js bunu olduğu gibi kopyalar (OLDUGU_GIBI).
+   Aşağıdaki ayar gizli değildir; koruma Firestore kurallarındadır (belgeler/uyelik/firestore.rules). */
+(function () {
+  "use strict";
+  if (window.Hesap) return;
+
+  var CDN = "https://www.gstatic.com/firebasejs/12.7.0/";
+  var AYAR = {
+    apiKey: "AIzaSyAenZJM8rFNQMXcSMoiRew6Va7b88BSr9U",
+    authDomain: "taifa-238ff.firebaseapp.com",
+    projectId: "taifa-238ff",
+    storageBucket: "taifa-238ff.firebasestorage.app",
+    messagingSenderId: "52633590916",
+    appId: "1:52633590916:web:c208ddf6a5b0dcc280b6d1"
+  };
+  var ONAY_SURUM = 2;            // gizlilik / KVKK metni değişince artar; eski onaylılara yeniden sorulur
+                                 // 2 (2026-12-08): KVKK aydınlatma "okudum, anladım" + açık rıza "kabul ediyorum" ikisi de zorunlu;
+                                 // onay belgesi yalnız ikisi de verilince yazılır (Firestore kuralı değişmedi: surum, tarih, veli)
+  var DENEME = "karneGecmis";    // deneme deneme ayrı belgelere bölünür
+  // Buluta gidebilen anahtarlar (firestore.rules'taki listeyle AYNI olmalı)
+  var IZINLI = [
+    "karnePlanSurec", "karneTamam",
+    "karnePlanSaat", "karnePlanDers", "karnePlanEsik", "karnePlanGun", "karnePlanElle", "karnePlanEkTur",
+    "karneAzSoru", "karneSecim2", "karneYksNet", "karneKodlar",
+    "lgs-puan-2026", "lgs-puan-2026-il", "karneSira26", "karneTercih26",
+    "bg_scores", "bg_detay"
+  ];
+  var EN_COK = 300000;           // bir değerin en çok uzunluğu (karakter); kurallardaki sınırın altında
+  var ARALIK = 15000;            // giriş yapılmışken eşitleme aralığı (ms)
+
+  // ---------- cihaz deposu (gizli sekmede hata verebilir) ----------
+  function lsOku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsYaz(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsSil(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function jsonOku(k, bos) { try { var v = JSON.parse(lsOku(k)); return v && typeof v === "object" ? v : bos; } catch (e) { return bos; } }
+
+  // kısa özet (cyrb53): değişti mi diye bakmak ve deneme belge adı için
+  function ozet(s) {
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (var i = 0, c; i < s.length; i++) { c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    var n = 4294967296 * (2097151 & h2) + (h1 >>> 0);
+    return ("00000000000000" + n.toString(16)).slice(-14);
+  }
+  function cihazKimligi() {
+    var c = lsOku("taifaCihaz");
+    if (!c) { c = Math.random().toString(36).slice(2, 10); lsYaz("taifaCihaz", c); }
+    return c;
+  }
+
+  // ---------- durum ----------
+  var A = null, U = null, F = null, auth = null, db = null;   // firebase-app / -auth / -firestore
+  var kul = null, onayli = false, hazirlaniyor = false, sonEsitleme = 0, bultDeneme = 0;
+  var dinleyiciler = [], zamanlayici = null, calisiyor = false, bekleyen = false;
+
+  function haber(olay) {
+    dugmeGuncelle();
+    dinleyiciler.slice().forEach(function (f) { try { f(olay); } catch (e) { console.warn(e); } });
+  }
+  function durum() {
+    return {
+      giris: !!kul, onayli: onayli, hazirlaniyor: hazirlaniyor,
+      ad: kul ? (kul.displayName || "") : "", eposta: kul ? (kul.email || "") : "",
+      harf: kul ? ((kul.displayName || kul.email || "?").trim().charAt(0).toLocaleUpperCase("tr")) : "",
+      sonEsitleme: sonEsitleme, denemeSayisi: bultDeneme
+    };
+  }
+
+  // ---------- Firebase'i yükle (yalnız gerekince) ----------
+  var yukleSoz = null;
+  function yukle() {
+    if (yukleSoz) return yukleSoz;
+    hazirlaniyor = true; haber({ tur: "durum" });
+    yukleSoz = Promise.all([import(CDN + "firebase-app.js"), import(CDN + "firebase-auth.js"), import(CDN + "firebase-firestore.js")])
+      .then(function (m) {
+        A = m[0]; U = m[1]; F = m[2];
+        var app = A.initializeApp(AYAR);
+        auth = U.getAuth(app); auth.languageCode = "tr";
+        db = F.getFirestore(app);
+        return new Promise(function (coz) {
+          var ilk = true;
+          U.onAuthStateChanged(auth, function (u) {
+            var s = oturum(u);
+            if (ilk) { ilk = false; s.then(coz, coz); }
+          });
+        });
+      })
+      .catch(function (e) { console.warn("Hesap: yüklenemedi", e); yukleSoz = null; hazirlaniyor = false; haber({ tur: "durum" }); throw e; });
+    return yukleSoz;
+  }
+
+  // ---------- oturum ----------
+  async function oturum(u) {
+    kul = u || null; onayli = false;
+    if (!u) {
+      durdur(); lsSil("taifaGiris"); hazirlaniyor = false; haber({ tur: "durum" });
+      return;
+    }
+    lsYaz("taifaGiris", "1");
+    hazirlaniyor = true; haber({ tur: "durum" });
+    try {
+      var ref = F.doc(db, "kullanicilar", u.uid);
+      var s = await F.getDoc(ref);
+      var v = s.exists() ? s.data() : null;
+      if (!v || !v.onay || v.onay.surum < ONAY_SURUM) {
+        var onay = await onayEkrani();
+        if (!onay) { hazirlaniyor = false; await U.signOut(auth); return; }   // hiçbir şey yazılmadı
+        var simdi = Date.now();
+        await F.setDoc(ref, { olusturma: (v && v.olusturma) || simdi, sonGiris: simdi, onay: { surum: ONAY_SURUM, tarih: simdi, veli: onay.veli } });
+      } else {
+        await F.setDoc(ref, { olusturma: v.olusturma || Date.now(), sonGiris: Date.now(), onay: v.onay });
+      }
+      onayli = true;
+      await ilkEsitleme(u);
+      baslat();
+    } catch (e) {
+      console.warn("Hesap: oturum açılamadı", e);
+      bildir("Hesabına şu an ulaşılamadı. Kayıtların bu cihazda duruyor; sonra yeniden denenecek.");
+    }
+    hazirlaniyor = false; haber({ tur: "durum" });
+  }
+
+  // ---------- bulut ve cihaz verisi ----------
+  async function bulutuOku(uid) {
+    var b = { kayit: {}, deneme: {} };
+    var k = await F.getDocs(F.collection(db, "kullanicilar", uid, "kayit"));
+    k.forEach(function (d) { b.kayit[d.id] = d.data(); });
+    var t = await F.getDocs(F.collection(db, "kullanicilar", uid, "deneme"));
+    t.forEach(function (d) { b.deneme[d.id] = d.data(); });
+    return b;
+  }
+  function yerelDenemeler() {
+    var G = jsonOku(DENEME, {}), m = {};
+    Object.keys(G).forEach(function (aday) {
+      (Array.isArray(G[aday]) ? G[aday] : []).forEach(function (d) {
+        if (!d || !d.id) return;
+        m[ozet(aday + "\u0001" + d.id)] = { aday: aday, did: String(d.id), deger: JSON.stringify(d) };
+      });
+    });
+    return m;
+  }
+  // denemeleri cihaza geri yaz: silinenleri çıkar, yenileri ekle, eklenen adayın listesini z'ye göre sırala
+  function denemeleriUygula(silinecek, eklenecek) {
+    if (!silinecek.length && !eklenecek.length) return;
+    var G = jsonOku(DENEME, {}), sil = {}, dokunulan = {};
+    silinecek.forEach(function (x) { sil[x] = 1; });
+    Object.keys(G).forEach(function (aday) {
+      if (!Array.isArray(G[aday])) return;
+      G[aday] = G[aday].filter(function (d) { return !(d && d.id && sil[ozet(aday + "\u0001" + d.id)]); });
+      if (!G[aday].length) delete G[aday];
+    });
+    eklenecek.forEach(function (x) {
+      try { var d = JSON.parse(x.deger); (G[x.aday] = G[x.aday] || []).push(d); dokunulan[x.aday] = 1; } catch (e) {}
+    });
+    Object.keys(dokunulan).forEach(function (a) { G[a].sort(function (p, q) { return (p.z || 0) - (q.z || 0); }); });
+    if (Object.keys(G).length) lsYaz(DENEME, JSON.stringify(G)); else lsSil(DENEME);
+  }
+  function iz() { var v = jsonOku("taifaIz", {}); v.kayit = v.kayit || {}; v.deneme = v.deneme || {}; return v; }
+  function zaman() { return jsonOku("taifaZaman", {}); }
+
+  // ---------- ilk eşitleme (girişte, her sayfa açılışında) ----------
+  async function ilkEsitleme(u) {
+    var bulut = await bulutuOku(u.uid);
+    if (lsOku("taifaUid") !== u.uid) {
+      // bu cihaz bu hesapla ilk kez eşitleniyor: cihazdakileri habersiz yükleme
+      // yalnız deneme karnesi varsa sorulur (ortak bilgisayarda başkasının karnesi hesaba geçmesin); ayar ve kodlar sorulmadan eklenir
+      // (2026-12-08, kullanıcı: "plan/ayar kayıtları" sorusu kafa karıştırıyordu)
+      var yd = yerelDenemeler(), adlar = [];
+      Object.keys(yd).forEach(function (id) {
+        if (bulut.deneme[id]) return;
+        try { var d = JSON.parse(yd[id].deger); adlar.push(d.sinavAd || "adsız deneme"); } catch (e) { adlar.push("adsız deneme"); }
+      });
+      if (adlar.length) {
+        var liste = adlar.slice(0, 4).join(", ") + (adlar.length > 4 ? " ve " + (adlar.length - 4) + " deneme daha" : "");
+        var ekle = await sor("Bu karneler senin mi?",
+          "Bu cihazda daha önce yüklenmiş " + adlar.length + " deneme karnesi var: " + liste + ". Hesabına ekleyelim mi?",
+          "Evet, benim; hesabıma ekle", "Hayır, benim değil");
+        if (!ekle) yereliTemizle();
+      }
+      lsYaz("taifaIz", "{}");
+      lsYaz("taifaUid", u.uid);
+    }
+    await birlestir(u.uid, bulut);
+  }
+
+  // üç yönlü birleştirme: cihaz · bulut · son eşitlenen hâl (taifaIz)
+  async function birlestir(uid, bulut) {
+    var I = iz(), Z = zaman(), degisen = [], yazilar = [], cihaz = cihazKimligi();
+    IZINLI.forEach(function (k) {
+      var yv = lsOku(k), b = bulut.kayit[k], ih = I.kayit[k];
+      var yh = yv == null ? null : ozet(yv), bh = b ? ozet(String(b.deger)) : null;
+      if (yh === bh) { if (yh) I.kayit[k] = yh; else delete I.kayit[k]; return; }
+      var bulutAl = function () { lsYaz(k, String(b.deger)); Z[k] = b.guncel || 0; I.kayit[k] = bh; degisen.push(k); };
+      var cihazGonder = function () {
+        if (yv.length > EN_COK) return;
+        var g = Z[k] || Date.now(); Z[k] = g;
+        yazilar.push([["kayit", k], { deger: yv, guncel: g, cihaz: cihaz }, function () { I.kayit[k] = yh; }]);
+      };
+      if (!b) {                                  // bulutta yok
+        if (ih) { lsSil(k); delete I.kayit[k]; degisen.push(k); }   // başka cihazda silinmiş
+        else cihazGonder();
+      } else if (yv == null) {                   // cihazda yok
+        if (ih) yazilar.push([["kayit", k], null, function () { delete I.kayit[k]; }]);   // bu cihazda silinmiş
+        else bulutAl();
+      } else if (ih === yh) bulutAl();           // cihaz değişmemiş, bulut yeni
+      else if (ih === bh) cihazGonder();         // bulut değişmemiş, cihaz yeni
+      else if ((Z[k] || 0) > (b.guncel || 0)) cihazGonder(); else bulutAl();   // ikisi de değişmiş: son değişen kazanır
+    });
+
+    var yd = yerelDenemeler(), sil = [], ekle = [];
+    Object.keys(yd).forEach(function (id) {
+      var x = yd[id], h = ozet(x.deger);
+      if (bulut.deneme[id]) { I.deneme[id] = ozet(String(bulut.deneme[id].deger)); if (I.deneme[id] !== h) { sil.push(id); ekle.push(bulut.deneme[id]); I.deneme[id] = ozet(String(bulut.deneme[id].deger)); } return; }
+      if (I.deneme[id]) { sil.push(id); delete I.deneme[id]; return; }        // başka cihazda silinmiş
+      if (x.deger.length > EN_COK) return;
+      yazilar.push([["deneme", id], { aday: x.aday, did: x.did, deger: x.deger, guncel: Date.now() }, function () { I.deneme[id] = h; }]);
+    });
+    Object.keys(bulut.deneme).forEach(function (id) {
+      if (yd[id]) return;
+      if (I.deneme[id]) yazilar.push([["deneme", id], null, function () { delete I.deneme[id]; }]);   // bu cihazda silinmiş
+      else { ekle.push(bulut.deneme[id]); I.deneme[id] = ozet(String(bulut.deneme[id].deger)); }
+    });
+    if (sil.length || ekle.length) { denemeleriUygula(sil, ekle); degisen.push(DENEME); }
+
+    await yazilariGonder(uid, yazilar);
+    lsYaz("taifaIz", JSON.stringify(I)); lsYaz("taifaZaman", JSON.stringify(Z));
+    bultDeneme = Object.keys(I.deneme).length; sonEsitleme = Date.now();
+    if (degisen.length) haber({ tur: "veri", anahtarlar: degisen });
+  }
+
+  async function yazilariGonder(uid, yazilar) {
+    for (var i = 0; i < yazilar.length; i += 400) {
+      var parca = yazilar.slice(i, i + 400), batch = F.writeBatch(db);
+      parca.forEach(function (y) {
+        var ref = F.doc(db, "kullanicilar", uid, y[0][0], y[0][1]);
+        if (y[1]) batch.set(ref, y[1]); else batch.delete(ref);
+      });
+      try { await batch.commit(); parca.forEach(function (y) { y[2](); }); }
+      catch (e) { console.warn("Hesap: yazılamadı", e); }   // iz güncellenmez; bir sonraki eşitlemede yeniden denenir
+    }
+  }
+
+  // ---------- sürekli eşitleme: cihazdaki değişikliği buluta it ----------
+  async function esitle() {
+    if (!kul || !onayli) return;
+    if (calisiyor) { bekleyen = true; return; }
+    calisiyor = true;
+    try {
+      var I = iz(), Z = zaman(), yazilar = [], cihaz = cihazKimligi(), simdi = Date.now();
+      IZINLI.forEach(function (k) {
+        var v = lsOku(k), h = v == null ? null : ozet(v);
+        if (h === (I.kayit[k] || null)) return;
+        if (v == null) { yazilar.push([["kayit", k], null, function () { delete I.kayit[k]; }]); return; }
+        if (v.length > EN_COK) return;
+        Z[k] = simdi;
+        yazilar.push([["kayit", k], { deger: v, guncel: simdi, cihaz: cihaz }, function () { I.kayit[k] = h; }]);
+      });
+      var yd = yerelDenemeler();
+      Object.keys(yd).forEach(function (id) {
+        var x = yd[id], h = ozet(x.deger);
+        if (I.deneme[id] === h || x.deger.length > EN_COK) return;
+        yazilar.push([["deneme", id], { aday: x.aday, did: x.did, deger: x.deger, guncel: simdi }, function () { I.deneme[id] = h; }]);
+      });
+      Object.keys(I.deneme).forEach(function (id) {
+        if (!yd[id]) yazilar.push([["deneme", id], null, function () { delete I.deneme[id]; }]);
+      });
+      if (yazilar.length) {
+        await yazilariGonder(kul.uid, yazilar);
+        lsYaz("taifaIz", JSON.stringify(I)); lsYaz("taifaZaman", JSON.stringify(Z));
+        bultDeneme = Object.keys(I.deneme).length;
+      }
+      sonEsitleme = Date.now();
+    } catch (e) { console.warn("Hesap: eşitlenemedi", e); }
+    calisiyor = false;
+    if (bekleyen) { bekleyen = false; esitle(); }
+  }
+  function gizlenince() { if (document.visibilityState === "hidden") esitle(); }
+  function baslat() {
+    durdur();
+    zamanlayici = setInterval(esitle, ARALIK);
+    document.addEventListener("visibilitychange", gizlenince);
+  }
+  function durdur() {
+    if (zamanlayici) clearInterval(zamanlayici);
+    zamanlayici = null;
+    document.removeEventListener("visibilitychange", gizlenince);
+  }
+  var yakinda = null;
+  function birazSonraEsitle() { if (!kul) return; clearTimeout(yakinda); yakinda = setTimeout(esitle, 1500); }
+
+  // ---------- cihazdaki kayıtları sil (çıkışta) ----------
+  function yereliTemizle() {
+    IZINLI.concat([DENEME, "taifaIz", "taifaZaman", "taifaUid"]).forEach(lsSil);
+  }
+
+  // ---------- giriş / çıkış ----------
+  function uygulamaIci() {
+    var ua = navigator.userAgent || "";
+    return /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|MicroMessenger|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua);
+  }
+  async function giris() {
+    if (uygulamaIci()) { ac(); return; }
+    // açılır pencere tıklamadan hemen sonra açılmalı: Firebase önceden yüklüyse beklemeden aç
+    try {
+      if (!U) await yukle();
+      var p = new U.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+      await U.signInWithPopup(auth, p);
+      kapat();
+    } catch (e) { girisHatasi(e); }
+  }
+  function adres() {
+    var u = new URL(location.href);
+    ["apiKey", "oobCode", "mode", "lang", "continueUrl", "tenantId"].forEach(function (p) { u.searchParams.delete(p); });
+    return u.toString();
+  }
+  async function epostaGiris(eposta) {
+    eposta = String(eposta || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta)) throw new Error("eposta");
+    await yukle();
+    await U.sendSignInLinkToEmail(auth, eposta, { url: adres(), handleCodeInApp: true });
+    lsYaz("taifaEposta", eposta);
+  }
+  async function epostaBaglantisiylaGel() {
+    await yukle();
+    if (!U.isSignInWithEmailLink(auth, location.href)) return;
+    var eposta = lsOku("taifaEposta");
+    if (!eposta) eposta = await epostaSor();
+    if (!eposta) { history.replaceState(null, "", adres()); return; }
+    try {
+      await U.signInWithEmailLink(auth, eposta, location.href);
+      lsSil("taifaEposta");
+    } catch (e) {
+      bildir("Bu giriş bağlantısı geçersiz ya da süresi dolmuş. Yeni bağlantı iste.");
+    }
+    history.replaceState(null, "", adres());
+  }
+  async function cikis() {
+    try { await Promise.race([esitle(), new Promise(function (r) { setTimeout(r, 4000); })]); } catch (e) {}
+    durdur();
+    try { if (auth) await U.signOut(auth); } catch (e) {}
+    yereliTemizle(); lsSil("taifaGiris");
+    location.reload();
+  }
+  async function hesabiSil(cihazdakilerDe) {
+    if (!kul) return;
+    var u = kul, uid = u.uid;
+    // silme yakın zamanda giriş ister; Google'da hemen yeniden doğrula (tıklamanın içinde)
+    var son = Date.parse(u.metadata && u.metadata.lastSignInTime) || 0;
+    if (Date.now() - son > 4 * 60 * 1000) {
+      var google = (u.providerData || []).some(function (p) { return p.providerId === "google.com"; });
+      if (!google) throw new Error("yeniden-giris");
+      await U.reauthenticateWithPopup(u, new U.GoogleAuthProvider());
+    }
+    durdur();
+    var b = await bulutuOku(uid), yazilar = [];
+    Object.keys(b.kayit).forEach(function (k) { yazilar.push([["kayit", k], null, function () {}]); });
+    Object.keys(b.deneme).forEach(function (k) { yazilar.push([["deneme", k], null, function () {}]); });
+    await yazilariGonder(uid, yazilar);
+    await F.deleteDoc(F.doc(db, "kullanicilar", uid));
+    await U.deleteUser(u);
+    lsSil("taifaIz"); lsSil("taifaZaman"); lsSil("taifaUid"); lsSil("taifaGiris");
+    if (cihazdakilerDe) yereliTemizle();
+    location.reload();
+  }
+  function girisHatasi(e) {
+    var c = (e && e.code) || "";
+    if (/popup-closed-by-user|cancelled-popup-request/.test(c)) return;
+    if (/popup-blocked/.test(c)) return bildir("Tarayıcın giriş penceresini engelledi. Açılır pencereye izin verip yeniden dene.");
+    if (/network-request-failed/.test(c)) return bildir("İnternet bağlantısı kurulamadı. Biraz sonra yeniden dene.");
+    if (/unauthorized-domain|operation-not-allowed/.test(c)) return bildir("Giriş bu adreste henüz açık değil.");
+    console.warn(e); bildir("Giriş yapılamadı. Biraz sonra yeniden dene.");
+  }
+
+  // ---------- görünüm ----------
+  var CSS =
+    "#th-perde{position:fixed;inset:0;z-index:10000;background:rgba(31,41,55,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}" +
+    "#th-kutu{background:#fff;color:#1F2937;border-radius:18px;max-width:460px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:24px 22px;box-shadow:0 18px 50px rgba(0,0,0,.25);font-size:17px;line-height:1.5}" +
+    "#th-kutu h2{margin:0 0 10px;font-size:23px;line-height:1.25;font-weight:800;color:#0D47A1}" +
+    "#th-kutu p{margin:0 0 12px}#th-kutu ul{margin:0 0 14px;padding-left:20px}#th-kutu li{margin:0 0 7px}" +
+    "#th-kutu a{color:#0D47A1;font-weight:700}" +
+    "#th-kutu .th-d{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin:8px 0 0;padding:10px 16px;border-radius:12px;border:2px solid #FF7A00;background:#FF7A00;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;text-align:center}" +
+    "#th-kutu .th-d:disabled{opacity:.45;cursor:not-allowed}" +
+    "#th-kutu .th-d.ikinci{background:#fff;color:#0D47A1;border-color:#0D47A1}" +
+    "#th-kutu .th-d.google{background:#fff;color:#1F2937;border-color:#D0D5DD}" +
+    "#th-kutu .th-d.sil{background:#fff;color:#B42318;border-color:#B42318}" +
+    "#th-kutu .th-d.sil.dolu{background:#B42318;color:#fff}" +
+    "#th-kutu .th-ya{display:flex;align-items:center;gap:10px;margin:16px 0 6px;color:#667085;font-size:16px}#th-kutu .th-ya:before,#th-kutu .th-ya:after{content:'';flex:1;border-top:1px solid #E4E7EC}" +
+    "#th-kutu input[type=email]{width:100%;box-sizing:border-box;min-height:50px;padding:10px 14px;border:2px solid #D0D5DD;border-radius:12px;font:inherit;font-size:17px}" +
+    "#th-kutu input[type=email]:focus{outline:none;border-color:#0D47A1}" +
+    "#th-kutu label.th-s{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;cursor:pointer}#th-kutu label.th-s input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#FF7A00}" +
+    "#th-kutu .th-not{font-size:16px;color:#475467}" +
+    "#th-kutu .th-baslik{margin:14px 0 6px;font-size:16px;font-weight:800;color:#0D47A1}" +
+    "#th-kutu table.th-fark{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:16px;line-height:1.35}" +
+    "#th-kutu .th-fark th,#th-kutu .th-fark td{padding:8px 6px;border-bottom:1px solid #E4E7EC;vertical-align:middle}" +
+    "#th-kutu .th-fark thead th{font-size:16px;font-weight:800;color:#0D47A1;text-align:center;width:72px;border-bottom:2px solid #D0D5DD}" +
+    "#th-kutu .th-fark tbody th{text-align:left;font-weight:600}" +
+    "#th-kutu .th-fark td{text-align:center;font-size:20px;font-weight:900}#th-kutu .th-fark td.var{color:#FF7A00}#th-kutu .th-fark td.yok{color:#98A2B3}" +
+    "#th-kutu .th-uyari{background:#FFF4E5;border:2px solid #FFD8A8;border-radius:12px;padding:12px 14px;margin:0 0 12px}" +
+    "#th-kutu .th-kapat{float:right;margin:-8px -6px 0 8px;background:none;border:none;font-size:28px;line-height:1;color:#667085;cursor:pointer;padding:4px 8px}" +
+    "#th-bildirim{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10001;max-width:min(92vw,520px);background:#1F2937;color:#fff;border-radius:14px;padding:14px 18px;font:600 16px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}";
+  function stil() {
+    if (document.getElementById("th-stil")) return;
+    var s = document.createElement("style"); s.id = "th-stil"; s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  function el(etiket, ozellik, cocuklar) {
+    var e = document.createElement(etiket);
+    if (ozellik) Object.keys(ozellik).forEach(function (k) {
+      if (k === "metin") e.textContent = ozellik[k];
+      else if (k === "sinif") e.className = ozellik[k];
+      else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), ozellik[k]);
+      else e.setAttribute(k, ozellik[k]);
+    });
+    (cocuklar || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+  // 2026-12-08: giriş yapanla yapmayan arasındaki fark (kullanıcı isteği). gizlilik.html'deki tabloyla aynı tutulur.
+  var FARK = [["Bütün araçları kullanırsın",1,1],["Karnen analiz edilir, haftalık planın kurulur",1,1],["Kayıtların bu cihazda durur",1,1],["Kayıtların hesabında da saklanır",0,1],["Başka telefon ve bilgisayarda da açılır",0,1],["Telefon değişince ya da tarayıcı temizlenince kaybolmaz",0,1]];
+  function farkTablosu() {
+    var isaret = function (v) { return el("td", { sinif: v ? "var" : "yok", "aria-label": v ? "var" : "yok" }, [v ? "✓" : "–"]); };
+    return el("table", { sinif: "th-fark" }, [
+      el("thead", null, [el("tr", null, [el("th", { scope: "col" }, [""]), el("th", { scope: "col" }, ["Üyeliksiz"]), el("th", { scope: "col" }, ["Üye"])])]),
+      el("tbody", null, FARK.map(function (r) { return el("tr", null, [el("th", { scope: "row" }, [r[0]]), isaret(r[1]), isaret(r[2])]); }))
+    ]);
+  }
+  var perde = null, kapaninca = null;
+  function pencere(icerik, kapatilabilir, kapaninca_) {
+    stil(); kapat(true);
+    kapaninca = kapaninca_ || null;
+    var kutu = el("div", { id: "th-kutu", role: "dialog", "aria-modal": "true" });
+    if (kapatilabilir) kutu.appendChild(el("button", { sinif: "th-kapat", type: "button", "aria-label": "Kapat", onclick: function () { kapat(); } }, ["×"]));
+    icerik.forEach(function (c) { kutu.appendChild(c); });
+    perde = el("div", { id: "th-perde" }, [kutu]);
+    if (kapatilabilir) perde.addEventListener("click", function (e) { if (e.target === perde) kapat(); });
+    document.body.appendChild(perde);
+    var ilk = kutu.querySelector("input,button:not(.th-kapat)"); if (ilk) try { ilk.focus({ preventScroll: true }); } catch (e) {}
+    return kutu;
+  }
+  function kapat(sessiz) {
+    if (perde) { perde.remove(); perde = null; }
+    var f = kapaninca; kapaninca = null;
+    if (f && !sessiz) f();
+  }
+  var bildirimZ = null;
+  function bildir(metin) {
+    stil();
+    var b = document.getElementById("th-bildirim");
+    if (!b) { b = el("div", { id: "th-bildirim", role: "status" }); document.body.appendChild(b); }
+    b.textContent = metin; clearTimeout(bildirimZ);
+    bildirimZ = setTimeout(function () { b.remove(); }, 7000);
+  }
+  function sor(baslik, metin, evet, hayir) {
+    return new Promise(function (coz) {
+      pencere([
+        el("h2", { metin: baslik }), el("p", { metin: metin }),
+        el("button", { sinif: "th-d", type: "button", onclick: function () { kapat(true); coz(true); } }, [evet]),
+        el("button", { sinif: "th-d ikinci", type: "button", onclick: function () { kapat(true); coz(false); } }, [hayir])
+      ], false);
+    });
+  }
+  function epostaSor() {
+    return new Promise(function (coz) {
+      var girdi = el("input", { type: "email", autocomplete: "email", placeholder: "ornek@gmail.com", "aria-label": "E-posta adresin" });
+      pencere([
+        el("h2", { metin: "Girişi tamamla" }),
+        el("p", { metin: "Bağlantıyı istediğin e-posta adresini yaz." }),
+        girdi,
+        el("button", { sinif: "th-d", type: "button", onclick: function () { var v = girdi.value.trim(); if (v) { kapat(true); coz(v); } } }, ["Giriş yap"])
+      ], true, function () { coz(null); });
+    });
+  }
+
+  // ilk girişte onay ekranı (karar 2: 18 yaş altı için veli onayı satırı; 2026-12-08 KVKK: aydınlatma + açık rıza ayrı ayrı)
+  function onayEkrani() {
+    return new Promise(function (coz) {
+      var okudum = el("input", { type: "checkbox" });
+      var kabul = el("input", { type: "radio", name: "th-riza" }), ret = el("input", { type: "radio", name: "th-riza" });
+      var buyuk = el("input", { type: "radio", name: "th-yas" }), kucuk = el("input", { type: "radio", name: "th-yas" });
+      var retNot = el("div", { sinif: "th-uyari", style: "display:none" }, [
+        el("p", { metin: "Açık rıza vermezsen hesap açılmaz ve hiçbir şey kaydedilmez. Site girişsiz, bütün araçlarıyla bugünkü gibi çalışır." })
+      ]);
+      var devam = el("button", { sinif: "th-d", type: "button", disabled: "disabled", onclick: function () {
+        if (ret.checked) { kapat(true); coz(null); return; }
+        kapat(true); coz({ veli: kucuk.checked });
+      } }, ["Onayla ve devam et"]);
+      var bak = function () {
+        retNot.style.display = ret.checked ? "" : "none";
+        if (ret.checked) { devam.disabled = false; devam.textContent = "Girişsiz devam et"; devam.className = "th-d ikinci"; return; }
+        devam.textContent = "Onayla ve devam et"; devam.className = "th-d";
+        devam.disabled = !(okudum.checked && kabul.checked && (buyuk.checked || kucuk.checked));
+      };
+      [okudum, kabul, ret, buyuk, kucuk].forEach(function (x) { x.addEventListener("change", bak); });
+      var bag = function (adres, yazi) { return el("a", { href: adres, target: "_blank", rel: "noopener" }, [yazi]); };
+      pencere([
+        el("h2", { metin: "Hesabına kaydetmeden önce" }),
+        el("ul", null, [
+          el("li", { metin: "Karne sonuçların (deneme adı, tarih, netler, konu sonuçları), haftalık planın ve ayarların hesabında saklanır. Başka cihazdan girince de karşına gelir." }),
+          el("li", { metin: "Karne PDF'in hesaba yüklenmez; yine yalnız cihazında okunur." }),
+          el("li", { metin: "Kayıtlarını yalnız sen görebilirsin. İstediğin an \"Hesabımı sil\" ile hepsi silinir." }),
+          el("li", { metin: "Kayıtlar Avrupa'daki Google sunucularında durur." })
+        ]),
+        el("p", { sinif: "th-baslik", metin: "1. Aydınlatma" }),
+        el("label", { sinif: "th-s" }, [okudum, el("span", null, [bag("/kvkk.html", "KVKK Aydınlatma Metni"), "'ni okudum, anladım."])]),
+        el("p", { sinif: "th-baslik", metin: "2. Açık rıza" }),
+        el("label", { sinif: "th-s" }, [kabul, el("span", null, [bag("/kvkk.html#acik-riza", "Açık Rıza Metni"), "'ni okudum, kabul ediyorum."])]),
+        el("label", { sinif: "th-s" }, [ret, el("span", { metin: "Kabul etmiyorum." })]),
+        retNot,
+        el("p", { sinif: "th-baslik", metin: "3. Yaş" }),
+        el("label", { sinif: "th-s" }, [buyuk, el("span", { metin: "18 yaşından büyüğüm." })]),
+        el("label", { sinif: "th-s" }, [kucuk, el("span", { metin: "18 yaşından küçüğüm; velim de bu metinleri okudu ve onayladı." })]),
+        devam,
+        el("button", { sinif: "th-d ikinci", type: "button", onclick: function () { kapat(true); coz(null); } }, ["Vazgeç (hiçbir şey kaydedilmez)"])
+      ], false);
+    });
+  }
+
+  function saat(ms) { var d = new Date(ms); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+
+  function girisPenceresi() {
+    var ici = uygulamaIci();
+    var girdi = el("input", { type: "email", autocomplete: "email", placeholder: "ornek@gmail.com", "aria-label": "E-posta adresin" });
+    var gonder = el("button", { sinif: "th-d ikinci", type: "button" }, ["E-postama giriş bağlantısı gönder"]);
+    var sonuc = el("p", { sinif: "th-not", "aria-live": "polite" });
+    gonder.addEventListener("click", function () {
+      gonder.disabled = true; sonuc.textContent = "Gönderiliyor…";
+      epostaGiris(girdi.value).then(function () {
+        sonuc.textContent = "Bağlantıyı gönderdik: " + girdi.value.trim() + ". E-postandaki bağlantıya dokun. Gelmezse istenmeyen kutusuna bak.";
+      }, function (e) {
+        gonder.disabled = false;
+        sonuc.textContent = e && e.message === "eposta" ? "E-posta adresini kontrol et." : "Gönderilemedi. Biraz sonra yeniden dene.";
+      });
+    });
+    var parca = [
+      el("h2", { metin: "Üye ol / Giriş yap" }),
+      el("p", { metin: "Ayrı bir üyelik formu yok: ilk kez girdiğinde hesabın kendiliğinden açılır. Üye olursan karne sonuçların ve haftalık planın her cihazda seninle gelir. Üye olmadan da her şey çalışır." }),
+      farkTablosu()
+    ];
+    if (ici) {
+      var kopya = el("button", { sinif: "th-d ikinci", type: "button" }, ["Sayfa adresini kopyala"]);
+      kopya.addEventListener("click", function () {
+        try { navigator.clipboard.writeText(location.href).then(function () { kopya.textContent = "Kopyalandı ✓"; }); } catch (e) {}
+      });
+      parca.push(el("div", { sinif: "th-uyari" }, [
+        el("p", { metin: "Bu sayfa bir uygulamanın (WhatsApp, Instagram…) içinde açıldı. Google burada girişe izin vermiyor." }),
+        el("p", { metin: "Sağ üstteki ⋮ ya da ··· düğmesine dokun, \"Tarayıcıda aç\"ı seç. Sonra yeniden \"Üye ol / Giriş yap\"a bas." }),
+        kopya
+      ]));
+      parca.push(el("p", { sinif: "th-not", metin: "Ya da e-postana giriş bağlantısı gönderelim:" }));
+    } else {
+      parca.push(el("button", { sinif: "th-d google", type: "button", onclick: giris }, [
+        el("span", { "aria-hidden": "true", style: "font-weight:900;font-size:20px;color:#4285F4" }, ["G"]), "Google ile giriş yap"]));
+      parca.push(el("div", { sinif: "th-ya", metin: "ya da" }));
+    }
+    parca.push(girdi, gonder, sonuc);
+    parca.push(el("p", { sinif: "th-not" }, [el("a", { href: "/gizlilik.html" }, ["Gizlilik metni"])]));
+    pencere(parca, true);
+  }
+
+  function hesabimPenceresi() {
+    var d = durum();
+    var bilgi = d.hazirlaniyor ? "Kayıtların eşitleniyor…" :
+      (d.denemeSayisi ? d.denemeSayisi + " deneme hesabında kayıtlı." : "Hesabında henüz deneme yok.") +
+      (d.sonEsitleme ? " Son eşitleme: " + saat(d.sonEsitleme) + "." : "");
+    var silAlani = el("div");
+    var silBas = el("button", { sinif: "th-d sil", type: "button" }, ["Hesabımı sil"]);
+    silBas.addEventListener("click", function () {
+      var cihaz = el("input", { type: "checkbox" });
+      var sonuc = el("p", { sinif: "th-not", "aria-live": "polite" });
+      var evet = el("button", { sinif: "th-d sil dolu", type: "button" }, ["Evet, hesabımı kalıcı olarak sil"]);
+      evet.addEventListener("click", function () {
+        evet.disabled = true; sonuc.textContent = "Siliniyor…";
+        hesabiSil(cihaz.checked).catch(function (e) {
+          evet.disabled = false;
+          sonuc.textContent = e && e.message === "yeniden-giris"
+            ? "Güvenlik için önce çıkış yapıp yeniden gir, sonra hemen silebilirsin."
+            : "Silinemedi. Biraz sonra yeniden dene.";
+        });
+      });
+      silAlani.replaceChildren(
+        el("div", { sinif: "th-uyari" }, [
+          el("p", { metin: "Hesabın ve hesabındaki bütün kayıtlar kalıcı olarak silinir. Geri alınamaz." }),
+          el("label", { sinif: "th-s" }, [cihaz, el("span", { metin: "Bu cihazdaki kayıtlar da silinsin." })]),
+          evet, sonuc
+        ]));
+    });
+    silAlani.appendChild(silBas);
+    pencere([
+      el("h2", { metin: "Hesabım" }),
+      el("p", null, [el("b", { metin: d.ad || d.eposta }), d.ad && d.eposta ? el("span", { sinif: "th-not", metin: " · " + d.eposta }) : null]),
+      el("p", { metin: bilgi }),
+      el("button", { sinif: "th-d ikinci", type: "button", onclick: function () { this.disabled = true; this.textContent = "Çıkış yapılıyor…"; cikis(); } }, ["Çıkış yap"]),
+      el("p", { sinif: "th-not", metin: "Çıkınca bu cihazdaki kayıtların silinir; hesabında durur." }),
+      silAlani,
+      el("p", { sinif: "th-not", style: "margin-top:14px" }, [el("a", { href: "/gizlilik.html" }, ["Gizlilik metni"])])
+    ], true);
+  }
+
+  function ac() {
+    if (kul) hesabimPenceresi(); else girisPenceresi();
+    // Google penceresi beklemeden açılabilsin diye Firebase'i arkada hazırla (yalnız kullanıcı istediğinde)
+    if (!kul && !uygulamaIci()) yukle().catch(function () {});
+  }
+
+  // menüdeki düğme (menu.js #umut-hesap koyar)
+  function dugmeGuncelle() {
+    var b = document.getElementById("umut-hesap");
+    if (!b) return;
+    var d = durum();
+    var yazi = b.querySelector(".u-yazi"), harf = b.querySelector(".u-harf"), simge = b.querySelector(".u-simge");
+    if (d.giris) {
+      if (!harf) { harf = el("span", { sinif: "u-harf", "aria-hidden": "true" }); b.insertBefore(harf, b.firstChild); }
+      harf.textContent = d.harf || "?"; if (simge) simge.style.display = "none";
+      if (yazi) yazi.textContent = "Hesabım";
+      b.classList.add("girildi"); b.setAttribute("aria-label", "Hesabım"); b.title = "Hesabım";
+    } else {
+      if (harf) harf.remove(); if (simge) simge.style.display = "";
+      if (yazi) yazi.textContent = hazirlaniyor ? "Bekle…" : "Üye ol / Giriş yap";
+      b.classList.remove("girildi"); b.setAttribute("aria-label", "Üye ol / Giriş yap"); b.removeAttribute("title");
+    }
+  }
+
+  window.Hesap = {
+    oku: function (k) { return lsOku(k); },
+    yaz: function (k, v) { var ok = lsYaz(k, v); birazSonraEsitle(); return ok; },
+    sil: function (k) { lsSil(k); birazSonraEsitle(); },
+    durum: durum,
+    ac: ac,
+    giris: giris,
+    epostaGiris: epostaGiris,
+    cikis: cikis,
+    hesabiSil: hesabiSil,
+    esitle: esitle,
+    dinle: function (f) { dinleyiciler.push(f); return function () { dinleyiciler = dinleyiciler.filter(function (x) { return x !== f; }); }; }
+  };
+
+  // ---------- açılış ----------
+  function basla() {
+    dugmeGuncelle();
+    var s = location.search;
+    if (/[?&]oobCode=/.test(s) && /[?&]mode=signIn/.test(s)) epostaBaglantisiylaGel().catch(function (e) { console.warn(e); });
+    else if (lsOku("taifaGiris") === "1") yukle().catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", basla); else basla();
+})();
