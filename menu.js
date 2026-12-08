@@ -129,6 +129,16 @@
     "@media " + GENIS + "{#umut-hesap{order:-2;margin:0 0 10px;padding:11px 14px;gap:10px;border-radius:12px;font-size:16px;justify-content:flex-start;background:" + K + ";border:none;color:#fff}" +
     "#umut-hesap:hover{background:#111827;color:#fff}#umut-hesap .u-simge{display:block;width:22px;height:22px;padding:4px;border-radius:50%;background:" + T + ";color:#fff;box-sizing:content-box}" +
     "#umut-hesap.girildi{padding:8px 12px;background:#F2F4F7;color:" + K + "}#umut-hesap.girildi:hover{background:#E9ECF1}#umut-hesap.girildi .u-yazi{display:inline}}" +
+    // 2026-12-08 (kullanıcı: "mobilde nasıl oturum açacağız"): telefonda giriş düğmesi yazılı olur.
+    // İç sayfalar: simgenin yanında "Giriş" (giriş yapılınca yalnız baş harf). Ana sayfa (menüsüz): sağ üstte yalnız hesap düğmesi, tam yazıyla.
+    ".u-kisa{display:none}" +
+    "@media(max-width:700px){#umut-hesap:not(.girildi){width:auto;padding:0 12px 0 9px;gap:5px;font-weight:800;font-size:15px}#umut-hesap:not(.girildi) .u-kisa{display:inline}}" +
+    "@media(max-width:374px){#umut-hesap:not(.girildi){padding:0 9px 0 7px;font-size:14.5px}}" +
+    "@media not all and " + GENIS + "{html.umut-ana #umut-modul-nav{display:flex!important;position:relative;justify-content:flex-end;background:none;border:none;box-shadow:none;padding:10px 12px 0}" +
+    "html.umut-ana #umut-modul-nav>*:not(#umut-hesap){display:none!important}" +
+    "html.umut-ana #umut-hesap{width:auto;height:44px;margin:0;padding:0 14px 0 10px;gap:7px;background:" + M + ";border-color:" + M + ";color:#fff;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(13,71,161,.25)}" +
+    "html.umut-ana #umut-hesap .u-kisa{display:none}html.umut-ana #umut-hesap .u-yazi{display:inline}html.umut-ana #umut-hesap .u-simge{display:block}" +
+    "html.umut-ana #umut-hesap.girildi{padding:0 14px 0 4px;background:#fff;color:" + K + ";border-color:" + T + "}html.umut-ana #umut-hesap.girildi .u-yazi{display:inline}html.umut-ana #umut-hesap .u-harf{width:34px;height:34px}}" +
     "@media print{#umut-modul-nav{display:none!important}html{padding-left:0!important}}" +
     // sayfa içi bağlantılar menünün altında kalmasın
     "html{scroll-padding-top:var(--umut-nav-h,0px)}";
@@ -218,7 +228,7 @@
   var kir = document.createElement("span"); kir.className = "umut-kir"; kir.setAttribute("aria-hidden", "true"); nav.appendChild(kir); // telefonda satır başı
   // hesap düğmesi: içini hesap.js günceller (giriş yapılınca baş harf); hesap.js her sayfaya buradan eklenir
   var hd = document.createElement("button"); hd.type = "button"; hd.id = "umut-hesap"; hd.setAttribute("aria-label", "Üye ol / Giriş yap");
-  hd.innerHTML = '<svg class="u-simge" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="u-yazi">Üye ol / Giriş yap</span>';
+  hd.innerHTML = '<svg class="u-simge" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="u-yazi">Üye ol / Giriş yap</span><span class="u-kisa" aria-hidden="true">Giriş</span>';
   hd.addEventListener("click", function (e) { e.stopPropagation(); if (window.Hesap) window.Hesap.ac(); });
   nav.appendChild(hd);
   if (!document.querySelector("script[src='/hesap.js']")) { var hs = document.createElement("script"); hs.src = "/hesap.js"; hs.async = true; (document.head || html).appendChild(hs); }
