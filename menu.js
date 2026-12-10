@@ -13,7 +13,8 @@
    2026-12-08: üyelik — menünün sonunda "Giriş yap" düğmesi (#umut-hesap; girişten sonra baş harf → Hesabım) ve her sayfaya /hesap.js eklenir.
    Firebase'i hesap.js yalnız gerekince yükler. Önceki: _eski/menu_2026-12-08_uyelik_oncesi.js
    2026-12-08: sol menü tasarımı — LGS ve YKS birer pastel dosya (büyük ad dilde, yanında kimin için), "Karnemi Analiz Et" dosyada beyaz kâğıt;
-   bağlantılarda LGS/YKS öneki kalktı; hesap düğmesi koyu. Telefonda OYSS alt satırda, "Ana Sayfa" gizli (hesap düğmesi üst satıra sığsın). Önceki: _eski/menu_2026-12-08_sol_menu_tasarim_oncesi.js */
+   bağlantılarda LGS/YKS öneki kalktı; hesap düğmesi koyu. Telefonda OYSS alt satırda, "Ana Sayfa" gizli (hesap düğmesi üst satıra sığsın). Önceki: _eski/menu_2026-12-08_sol_menu_tasarim_oncesi.js
+   2026-12-10: Ücretsiz Kaynaklar (solda en altta "Kaynaklar" başlığı, üst şeritte kendi düğmesi; LGS → #8, YKS → #12). Önceki: _eski/menu_2026-12-10_ucretsiz_kaynaklar_oncesi.js */
 (function () {
   var MODULLER = [
     ["/", "Ana Sayfa"],  // 2026-12-05: kök adres "Ölçme ve Değerlendirme Araçları" giriş sayfası; Ek Yerleştirme Robotu kaldırıldı (yedek: GitHub_yukleme/_eski)
@@ -22,15 +23,19 @@
     { ad: "LGS", kim: "8. sınıf", alt: [
       ["/karnemi-analiz-et.html?sinav=lgs", "Karnemi Analiz Et"],  // ?sinav: sayfa o sınavın örnek karnesini gösterir · karne sayfası LGS ve YKS karnesini okur: iki grupta da
       ["/lgs-puan.html", "Puan ve Yüzdelik"],
-      ["/lgs-konu-dagilimi.html", "Konu Dağılımı"] ] },  // 2026-12-07
+      ["/lgs-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07
+      ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"] ] },  // 2026-12-10: 8. sınıf kaynakları
     { ad: "YKS", kim: "11–12. sınıf ve mezun", alt: [
       ["/karnemi-analiz-et.html?sinav=yks", "Karnemi Analiz Et"],
       ["/yks-puan.html", "Puan ve Sıra"],  // 2026-12-06: Karnemi Analiz Et içinden ayrı modül yapıldı
-      ["/yks-konu-dagilimi.html", "Konu Dağılımı"] ] },  // 2026-12-07 (TYT, SAY, EA, SÖZ, DİL)
+      ["/yks-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07 (TYT, SAY, EA, SÖZ, DİL)
+      ["/ucretsiz-kaynaklar.html#12", "Ücretsiz MEB Kaynakları"] ] },  // 2026-12-10: 12. sınıf kaynakları
     { ad: "OYSS", kim: "5–11. sınıf", tek: ["/oyss.html", "Senaryo Kitapçıkları"] },  // 2026-12-08: üst şeritte "OYSS" düğmesi; solda "OYSS" başlığı altında bağlantı
     { baslik: "Herkes için" },  // yalnız sol menüde görünen ara başlık
     ["/baglam-gucu.html", "Okuma Antrenmanı"],  // 2026-12-08: sayfa, kart ve arama başlığı da bu adı taşır (kullanıcı kararı: her aracın tek adı)
-    ["/renk/", "Rengini Bul"]  // 2026-12-08: sayfa, kart ve arama başlığı da bu adı taşır
+    ["/renk/", "Rengini Bul"],  // 2026-12-08: sayfa, kart ve arama başlığı da bu adı taşır
+    // 2026-12-10 (kullanıcı): sol menünün altında, üst şeritte kendi düğmesi ("Kaynaklar"); 5–12. sınıf ücretsiz kaynaklar
+    { ad: "Kaynaklar", kim: "5–12. sınıf", tek: ["/ucretsiz-kaynaklar.html", "Ücretsiz MEB Kaynakları"] }
   ];
   var yol = location.pathname.replace(/index\.html$/, "");
   var html = document.documentElement;
@@ -74,6 +79,8 @@
     // telefon (2026-12-08): üst satır logo + LGS + YKS + hesap; OYSS alt satıra iner (üst satırda yer kalmayınca hesap düğmesi tek başına bir satıra düşüyordu);
     // "Ana Sayfa" telefonda gizli (logo ana sayfaya götürür)
     "@media(max-width:700px){#umut-modul-nav>a[href='/']:not(.umut-logo){display:none}.umut-grup.umut-tekli{order:3;flex:1 1 auto;text-align:center}" +
+    // 2026-12-10: "Kaynaklar" eklenince alt satıra dört bağlantı sığmadı (375 px'te 367 px gerekiyor): alt bağlantılar ikişer ikişer, eşit genişlikte
+    "#umut-modul-nav>a:not(.umut-logo),.umut-grup.umut-tekli{flex:1 1 40%!important}" +
     "#umut-modul-nav .umut-grup>a.umut-tek{display:block;padding:10px 8px}#umut-modul-nav .umut-grup>a.umut-tek[aria-current]{background:" + M + ";color:#fff}}" +
     // ana sayfa: menü yalnız geniş ekranda (telefon ve tablette ana sayfanın kendi düzeni kalır)
     "@media not all and " + GENIS + "{html.umut-ana #umut-modul-nav{display:none}html.umut-ana{padding-top:0!important}}" +
@@ -110,6 +117,8 @@
     // tablet (701–1099 px): üst şerit tek satırda kalsın diye iç boşluk azalır; 860 px altında "Ana Sayfa" gizlenir (logo ana sayfaya götürür)
     "@media(min-width:701px) and (max-width:1099px){#umut-modul-nav a,#umut-modul-nav .umut-grup>a.umut-tek,.umut-grup>button{padding-left:10px;padding-right:10px}}" +
     "@media(min-width:701px) and (max-width:859px){#umut-modul-nav>a[href='/']:not(.umut-logo){display:none}}" +
+    // 2026-12-10: "Kaynaklar" eklenince dar tablette (768 px) hesap düğmesi ikinci satıra düşüyordu: boşluklar biraz daralır
+    "@media(min-width:701px) and (max-width:859px){#umut-modul-nav{gap:4px;padding-left:10px;padding-right:10px}#umut-modul-nav a,#umut-modul-nav .umut-grup>a.umut-tek,.umut-grup>button{padding-left:7px;padding-right:7px}}" +
     // 2026-12-08 (kullanıcı): LGS ve YKS grupları pastel renkle ayrılır (LGS açık mavi, YKS açık şeftali; ana sayfadaki sütunlarla aynı aile)
     ".g-lgs>button{background:#EAF2FF}.g-yks>button{background:#FFF0E3}" +
     ".g-lgs .umut-acilir{background:#F4F8FF}.g-yks .umut-acilir{background:#FFF7F0}" +
