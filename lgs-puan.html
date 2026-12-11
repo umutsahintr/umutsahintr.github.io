@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-tema-destek>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,19 +30,19 @@
     --gold:#FF7A00; --gold-soft:#FFF1E5; --good:#1c8a5a; --good-soft:#e2f5ec; --bad:#b42318; --bad-soft:#fdecea;
     --shadow:0 1px 2px rgba(31,41,55,.05), 0 12px 28px -18px rgba(31,41,55,.30);
     --yt:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Arial,Helvetica,sans-serif;
-    color-scheme:light;
+    
   }
   *{box-sizing:border-box}
   html,body{margin:0}
   html{background:var(--bg)}
-  body{min-height:100vh;background:radial-gradient(1200px 520px at 15% 0,#E6ECF7 0,rgba(230,236,247,0) 70%),var(--bg);color:var(--text);font:500 16px/1.5 var(--yt);-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;background:radial-gradient(1200px 520px at 15% 0,var(--yuzey2) 0,rgba(230,236,247,0) 70%),var(--bg);color:var(--text);font:500 16px/1.5 var(--yt);-webkit-font-smoothing:antialiased}
   main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
   h1{font-size:clamp(24px,4.5vw,34px);line-height:1.2;margin:8px 0 6px;color:var(--text)}
   .alt{color:var(--text-2);margin:0 0 20px}
   .izgara{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
   @media (max-width:760px){.izgara{grid-template-columns:1fr}}
-  .kart{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:18px}
-  .kart h2{font-size:18px;font-weight:800;letter-spacing:-.2px;margin:0 0 12px}
+  .kart{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:none;padding:18px}
+  .kart h2{font-size:18px;font-weight:800;letter-spacing:0;margin:0 0 12px}
   table{width:100%;border-collapse:collapse}
   th{font-size:13px;color:var(--text-2);font-weight:700;text-align:center;padding:6px 4px;border-bottom:1px solid var(--border)}
   th:first-child,td:first-child{text-align:left}
@@ -111,6 +111,26 @@
   th,.ders small,.uyari,button,.kutu .e,.serit-etk,.not,.sayac,.kaynak,.lfil label,.lbilgi,.lok b,.lok small,.ldaha{font-size:16px}
   .lgrp>h3{font-size:17px}
   .lok small{opacity:.85}
+
+/* 2026-12-11 yeni tasarım (belgeler/tasarim/TASARIM_KURALLARI.md): Bricolage başlık, Onest gövde, lacivert yazı, tek vurgu turuncu, açık ve koyu mod. Önceki hâl: sayfanın _eski/ kopyası */
+:root{--zemin:#F2F5FA;--yuzey:#fff;--yuzey2:#E9EEF6;--cizgi:#DCE3EE;--cizgi2:#B9C4D6;--yazi:#0B1F44;--yazi2:#43516B;--yazi3:#5E6B82;--vurgu:#FF7A00;--vurgu-yazi:#B84D00;--vurgu-zemin:#FFF0E2;--mavi-yazi:#0D47A1;--kot-zemin:#FBEAE8;--iyi-zemin:#E6F3EF;
+--ink:var(--yazi);--bg:var(--zemin);--kart:var(--yuzey);--soluk:var(--yazi2);--tur:var(--vurgu);--mavi:#0D47A1;--yt:"Onest","Segoe UI",system-ui,sans-serif;--bt:"Bricolage Grotesque","Onest",system-ui,sans-serif}
+html[data-tema=koyu]{color-scheme:dark;--zemin:#07101F;--yuzey:#172C50;--yuzey2:#213C68;--cizgi:#2C4878;--cizgi2:#5574A8;--yazi:#F1F4FA;--yazi2:#C3CEE0;--yazi3:#98A8C2;--vurgu:#FF8A1F;--vurgu-yazi:#FFA24A;--vurgu-zemin:#28487C;--mavi-yazi:#9DBEF2;--mavi:#2F64C0;--kot-zemin:#4A2A3A;--iyi-zemin:#1D4A4A;--iyi:#5CC8A8;--kot:#FF8A80;--d:#5CC8A8;--y:#FF8A80;--b:#5574A8;--o-k:#FF6B6B;--o-b:#FF8A6B;--o-t:#FFA24A;--o-s:#F2C94C;--o-y:#6FCF7F}
+h1,h2,h3,.kahraman .ad,.kutu b,.dnet b,.oran>div>b,.oran2 b,.gk b,.sm3 b,.orenk b,.mini b,.pot b{font-family:var(--bt);letter-spacing:-.01em}
+h2,h3{font-weight:700}
+header.tai-bas{background:none!important;border:0!important;box-shadow:none!important;padding:8px 0 12px!important;color:var(--yazi)}
+header.tai-bas::before{display:none!important}
+header.tai-bas h1{font:800 clamp(34px,5.4vw,56px)/1.05 var(--bt)!important;letter-spacing:-.03em!important;color:var(--vurgu)!important}
+header.tai-bas h1 span{color:inherit!important}
+header.tai-bas>img{background:var(--yuzey2)!important}
+button{border-radius:99px}
+html[data-tema=koyu] input,html[data-tema=koyu] select,html[data-tema=koyu] textarea{background:var(--yuzey2);color:var(--yazi);border-color:var(--cizgi2)}
+html[data-tema=koyu] a{color:var(--mavi-yazi)}
+html,body{background:var(--zemin)!important}
+/* lgs-puan kendi değişkenleri → ortak değişkenler */
+:root{--bg:var(--zemin);--surface:var(--yuzey);--surface-2:var(--yuzey2);--border:var(--cizgi);--text:var(--yazi);--text-2:var(--yazi2);--text-mute:var(--yazi3);--accent:#0D47A1;--accent-ink:#fff;--accent-soft:#E7EEF9;--gold:var(--vurgu);--gold-soft:var(--vurgu-zemin);--shadow:none;--yt:"Onest","Segoe UI",system-ui,sans-serif}
+html[data-tema=koyu]{--accent:#7FA8F0;--accent-ink:#0B1F44;--accent-soft:#213C68;--good:#5CC8A8;--good-soft:#1D4A4A;--bad:#FF8A80;--bad-soft:#4A2A3A;--g-r:#1D3F44;--g-r2:#24504F;--g-s:#3F3A28;--g-s2:#4D4630;--g-h:#40283A;--g-h2:#4E3045;--g-u:#3E2636;--g-u2:#4C2D42;--g-y:var(--yuzey);--g-y2:var(--yuzey2);--g-ink:var(--yazi)}
+.kart{box-shadow:none;border:1px solid var(--cizgi)}
 </style>
 </head>
 <body>
