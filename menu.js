@@ -161,6 +161,18 @@
   css += "@media(max-width:700px){.g-lgs .umut-acilir{left:0;right:auto}}@media(min-width:701px) and (max-width:919px){#umut-hesap{padding:0}}"; // 2026-12-11: telefonda LGS listesi ekran dışına taşmasın; dar tablette simge ezilmesin
   if (yol === "/lgs-puan.html") css += "@media(min-width:701px){.sonuc{top:calc(var(--umut-nav-h,0px) + 12px)!important}}";
   css += "@media(max-width:700px){html{scroll-padding-top:0}}";
+  // 2026-12-11 (kullanıcı videosu): PC'de alçak pencerede sol menü sığmıyor, kendi içinde kayıyordu. Aralıklar sıkışır; menü kaydırılınca sayfa birlikte kaymaz.
+  css += "@media " + GENIS + "{#umut-modul-nav{overscroll-behavior:contain}}" +
+    "@media " + GENIS + " and (max-height:1020px){#umut-modul-nav{padding-top:16px;padding-bottom:16px}#umut-modul-nav .umut-logo{margin-bottom:10px}.umut-grup,.umut-baslik{margin-top:12px!important}" +
+    "#umut-modul-nav a,#umut-modul-nav .umut-acilir a{padding-top:6px;padding-bottom:6px}#umut-modul-nav .umut-acilir a:first-child{padding-top:9px;padding-bottom:9px}}" +
+    // 1080p ekranda %125 ölçek, 768p ve 720p ekranlar: kullanılabilir yükseklik 590–860 px (2026-12-11, kullanıcı)
+    "@media " + GENIS + " and (max-height:860px){#umut-modul-nav{padding-top:12px;padding-bottom:12px}#umut-modul-nav .umut-logo img{width:124px}#umut-modul-nav .umut-logo{margin-bottom:6px}.umut-grup,.umut-baslik{margin-top:8px!important}" +
+    "#umut-modul-nav a,#umut-modul-nav .umut-acilir a{padding-top:3px;padding-bottom:3px;line-height:1.3}#umut-modul-nav .umut-acilir a:first-child{padding-top:6px;padding-bottom:6px;margin-bottom:2px}.umut-gbas .u-dil{font-size:22px;padding:6px 12px 3px}.umut-acilir{padding:5px 8px}}" +
+    "@media " + GENIS + " and (max-height:680px){.umut-gbas .u-dil{font-size:19px;padding:4px 10px 2px}.umut-gbas .u-kim{font-size:15px;padding-bottom:4px}#umut-modul-nav a,#umut-modul-nav .umut-acilir a{padding-top:2px;padding-bottom:2px}#umut-modul-nav .umut-acilir a:first-child{padding-top:4px;padding-bottom:4px}.umut-grup,.umut-baslik{margin-top:6px!important}}" +
+    "@media " + GENIS + " and (max-height:660px){#umut-modul-nav{padding-top:8px;padding-bottom:8px}#umut-modul-nav .umut-logo img{width:104px}#umut-modul-nav .umut-logo{margin-bottom:10px}#umut-modul-nav a,#umut-modul-nav .umut-acilir a{padding-top:1px;padding-bottom:1px;line-height:1.25}#umut-modul-nav .umut-acilir a:first-child{padding-top:3px;padding-bottom:3px}.umut-grup,.umut-baslik{margin-top:4px!important}.umut-acilir{padding:3px 8px}}" +
+    "@media " + GENIS + " and (max-height:590px){#umut-modul-nav>a[href='/']:not(.umut-logo){display:none}#umut-modul-nav .umut-logo img{width:92px}.umut-gbas .u-dil{font-size:17px}#umut-hesap{padding-top:5px!important;padding-bottom:5px!important}#tai-tema{width:32px!important;height:32px!important}}" +
+    // tema düğmesi logonun hizasında kalsın (sıkışan kademelerde üst boşluk azalıyor)
+    "@media " + GENIS + " and (max-height:1020px){#tai-tema{top:16px}}@media " + GENIS + " and (max-height:860px){#tai-tema{top:8px}}@media " + GENIS + " and (max-height:660px){#tai-tema{top:5px;width:34px;height:34px}}";
   var stil = document.createElement("style");
   stil.id = "umut-modul-nav-stil";
   stil.textContent = css;
@@ -267,6 +279,11 @@
   html.insertBefore(nav, document.body);
 
   var genis = window.matchMedia ? window.matchMedia(GENIS) : { matches: false };
+  // 2026-12-11 (kullanıcı): PC'de sol menü yukarı aşağı oynamaz; imleç menüdeyken tekerlek sayfayı da kaydırmaz.
+  // Menü her yükseklikte sığacak biçimde sıkışır (CSS); yine de sığmazsa (çok alçak pencere) yalnız menü kayar, sayfaya geçmez.
+  nav.addEventListener("wheel", function (e) { if (!genis.matches || e.ctrlKey) return;
+    var asagi = e.deltaY > 0, tasar = nav.scrollHeight > nav.clientHeight + 1;
+    if (!tasar || (asagi && nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 1) || (!asagi && nav.scrollTop <= 0)) e.preventDefault(); }, { passive: false });
   function olc() {
     // sol sütunda ya da gizliyken (ana sayfa, dar ekran) sayfanın üstünde menü payı yok
     html.style.setProperty("--umut-nav-h", (genis.matches ? 0 : nav.offsetHeight) + "px");
