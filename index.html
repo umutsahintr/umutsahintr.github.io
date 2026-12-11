@@ -214,6 +214,13 @@
     .ss-ac{display:flex;position:fixed;right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;rotate:180deg;border:1px solid var(--cizgi2);border-left:none;border-radius:0 12px 12px 0;background:var(--yuzey);color:var(--yazi);padding:14px 8px;font:600 15px var(--govde);cursor:pointer;z-index:900}
     body:not(.ss-gizli) .ss-ac{display:none}
   }
+  /* 2026-12-11 (kullanıcı): panelde her sınav türü tek kutu; başlığı kutunun tepesinde donuk, altı kayar; kutu bitince sıradakinin başlığı gelir */
+  @media(min-width:1360px){
+    .ss-bolum{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:14px}
+    .ss-bolum>.ss-baslik{position:sticky;top:-16px;z-index:3;display:block;margin:0;padding:10px 14px;border-radius:13px 13px 0 0;background:#0B1F44;color:#fff!important;box-shadow:0 1px 0 var(--cizgi)}
+    html[data-tema=koyu] .ss-bolum>.ss-baslik{background:#2A4A7E;padding:10px 14px}
+    .ss-bolum>.ss-liste{border:none;border-radius:0 0 14px 14px;background:transparent}
+  }
   @media(min-width:1600px){:root{--sag:400px}.kap{max-width:1100px}}
 </style>
 </head>
