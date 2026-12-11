@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-tema-destek>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,21 +20,30 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/gorsel/simge-32.png">
 <link rel="apple-touch-icon" href="/gorsel/simge-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://taifakocluk.com/#site","name":"TaiFA","url":"https://taifakocluk.com/","inLanguage":"tr"},{"@type":"Organization","@id":"https://taifakocluk.com/#kurum","name":"TaiFA","url":"https://taifakocluk.com/","logo":"https://taifakocluk.com/gorsel/logo.png"},{"@type":"WebPage","@id":"https://taifakocluk.com/lgs-konu-dagilimi.html#sayfa","url":"https://taifakocluk.com/lgs-konu-dagilimi.html","name":"LGS Konu Dağılımı 2018–2026: Hangi Konudan Kaç Soru? | TaiFA","description":"LGS 2018–2026: Türkçe, Matematik, Fen Bilimleri, İnkılap Tarihi, Din Kültürü ve İngilizce konularından yıl yıl kaç soru çıktı, yıllık ortalama.","inLanguage":"tr","isPartOf":{"@id":"https://taifakocluk.com/#site"},"breadcrumb":{"@id":"https://taifakocluk.com/lgs-konu-dagilimi.html#iz"}},{"@type":"BreadcrumbList","@id":"https://taifakocluk.com/lgs-konu-dagilimi.html#iz","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://taifakocluk.com/"},{"@type":"ListItem","position":2,"name":"LGS Konu Dağılımı"}]},{"@type":"WebApplication","name":"LGS Konu Dağılımı","url":"https://taifakocluk.com/lgs-konu-dagilimi.html","description":"LGS 2018–2026: Türkçe, Matematik, Fen Bilimleri, İnkılap Tarihi, Din Kültürü ve İngilizce konularından yıl yıl kaç soru çıktı, yıllık ortalama.","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"provider":{"@id":"https://taifakocluk.com/#kurum"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* 2026-12-08: TaiFA kimliği (ana sayfayla aynı renkler ve yazı tipi; koyu tema kaldırıldı). Sayfa başı (.tai-bas) menu.js'ten gelir. */
-  :root{--bg:#F2F4F7;--surface:#fff;--surface-2:#F6F8FB;--border:#E5E7EB;--text:#1F2937;--text-2:#5B6472;--text-mute:#8791A3;
-    --accent:#0D47A1;--accent-ink:#fff;--accent-soft:#E7EEF9;--gold:#FF7A00;--gold-soft:#FFF1E5;--dis:#ECEFF4;
-    --shadow:0 1px 2px rgba(31,41,55,.05),0 12px 28px -18px rgba(31,41,55,.30);--yt:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Arial,Helvetica,sans-serif;color-scheme:light}
+  /* 2026-12-11 yeni tasarım: renkler ana sayfayla aynı, açık ve koyu mod (menu.js'teki ay/güneş düğmesi) */
+  :root{--bg:#F2F5FA;--surface:#fff;--surface-2:#E9EEF6;--border:#DCE3EE;--text:#0B1F44;--text-2:#43516B;--text-mute:#5E6B82;
+    --accent:#0D47A1;--accent-ink:#fff;--accent-soft:#E7EEF9;--gold:#FF7A00;--gold-soft:#FFF0E2;--dis:#ECEFF4;
+    --shadow:none;--yt:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--bas:"Bricolage Grotesque","Onest",system-ui,sans-serif;color-scheme:light}
+  html[data-tema=koyu]{--bg:#07101F;--surface:#172C50;--surface-2:#213C68;--border:#2C4878;--text:#F1F4FA;--text-2:#C3CEE0;--text-mute:#98A8C2;
+    --accent:#7FB0FF;--accent-ink:#0B1F44;--accent-soft:#213C68;--gold:#FF8A1F;--gold-soft:#28487C;--dis:#0F1E38;color-scheme:dark}
+  /* menu.js bu adları kullanır (ana sayfayla aynı değerler); yoksa koyu modda menü açık renkte kalır */
+  :root{--zemin:#F2F5FA;--yuzey:#fff;--yuzey2:#E9EEF6;--cizgi:#DCE3EE;--cizgi2:#B9C4D6;--yazi:#0B1F44;--yazi2:#43516B;--yazi3:#5E6B82;--vurgu:#FF7A00;--vurgu-yazi:#B84D00;--vurgu-zemin:#FFF0E2;--mavi:#0D47A1;--dugme:#0B1F44;--dugme-yazi:#fff}
+  html[data-tema=koyu]{--zemin:#07101F;--yuzey:#172C50;--yuzey2:#213C68;--cizgi:#2C4878;--cizgi2:#5574A8;--yazi:#F1F4FA;--yazi2:#C3CEE0;--yazi3:#98A8C2;--vurgu:#FF8A1F;--vurgu-yazi:#FFA24A;--vurgu-zemin:#28487C;--mavi:#7FB0FF;--dugme:#FF8A1F;--dugme-yazi:#0B1F44}
+  h1,.kart h2{font-family:var(--bas);letter-spacing:-.02em}
   *{box-sizing:border-box} html,body{margin:0} [hidden]{display:none!important}
   html{background:var(--bg)}
-  body{min-height:100vh;background:radial-gradient(1200px 520px at 15% 0,#E6ECF7 0,rgba(230,236,247,0) 70%),var(--bg);color:var(--text);font:500 16px/1.5 var(--yt);-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--yt);-webkit-font-smoothing:antialiased}
   main{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
   h1{font-size:clamp(24px,4.5vw,34px);line-height:1.2;margin:8px 0 6px}
   .alt{color:var(--text-2);margin:0 0 18px}
   /* Ders sahnesi: Tai, seçilen dersin ortamında (gorsel/sahne-*.webp; belgeler/kimlik/sahne.js üretir) */
   .kbas{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
   .kbas>div{min-width:0}
-  .sahne{flex:none;display:block;width:min(48%,360px);height:auto;aspect-ratio:8/5;border-radius:16px;border:1px solid var(--border);background:#EEF2F8;box-shadow:0 10px 24px -16px rgba(31,41,55,.35)}
+  .sahne{flex:none;display:block;width:min(48%,360px);height:auto;aspect-ratio:8/5;border-radius:16px;border:1px solid var(--border);background:var(--surface-2)}
   @media(max-width:640px){.kbas{flex-direction:column-reverse;align-items:stretch;gap:10px}.sahne{width:100%}}
   .sekme{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
   .sekme button{font:700 15px var(--yt);padding:9px 18px;border-radius:999px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
