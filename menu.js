@@ -41,6 +41,9 @@
   var html = document.documentElement;
   var GENIS = "(min-width:1100px)", YAN = 264; // sol menü: bu genişlikten itibaren; sütun genişliği (px)
   if (yol === "/") html.classList.add("umut-ana");
+  var DESTEK = html.hasAttribute("data-tema-destek"), tema = "acik";
+  try { tema = localStorage.getItem("taiTema") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "acik"); } catch (e) {}
+  if (DESTEK && tema === "koyu") html.setAttribute("data-tema", "koyu");
 
   var T = "#FF7A00", M = "#0D47A1", K = "#1F2937";
   var css =
@@ -144,7 +147,7 @@
     "@media(max-width:700px){#umut-hesap:not(.girildi){width:auto;padding:0 12px 0 9px;gap:5px;font-weight:800;font-size:15px}#umut-hesap:not(.girildi) .u-kisa{display:inline}}" +
     "@media(max-width:374px){#umut-hesap:not(.girildi){padding:0 9px 0 7px;font-size:14.5px}}" +
     "@media not all and " + GENIS + "{html.umut-ana #umut-modul-nav{display:flex!important;position:relative;justify-content:flex-end;background:none;border:none;box-shadow:none;padding:10px 12px 0}" +
-    "html.umut-ana #umut-modul-nav>*:not(#umut-hesap){display:none!important}" +
+    "html.umut-ana #umut-modul-nav>*:not(#umut-hesap):not(.umut-logo):not(#tai-tema){display:none!important}" +
     "html.umut-ana #umut-hesap{width:auto;height:44px;margin:0;padding:0 14px 0 10px;gap:7px;background:" + M + ";border-color:" + M + ";color:#fff;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(13,71,161,.25)}" +
     "html.umut-ana #umut-hesap .u-kisa{display:none}html.umut-ana #umut-hesap .u-yazi{display:inline}html.umut-ana #umut-hesap .u-simge{display:block}" +
     "html.umut-ana #umut-hesap.girildi{padding:0 14px 0 4px;background:#fff;color:" + K + ";border-color:" + T + "}html.umut-ana #umut-hesap.girildi .u-yazi{display:inline}html.umut-ana #umut-hesap .u-harf{width:34px;height:34px}}" +
@@ -154,6 +157,8 @@
   // sayfaların kendi yapışkan öğeleri menünün altına yapışsın
   // (telefonda menü sabit olmadığı için yalnız geniş ekranda)
   // (eski robot sayfasının yapışkan şeridi için kural vardı; robot kalktı, 2026-12-05)
+  css += "#umut-modul-nav .umut-acilir a{color:var(--yazi,#0B1F44)}@media(min-width:1100px){#umut-modul-nav .umut-acilir a{color:var(--yazi2,#43516B)}#umut-modul-nav .umut-acilir a:hover{color:var(--yazi,#0B1F44)}#umut-modul-nav .umut-acilir a:first-child{color:var(--yazi,#0B1F44)}}#umut-modul-nav{background:var(--yuzey,#fff);border-bottom:1px solid var(--cizgi,#DCE3EE);box-shadow:none}#umut-modul-nav a,.umut-grup>button,#umut-hesap{font-family:'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important;font-weight:500!important;color:var(--yazi,#0B1F44)}#umut-modul-nav a:hover,.umut-grup>button:hover{color:var(--vurgu-yazi,#B84D00)}#umut-modul-nav a[aria-current],.umut-grup.aktif>button,.umut-grup.g-yks.aktif>button{background:var(--dugme,#0B1F44)!important;color:var(--dugme-yazi,#fff)!important}.umut-grup>button::after{color:var(--yazi3,#5E6B82)}.umut-grup.aktif>button::after{color:inherit}.g-lgs>button,.g-yks>button{background:transparent}.umut-acilir,.g-lgs .umut-acilir,.g-yks .umut-acilir{background:var(--yuzey,#fff);border:1px solid var(--cizgi,#DCE3EE);box-shadow:0 18px 40px -12px rgba(0,0,0,.25)}#umut-modul-nav .umut-acilir a:hover{background:var(--yuzey2,#E9EEF6);color:var(--yazi,#0B1F44)}#umut-hesap{background:var(--dugme,#0B1F44);color:var(--dugme-yazi,#fff);border:none;font-weight:600!important;padding:8px 16px}#umut-hesap:hover{background:var(--dugme,#0B1F44);color:var(--dugme-yazi,#fff);opacity:.88}#umut-hesap .u-harf{background:var(--vurgu,#FF7A00)}#tai-tema{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--cizgi2,#B9C4D6);background:transparent;color:var(--yazi,#0B1F44);display:inline-grid;place-items:center;cursor:pointer;padding:0;margin-left:6px}#tai-tema:hover{background:var(--yuzey2,#E9EEF6)}#tai-tema svg{width:19px;height:19px}#tai-tema .t-gunes{display:none}html[data-tema=koyu] #tai-tema .t-gunes{display:block}html[data-tema=koyu] #tai-tema .t-ay{display:none}#umut-modul-nav a:focus-visible,#umut-hesap:focus-visible,#tai-tema:focus-visible{outline:2.5px solid var(--vurgu,#FF7A00);outline-offset:2px}@media(max-width:700px){#tai-tema{order:1;width:42px;height:42px;margin-left:auto}#umut-hesap{margin-left:6px}}@media(min-width:1100px){#umut-modul-nav{background:var(--zemin,#F2F5FA);border-bottom:none;border-right:1px solid var(--cizgi,#DCE3EE);padding:26px 18px 32px}#umut-modul-nav .umut-logo{margin:0 0 22px}#umut-modul-nav .umut-logo img{width:132px}#tai-tema{position:absolute;top:24px;right:16px;margin:0}#umut-hesap{border-radius:999px;justify-content:center;padding:11px 16px;font-size:16px;background:var(--dugme,#0B1F44);color:var(--dugme-yazi,#fff)}#umut-hesap:hover{background:var(--dugme,#0B1F44)}#umut-hesap .u-simge{background:none;padding:0;width:20px;height:20px;color:inherit}#umut-hesap.girildi{background:var(--yuzey2,#E9EEF6);color:var(--yazi,#0B1F44)}#umut-modul-nav a{font-size:16px;color:var(--yazi2,#43516B)}#umut-modul-nav a:hover{background:var(--yuzey2,#E9EEF6);color:var(--yazi,#0B1F44)}#umut-modul-nav>a[aria-current],#umut-modul-nav>a[aria-current]:hover,#umut-modul-nav .umut-acilir a[aria-current],#umut-modul-nav .umut-acilir a[aria-current]:hover,#umut-modul-nav .umut-tekli a[aria-current],#umut-modul-nav>a[aria-current]:not([href='/']){background:var(--yuzey2,#E9EEF6)!important;color:var(--yazi,#0B1F44)!important;font-weight:600!important;box-shadow:inset 3px 0 0 var(--vurgu,#FF7A00)!important}.umut-grup{margin-top:26px}.umut-gbas{align-items:baseline;gap:10px;padding:0 12px 6px}.umut-gbas .u-dil{background:none!important;padding:0!important;border-radius:0;color:var(--yazi,#0B1F44)!important;font:800 26px/1 'Bricolage Grotesque','Onest',system-ui,sans-serif!important;letter-spacing:-.03em!important}.umut-gbas .u-dil::after{display:none}.umut-gbas .u-kim{padding:0!important;color:var(--yazi3,#5E6B82)!important;font:500 15px/1.2 'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important}.umut-acilir,.g-lgs .umut-acilir,.g-yks .umut-acilir{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}#umut-modul-nav .umut-acilir a{padding:8px 12px;font-weight:500!important}#umut-modul-nav .umut-acilir a:first-child{background:var(--yuzey,#fff);box-shadow:0 0 0 1px var(--cizgi,#DCE3EE);color:var(--yazi,#0B1F44);font-weight:600!important;font-size:16px;padding:11px 12px;margin:0 0 6px}#umut-modul-nav .umut-acilir a:first-child::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--vurgu,#FF7A00);margin:0 9px 2px 0;vertical-align:middle}#umut-modul-nav .umut-acilir a:first-child:hover{box-shadow:0 0 0 1px var(--cizgi2,#B9C4D6)}.umut-tekli{margin-top:26px}.umut-tekli .umut-gbas{padding:0 12px 6px}.umut-tekli .u-dil{font-size:20px!important}.umut-baslik{margin:26px 0 6px;color:var(--yazi,#0B1F44);font:700 20px/1.2 'Bricolage Grotesque','Onest',system-ui,sans-serif;letter-spacing:-.02em}}@media not all and (min-width:1100px){html.umut-ana #umut-modul-nav{padding:14px 16px 0;align-items:center}html.umut-ana #umut-modul-nav .umut-logo{margin-right:auto}html.umut-ana #umut-modul-nav .umut-logo img{height:32px}html.umut-ana #umut-hesap{background:var(--dugme,#0B1F44);color:var(--dugme-yazi,#fff);border:none;box-shadow:none;font-weight:600!important;height:42px}html.umut-ana #tai-tema{order:0;margin-left:0}}";
+  css += "@media(max-width:700px){.g-lgs .umut-acilir{left:0;right:auto}}@media(min-width:701px) and (max-width:919px){#umut-hesap{padding:0}}"; // 2026-12-11: telefonda LGS listesi ekran dışına taşmasın; dar tablette simge ezilmesin
   if (yol === "/lgs-puan.html") css += "@media(min-width:701px){.sonuc{top:calc(var(--umut-nav-h,0px) + 12px)!important}}";
   css += "@media(max-width:700px){html{scroll-padding-top:0}}";
   var stil = document.createElement("style");
@@ -166,7 +171,7 @@
   // Renkler sayfanın kendi değişkenleri varsa onlara uyar (--surface, --text, --border), yoksa TaiFA renkleri.
   if (!document.querySelector("link[href*='Plus+Jakarta+Sans']")) {
     var yt = document.createElement("link"); yt.rel = "stylesheet";
-    yt.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap";
+    yt.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap";
     (document.head || html).appendChild(yt);
   }
   var YT = "'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,Arial,sans-serif";
@@ -196,7 +201,7 @@
   var aktifA = null;
   // solda logo (ana sayfaya götürür); "Ana Sayfa" düğmesi de kalır
   var logo = document.createElement("a"); logo.className = "umut-logo"; logo.href = "/"; logo.setAttribute("aria-label", "TaiFA ana sayfa");
-  var li = document.createElement("img"); li.src = "/gorsel/logo.png"; li.alt = "TaiFA"; li.width = 103; li.height = 34; logo.appendChild(li); nav.appendChild(logo);
+  var li = document.createElement("img"); li.src = DESTEK && tema === "koyu" ? "/gorsel/logo-koyu.png" : "/gorsel/logo.png"; li.alt = "TaiFA"; li.width = 103; li.height = 34; logo.appendChild(li); nav.appendChild(logo);
   var bag = function (m) {
     var a = document.createElement("a");
     a.href = m[0];
@@ -239,6 +244,19 @@
   var hd = document.createElement("button"); hd.type = "button"; hd.id = "umut-hesap"; hd.setAttribute("aria-label", "Üye ol / Giriş yap");
   hd.innerHTML = '<svg class="u-simge" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="u-yazi">Üye ol / Giriş yap</span><span class="u-kisa" aria-hidden="true">Giriş</span>';
   hd.addEventListener("click", function (e) { e.stopPropagation(); if (window.Hesap) window.Hesap.ac(); });
+  if (DESTEK) {
+    var td = document.createElement("button"); td.type = "button"; td.id = "tai-tema";
+    var etiket = function () { td.setAttribute("aria-label", html.getAttribute("data-tema") === "koyu" ? "Açık temaya geç" : "Koyu temaya geç"); };
+    td.innerHTML = '<svg class="t-ay" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="t-gunes" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>';
+    etiket();
+    td.addEventListener("click", function (e) { e.stopPropagation();
+      var k = html.getAttribute("data-tema") !== "koyu";
+      if (k) html.setAttribute("data-tema", "koyu"); else html.removeAttribute("data-tema");
+      li.src = k ? "/gorsel/logo-koyu.png" : "/gorsel/logo.png";
+      try { localStorage.setItem("taiTema", k ? "koyu" : "acik"); } catch (x) {}
+      etiket(); });
+    nav.appendChild(td);
+  }
   nav.appendChild(hd);
   if (!document.querySelector("script[src='/hesap.js']")) { var hs = document.createElement("script"); hs.src = "/hesap.js"; hs.async = true; (document.head || html).appendChild(hs); }
   var kapat = function () { gruplar.forEach(function (x) { x.classList.remove("acik"); x.querySelector("button").setAttribute("aria-expanded", "false"); }); };
