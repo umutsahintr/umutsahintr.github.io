@@ -23,7 +23,6 @@
     { ad: "LGS", kim: "8. sınıf", alt: [
       ["/karnemi-analiz-et.html?sinav=lgs", "Karnemi Analiz Et"],  // ?sinav: sayfa o sınavın örnek karnesini gösterir · karne sayfası LGS ve YKS karnesini okur: iki grupta da
       ["/lgs-puan.html", "Puan ve Yüzdelik"],
-      ["/ozel-yabanci-liseler.html", "Özel Yabancı Liseler"],  // 2026-12-12 (kullanıcı)
       ["/lgs-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07
       ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"] ] },  // 2026-12-10: 8. sınıf kaynakları
     { ad: "YKS", kim: "11–12. sınıf ve mezun", alt: [
