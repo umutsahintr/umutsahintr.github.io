@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "TaiFA: LGS ve YKS Asistanı",
+  "short_name": "TaiFA",
+  "description": "Deneme karneni analiz et, puanını ve sıranı gör, konu dağılımlarına bak, sınava kaç gün kaldığını takip et.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0D47A1",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/gorsel/uygulama-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/gorsel/uygulama-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/gorsel/uygulama-dolu-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Karnemi Analiz Et", "url": "/karnemi-analiz-et.html", "icons": [{ "src": "/gorsel/uygulama-192.png", "sizes": "192x192" }] },
+    { "name": "LGS Puan ve Yüzdelik", "url": "/lgs-puan.html", "icons": [{ "src": "/gorsel/uygulama-192.png", "sizes": "192x192" }] },
+    { "name": "YKS Puan ve Sıra", "url": "/yks-puan.html", "icons": [{ "src": "/gorsel/uygulama-192.png", "sizes": "192x192" }] }
+  ]
+}

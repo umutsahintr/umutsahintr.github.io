@@ -23,6 +23,7 @@
     { ad: "LGS", kim: "8. sınıf", alt: [
       ["/karnemi-analiz-et.html?sinav=lgs", "Karnemi Analiz Et"],  // ?sinav: sayfa o sınavın örnek karnesini gösterir · karne sayfası LGS ve YKS karnesini okur: iki grupta da
       ["/lgs-puan.html", "Puan ve Yüzdelik"],
+      ["/ozel-yabanci-liseler.html", "Özel Yabancı Liseler"],  // 2026-12-12 (kullanıcı)
       ["/lgs-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07
       ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"] ] },  // 2026-12-10: 8. sınıf kaynakları
     { ad: "YKS", kim: "11–12. sınıf ve mezun", alt: [
@@ -336,4 +337,65 @@
   }
   eskileriSil();
   document.addEventListener("DOMContentLoaded", eskileriSil);
+})();
+
+/* 2026-12-12: site telefona uygulama gibi kurulabilir (uygulama.webmanifest + sw.js). Önceki: _eski/menu_2026-12-12_uygulama_oncesi.js
+   Telefon ve tablette: ana sayfada altta tek satırlık öneri (✕ ile bir daha çıkmaz), her sayfanın sonunda kalıcı bağlantı.
+   Kurulu uygulamadan açılınca hiçbiri görünmez. Android'de telefonun kendi penceresi, iPhone'da üç adımlık tarif açılır. */
+(function () {
+  var html = document.documentElement, N = navigator, ua = N.userAgent;
+  var ekle = function (ad, oz) { var e = document.createElement(ad); for (var k in oz) e[k] = oz[k]; return e; };
+  if (!document.querySelector("link[rel=manifest]")) (document.head || html).appendChild(ekle("link", { rel: "manifest", href: "/uygulama.webmanifest" }));
+  if ("serviceWorker" in N) window.addEventListener("load", function () { N.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(function () {}); });
+
+  if (N.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) return; // zaten uygulamadan açıldı
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && N.maxTouchPoints > 1);
+  if (!ios && !/Android/.test(ua)) return; // bilgisayarda tarayıcının kendi kurma düğmesi var
+  var icinde = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua); // başka uygulamanın içindeki tarayıcı kuramaz
+  var ana = location.pathname === "/" || location.pathname === "/index.html", istek = null, serit = null, bag = null;
+  var oku = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, yaz = function (k) { try { localStorage.setItem(k, "1"); } catch (e) {} };
+
+  var css = ".tai-kur,.tai-kurbag,.tai-kurp{font-family:'Onest','Plus Jakarta Sans','Segoe UI',system-ui,Arial,sans-serif;box-sizing:border-box}" +
+    ".tai-kur{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:900;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 6px 8px 10px;background:var(--yuzey,#fff);color:var(--yazi,#0B1F44);border:1px solid var(--cizgi2,var(--cizgi,#C9D3E3));border-radius:14px}" +
+    ".tai-kur img{flex:none;width:40px;height:40px}.tai-kur span{flex:1;min-width:0;font-size:16px;line-height:1.25;font-weight:600}" +
+    ".tai-kur button,.tai-kurp button{font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;border:none;cursor:pointer}" +
+    ".tai-kur .e,.tai-kurp button{min-height:44px;padding:0 18px;border-radius:10px;background:#0D47A1;color:#fff}" +
+    ".tai-kur .x{flex:none;width:40px;height:44px;background:none;color:inherit;font-size:20px}" +
+    ".tai-kurbag{display:block;width:max-content;max-width:100%;margin:18px auto 24px;padding:12px 16px;background:none;border:none;color:var(--yazi,#0B1F44);font-size:16px;font-weight:600;line-height:1.3;text-decoration:underline;text-underline-offset:4px;cursor:pointer}" +
+    ".tai-kurp{width:min(420px,calc(100vw - 32px));padding:22px 20px;border:none;border-radius:18px;background:var(--yuzey,#fff);color:var(--yazi,#0B1F44)}.tai-kurp::backdrop{background:rgba(11,31,68,.55)}" +
+    ".tai-kurp h2{margin:0 0 12px;font-size:22px;line-height:1.2;color:inherit}.tai-kurp ol{margin:0 0 18px;padding-left:24px}.tai-kurp li,.tai-kurp p{margin:0 0 10px;font-size:17px;line-height:1.45;color:inherit}.tai-kurp button{width:100%}.tai-kurp svg{width:22px;height:22px;vertical-align:-5px}" +
+    "@media print{.tai-kur,.tai-kurbag{display:none!important}}";
+  (document.head || html).appendChild(ekle("style", { textContent: css }));
+
+  var PAYLAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+  function tarif() {
+    var ic = icinde ? "<p>Bu sayfa başka bir uygulamanın içinde açık. Önce sayfayı " + (ios ? "Safari" : "Chrome") + " ile aç: <b>taifakocluk.com</b>. Sonra yeniden dene.</p>"
+      : ios ? "<ol><li>Tarayıcıda <b>Paylaş</b> düğmesine bas " + PAYLAS + " (göremezsen önce <b>⋯</b> düğmesine bas).</li><li>Listeyi kaydır, <b>Ana Ekrana Ekle</b>'yi seç.</li><li><b>Ekle</b>'ye bas.</li></ol>"
+      : "<ol><li>Tarayıcının menüsünü aç (<b>⋮</b> ya da <b>☰</b>).</li><li><b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>'yi seç.</li><li>Onayla.</li></ol>";
+    var p = ekle("dialog", { className: "tai-kurp", innerHTML: "<h2>TaiFA'yı telefonuna ekle</h2>" + ic + "<button type='button'>Tamam</button>" });
+    p.querySelector("button").onclick = function () { p.close(); };
+    p.addEventListener("close", function () { p.remove(); });
+    document.body.appendChild(p); if (p.showModal) p.showModal(); else p.setAttribute("open", "");
+  }
+  function seritKapat() { if (serit) { serit.remove(); serit = null; document.body.style.paddingBottom = ""; } }
+  function kur() {
+    if (!istek) return tarif();
+    var i = istek; istek = null; i.prompt();
+    i.userChoice.then(function (s) { if (s.outcome === "accepted") seritKapat(); });
+  }
+  function seritAc() {
+    if (serit || !ana || icinde || oku("taiKurGizle")) return;
+    serit = ekle("div", { className: "tai-kur", innerHTML: "<img src='/gorsel/uygulama-192.png' alt=''><span>TaiFA'yı telefonuna ekle</span><button type='button' class='e'>Ekle</button><button type='button' class='x' aria-label='Kapat'>✕</button>" });
+    serit.querySelector(".e").onclick = kur;
+    serit.querySelector(".x").onclick = function () { yaz("taiKurGizle"); seritKapat(); };
+    document.body.appendChild(serit); document.body.style.paddingBottom = (serit.offsetHeight + 20) + "px"; // sayfanın sonu şeridin altında kalmasın
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); istek = e; if (document.body) seritAc(); });
+  window.addEventListener("appinstalled", function () { yaz("taiKurGizle"); seritKapat(); if (bag) bag.remove(); });
+  var hazir = function () {
+    if (/^\/(baglam-gucu|renk)/.test(location.pathname)) return; // süreli etkinlikte dikkat dağıtmasın
+    bag = ekle("button", { type: "button", className: "tai-kurbag", textContent: "TaiFA'yı telefonuna ekle" }); bag.onclick = kur; document.body.appendChild(bag);
+    if (ios || istek) seritAc(); // Android'de yalnız telefon kurmaya hazır olunca (kuruluysa hiç çıkmaz)
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hazir); else hazir();
 })();
