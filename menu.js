@@ -20,24 +20,25 @@
     ["/", "Ana Sayfa"],  // 2026-12-05: kök adres "Ölçme ve Değerlendirme Araçları" giriş sayfası; Ek Yerleştirme Robotu kaldırıldı (yedek: GitHub_yukleme/_eski)
     // 2026-12-08 (kullanıcı): "Karnemi Analiz Et" her grupta en üstte
     // 2026-12-08 sol menü tasarımı: grup adı (LGS / YKS) zaten başlıkta durduğu için bağlantılarda tekrar edilmez; kim = sınavın kimin için olduğu (yalnız solda)
-    { ad: "LGS", kim: "8. sınıf", alt: [
+    { ad: "LGS", kim: "8. sınıf", sinif: ["Ortaokul", [5, 6, 7]], alt: [
       ["/karnemi-analiz-et.html?sinav=lgs", "Karnemi Analiz Et"],  // ?sinav: sayfa o sınavın örnek karnesini gösterir · karne sayfası LGS ve YKS karnesini okur: iki grupta da
       ["/lgs-puan.html", "Puan ve Yüzdelik"],
       ["/ozel-yabanci-liseler.html", "Özel Yabancı Liseler"],  // 2026-12-12 (kullanıcı)
       ["/lgs-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07
       ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"] ] },  // 2026-12-10: 8. sınıf kaynakları
-    { ad: "YKS", kim: "11–12. sınıf ve mezun", alt: [
+    { ad: "YKS", kim: "12. sınıf ve mezun", sinif: ["Lise", [9, 10, 11]], alt: [
       ["/karnemi-analiz-et.html?sinav=yks", "Karnemi Analiz Et"],
       ["/yks-puan.html", "Puan ve Sıra"],  // 2026-12-06: Karnemi Analiz Et içinden ayrı modül yapıldı
       ["/yks-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07 (TYT, SAY, EA, SÖZ, DİL)
       ["/ucretsiz-kaynaklar.html#12", "Ücretsiz MEB Kaynakları"] ] },  // 2026-12-10: 12. sınıf kaynakları
-    { ad: "OYSS", kim: "5–11. sınıf", tek: ["/oyss.html", "Senaryo Kitapçıkları"] },  // 2026-12-08: üst şeritte "OYSS" düğmesi; solda "OYSS" başlığı altında bağlantı
     { baslik: "Herkes için" },  // yalnız sol menüde görünen ara başlık
     ["/baglam-gucu.html", "Okuma Antrenmanı"],  // 2026-12-08: sayfa, kart ve arama başlığı da bu adı taşır (kullanıcı kararı: her aracın tek adı)
     ["/renk/", "Rengini Bul"],  // 2026-12-08: sayfa, kart ve arama başlığı da bu adı taşır
-    // 2026-12-10 (kullanıcı): sol menünün altında, üst şeritte kendi düğmesi ("Kaynaklar"); 5–12. sınıf ücretsiz kaynaklar
-    { ad: "Kaynaklar", kim: "5–12. sınıf", tek: ["/ucretsiz-kaynaklar.html", "Ücretsiz MEB Kaynakları"] }
+    ["/oyss.html", "OYSS Senaryoları", "OYSS"]  // 2026-12-12: kendi kutusu kalktı; 5–7 ve 9–11 için sınıf satırında da var, buradan 8. sınıf da ulaşır. Üçüncü ad: üst şeritteki kısa hâli
   ];
+  // 2026-12-12 (kullanıcı, görselle onayladı): LGS kutusunun altında "Ortaokul 5. 6. 7.", YKS kutusunun altında "Lise 9. 10. 11."; sınıfa basınca o sınıfın üç bağlantısı açılır
+  // (PC'de menünün sağında küçük pencere; telefon ve tablette "Ortaokul ▾ / Lise ▾" düğmesinin listesinde). "Kaynaklar" ve "OYSS" kutuları kalktı. Önceki: _eski/menu_2026-12-12_ortaokul_lise_oncesi.js
+  var SINIF_BAG = [["/karnemi-analiz-et.html?sinif=", "Karnemi Analiz Et"], ["/oyss.html#", "Yazılı Senaryoları"], ["/ucretsiz-kaynaklar.html#", "Ücretsiz MEB Kaynakları"]];
   var yol = location.pathname.replace(/index\.html$/, "");
   var html = document.documentElement;
   var GENIS = "(min-width:1100px)", YAN = 264; // sol menü: bu genişlikten itibaren; sütun genişliği (px)
@@ -169,15 +170,15 @@
     "#umut-modul-nav .umut-grup .umut-gbas .u-dil{background:none;padding:4px 8px 2px}#umut-modul-nav .umut-grup .umut-gbas .u-dil::after{display:none}" +
     "#umut-modul-nav .umut-tekli .umut-gbas{padding:4px 8px 2px}" +
     "#umut-modul-nav .umut-baslik{margin:10px 0 0!important;padding:10px 14px 4px;background:var(--uk-z,#E9EEF6);border:1px solid var(--cizgi,#DCE3EE);border-bottom:none;border-radius:14px 14px 0 0}" +
-    "#umut-modul-nav .umut-baslik+a,#umut-modul-nav .umut-baslik+a+a{margin:0!important;border-radius:0;background:var(--uk-z,#E9EEF6);border:1px solid var(--cizgi,#DCE3EE);border-top:none;border-bottom:none}" +
-    "#umut-modul-nav .umut-baslik+a+a{border-bottom:1px solid var(--cizgi,#DCE3EE);border-radius:0 0 14px 14px;padding-bottom:10px}" +
+    "#umut-modul-nav>a.u-herk{margin:0!important;border-radius:0;background:var(--uk-z,#E9EEF6);border:1px solid var(--cizgi,#DCE3EE);border-top:none;border-bottom:none}" +
+    "#umut-modul-nav>a.u-herk.u-son{border-bottom:1px solid var(--cizgi,#DCE3EE);border-radius:0 0 14px 14px;padding-bottom:10px}" +
     "html[data-tema=koyu]{--uk-z:#11223F}}";
-  css += "@media " + GENIS + " and (max-height:1020px){#umut-modul-nav .umut-grup{margin-top:8px!important;padding:4px 6px}#umut-modul-nav .umut-baslik{margin-top:8px!important;padding:8px 14px 2px}#umut-modul-nav .umut-grup .umut-acilir a,#umut-modul-nav .umut-baslik+a,#umut-modul-nav .umut-baslik+a+a,#umut-modul-nav .umut-tekli a.umut-tek{padding-top:5px!important;padding-bottom:5px!important}#umut-modul-nav .umut-grup .umut-acilir a:first-child{padding:8px 12px!important;margin-bottom:2px}#umut-modul-nav .umut-grup .umut-gbas .u-dil{font-size:24px}}";
-  css += "@media " + GENIS + " and (max-height:860px){#umut-modul-nav .umut-grup{margin-top:6px!important;padding:3px 6px}#umut-modul-nav .umut-baslik{margin-top:6px!important;padding:6px 12px 1px}#umut-modul-nav .umut-grup .umut-acilir a,#umut-modul-nav .umut-baslik+a,#umut-modul-nav .umut-baslik+a+a,#umut-modul-nav .umut-tekli a.umut-tek{padding-top:3px!important;padding-bottom:3px!important}#umut-modul-nav .umut-grup .umut-acilir a:first-child{padding:6px 10px!important;margin-bottom:2px}#umut-modul-nav .umut-grup .umut-gbas .u-dil{font-size:21px}}";
-  css += "@media " + GENIS + " and (max-height:790px){#umut-modul-nav .umut-gbas .u-kim{white-space:nowrap}#umut-modul-nav .umut-grup a,#umut-modul-nav .umut-baslik+a,#umut-modul-nav .umut-baslik+a+a{padding-left:8px!important;padding-right:6px!important}}";
-  css += "@media " + GENIS + " and (max-height:790px){#umut-modul-nav .umut-grup{margin-top:4px!important;padding:2px 5px}#umut-modul-nav .umut-baslik{margin-top:4px!important;padding:4px 12px 0}#umut-modul-nav .umut-grup .umut-acilir a,#umut-modul-nav .umut-baslik+a,#umut-modul-nav .umut-baslik+a+a,#umut-modul-nav .umut-tekli a.umut-tek{padding-top:1px!important;padding-bottom:1px!important}#umut-modul-nav .umut-grup .umut-acilir a:first-child{padding:4px 10px!important;margin-bottom:2px}#umut-modul-nav .umut-grup .umut-gbas .u-dil{font-size:18px}}";
-  css += "@media " + GENIS + " and (max-height:620px){#umut-modul-nav .umut-grup{margin-top:3px!important;padding:1px 4px}#umut-modul-nav .umut-baslik{margin-top:3px!important;font-size:17px!important;padding:3px 10px 0}#umut-modul-nav .umut-grup a,#umut-modul-nav .umut-baslik+a,#umut-modul-nav .umut-baslik+a+a{line-height:1.2!important}#umut-modul-nav .umut-grup .umut-acilir a:first-child{padding:3px 8px!important}#umut-modul-nav .umut-grup .umut-gbas .u-dil{font-size:17px;padding-top:2px}}";
-  css += "@media " + GENIS + " and (max-height:605px){#umut-modul-nav .umut-grup a,#umut-modul-nav .umut-baslik+a,#umut-modul-nav .umut-baslik+a+a{line-height:1.08!important}#umut-modul-nav .umut-grup,#umut-modul-nav .umut-baslik{margin-top:2px!important}}"; // 2026-12-12: LGS'ye beşinci satır eklendi
+  css += "@media " + GENIS + " and (max-height:1020px){#umut-modul-nav .umut-grup{margin-top:8px!important;padding:4px 6px}#umut-modul-nav .umut-baslik{margin-top:8px!important;padding:8px 14px 2px}#umut-modul-nav .umut-grup .umut-acilir a,#umut-modul-nav>a.u-herk,#umut-modul-nav .umut-tekli a.umut-tek{padding-top:5px!important;padding-bottom:5px!important}#umut-modul-nav .umut-grup .umut-acilir a:first-child{padding:8px 12px!important;margin-bottom:2px}#umut-modul-nav .umut-grup .umut-gbas .u-dil{font-size:24px}}";
+  css += "@media " + GENIS + " and (max-height:860px){#umut-modul-nav .umut-grup{margin-top:6px!important;padding:3px 6px}#umut-modul-nav .umut-baslik{margin-top:6px!important;padding:6px 12px 1px}#umut-modul-nav .umut-grup .umut-acilir a,#umut-modul-nav>a.u-herk,#umut-modul-nav .umut-tekli a.umut-tek{padding-top:3px!important;padding-bottom:3px!important}#umut-modul-nav .umut-grup .umut-acilir a:first-child{padding:6px 10px!important;margin-bottom:2px}#umut-modul-nav .umut-grup .umut-gbas .u-dil{font-size:21px}}";
+  css += "@media " + GENIS + " and (max-height:790px){#umut-modul-nav .umut-gbas .u-kim{white-space:nowrap}#umut-modul-nav .umut-grup a,#umut-modul-nav>a.u-herk{padding-left:8px!important;padding-right:6px!important}}";
+  css += "@media " + GENIS + " and (max-height:790px){#umut-modul-nav .umut-grup{margin-top:4px!important;padding:2px 5px}#umut-modul-nav .umut-baslik{margin-top:4px!important;padding:4px 12px 0}#umut-modul-nav .umut-grup .umut-acilir a,#umut-modul-nav>a.u-herk,#umut-modul-nav .umut-tekli a.umut-tek{padding-top:1px!important;padding-bottom:1px!important}#umut-modul-nav .umut-grup .umut-acilir a:first-child{padding:4px 10px!important;margin-bottom:2px}#umut-modul-nav .umut-grup .umut-gbas .u-dil{font-size:18px}}";
+  css += "@media " + GENIS + " and (max-height:620px){#umut-modul-nav .umut-grup{margin-top:3px!important;padding:1px 4px}#umut-modul-nav .umut-baslik{margin-top:3px!important;font-size:17px!important;padding:3px 10px 0}#umut-modul-nav .umut-grup a,#umut-modul-nav>a.u-herk{line-height:1.2!important}#umut-modul-nav .umut-grup .umut-acilir a:first-child{padding:3px 8px!important}#umut-modul-nav .umut-grup .umut-gbas .u-dil{font-size:17px;padding-top:2px}}";
+  css += "@media " + GENIS + " and (max-height:605px){#umut-modul-nav .umut-grup a,#umut-modul-nav>a.u-herk{line-height:1.08!important}#umut-modul-nav .umut-grup,#umut-modul-nav .umut-baslik{margin-top:2px!important}}"; // 2026-12-12: LGS'ye beşinci satır eklendi
   // 2026-12-11 (kullanıcı videosu): PC'de alçak pencerede sol menü sığmıyor, kendi içinde kayıyordu. Aralıklar sıkışır; menü kaydırılınca sayfa birlikte kaymaz.
   css += "@media " + GENIS + "{#umut-modul-nav{overscroll-behavior:contain}}" +
     "@media " + GENIS + " and (max-height:1020px){#umut-modul-nav{padding-top:16px;padding-bottom:16px}#umut-modul-nav .umut-logo{margin-bottom:10px}.umut-grup,.umut-baslik{margin-top:12px!important}" +
@@ -210,6 +211,26 @@
     "html:not(.umut-ana) .umut-grup>button{padding-left:10px;padding-right:8px}html:not(.umut-ana) #tai-tema{width:38px;height:42px;border:none;margin-left:auto}" +
     "html:not(.umut-ana) #umut-hesap{order:1;margin-left:0}html:not([data-tema-destek]):not(.umut-ana) #umut-hesap{margin-left:auto}html:not(.umut-ana) .g-yks .umut-acilir{left:-100px;right:auto;transform:none}html:not(.umut-ana) #umut-hesap:not(.girildi){height:42px;padding:0 9px 0 7px;gap:4px;font-size:15px}}" +
     "@media(max-width:345px){html:not(.umut-ana) .g-lgs .umut-acilir{left:-30px}html:not(.umut-ana) #umut-modul-nav .umut-logo img{height:23px}html:not(.umut-ana) #umut-hesap:not(.girildi){width:38px;padding:0;justify-content:center}html:not(.umut-ana) #umut-hesap:not(.girildi) .u-kisa{display:none}}";
+  css += ".snf,.snf-p{display:none}.snf-d{font:600 16px/1.1 'Onest',system-ui,Arial,sans-serif;color:var(--yazi,#0B1F44);background:none;border:1px solid var(--cizgi2,#B9C4D6);border-radius:9px;cursor:pointer}" +
+    ".snf-d:hover{border-color:var(--vurgu,#FF7A00)}.snf-d:focus-visible,.snf-p a:focus-visible{outline:2.5px solid var(--vurgu,#FF7A00);outline-offset:2px}" +
+    "#umut-modul-nav .snf-d[aria-expanded=true],#umut-modul-nav .snf-d[aria-current]{background:var(--vurgu,#FF7A00);border-color:var(--vurgu,#FF7A00);color:#0B1F44}" +
+    ".snf-ad{display:block;padding:2px 12px 6px;font:700 20px/1.2 'Bricolage Grotesque','Onest',system-ui,sans-serif;letter-spacing:-.02em;color:var(--yazi,#0B1F44)}" +
+    // PC: satır ve sağda açılan pencere
+    "@media " + GENIS + "{#umut-modul-nav .g-snf{display:none}.snf{position:relative;display:flex;align-items:center;gap:5px;margin:5px 2px 2px;padding:7px 4px 4px 8px;border-top:1px solid var(--uk-kutu)}" +
+    ".snf-b{flex:1;font:700 17px/1 'Bricolage Grotesque','Onest',system-ui,sans-serif;color:var(--yazi,#0B1F44)}.snf-d{min-width:34px;padding:6px 7px}" +
+    ".snf.secili{z-index:5;border-top-color:transparent;margin-top:9px;margin-bottom:5px;padding-top:4px}.snf.secili .snf-b,.snf.secili .snf-d:not([aria-current]):not([aria-expanded=true]){color:var(--uk-yazi)}" +
+    ".snf.secili .snf-d:not([aria-current]):not([aria-expanded=true]){border-color:var(--uk-kenar)}" +
+    ".snf-p{display:block;position:fixed;left:" + (YAN + 8) + "px;z-index:1002;width:270px;padding:16px 10px 12px;background:var(--yuzey,#fff);border:1px solid var(--cizgi2,#B9C4D6);border-radius:16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}" +
+    "#umut-modul-nav .snf-p a{padding:10px 12px!important;color:var(--yazi,#0B1F44);line-height:1.3!important}#umut-modul-nav .snf-p a:hover{background:var(--yuzey2,#E9EEF6)}}" +
+    "@media " + GENIS + " and (max-height:860px){.snf{margin-top:3px;padding-top:4px;padding-bottom:2px}.snf-d{padding:4px 6px}}" +
+    "@media " + GENIS + " and (max-height:680px){.snf{margin-top:1px;padding-top:3px;padding-bottom:1px}.snf-d{padding:2px 6px}.snf.secili{margin-top:5px;margin-bottom:3px;padding-top:2px}}" +
+    // telefon ve tablet
+    "@media not all and " + GENIS + "{.snf-s{display:flex;gap:8px;padding:6px 6px 10px}.snf-s .snf-d{flex:1;min-height:44px}.g-snf .umut-acilir{min-width:260px}.g-snf .snf-ad{padding:4px 14px 6px}}" +
+    // tablet: "Ana Sayfa" gizli (logo götürür), hesap yalnız simge; 860 px ve üstü tek satır, altında iki düzenli satır (üstte sınavlar ve sınıflar, altta herkes için olanlar)
+    "@media(min-width:701px) and (max-width:1099px){#umut-modul-nav>a[href='/']:not(.umut-logo){display:none}#umut-hesap{width:40px;height:40px;padding:0!important;justify-content:center;margin-left:0}#umut-hesap .u-yazi{display:none}#umut-hesap .u-simge{display:block}#tai-tema{margin-left:0}}" +
+    "@media(min-width:860px) and (max-width:959px){#umut-modul-nav{gap:4px}#umut-modul-nav>a.u-herk,.umut-grup>button{padding-left:7px!important;padding-right:7px!important}}" +
+    "@media(min-width:701px) and (max-width:859px){#umut-modul-nav{padding:8px 12px}.umut-kir{order:2;display:block;flex-basis:100%;height:0}#umut-modul-nav>a.u-herk{order:3;flex:1 1 auto;text-align:center}#umut-modul-nav .umut-grup>button{padding-left:14px;padding-right:12px}}" +
+    "@media(max-width:700px){#umut-modul-nav .g-snf{order:3;flex:1 1 40%}.g-snf>button{width:100%}.g-snf .umut-acilir{left:0;right:auto}.g-snf[data-ad=Lise] .umut-acilir{left:auto;right:0}#umut-modul-nav>a.u-herk{order:4;flex:1 1 auto!important}}";
   var stil = document.createElement("style");
   stil.id = "umut-modul-nav-stil";
   stil.textContent = css;
@@ -280,45 +301,73 @@
     return { a: a, bu: bu };
   };
   var gruplar = [];
-  // 2026-12-12 (kullanıcı): Ücretsiz MEB Kaynakları LGS (#8) ve YKS (#12) grubunda da var; açık etiket, basılan bağlantıdır (önceden hep en alttaki "Kaynaklar" seçili görünüyordu)
+  // açık sayfanın etiketi: Ücretsiz MEB Kaynakları ve OYSS'de adresteki sınıf belirler (#8 → LGS, #12 → YKS, 5–7 → Ortaokul, 9–11 → Lise satırı)
   var diyezSec = function () {
-    var ayni = [].filter.call(nav.querySelectorAll("a[href^='" + yol + "']"), function (a) { return a.pathname === yol; });
-    if (!ayni.some(function (a) { return a.hash; })) return;
-    var d = location.hash.split("/")[0], sec = null;
-    ayni.forEach(function (a) { if (a.hash && a.hash === d) sec = a; });
-    if (!sec) sec = ayni.filter(function (a) { return !a.hash; })[0]; if (!sec) return;
-    ayni.forEach(function (a) { a.removeAttribute("aria-current"); var g = a.closest(".umut-grup"); if (g) g.classList.remove("aktif"); });
+    var dz = yol === "/ucretsiz-kaynaklar.html" || yol === "/oyss.html";
+    var n = dz ? parseInt(location.hash.slice(1), 10) : yol === "/karnemi-analiz-et.html" ? parseInt((location.search.match(/[?&]sinif=(\d+)/) || [])[1], 10) : 0;
+    var satir = null;
+    SNF.forEach(function (x) { var bu = x[0] === n, r = x[1].closest(".snf"), g = x[1].closest(".g-snf");
+      if (bu) { x[1].setAttribute("aria-current", "true"); if (r) satir = r; } else x[1].removeAttribute("aria-current");
+      if (bu && g && x[1].getAttribute("aria-expanded") !== "true") x[1].click(); });
+    [].forEach.call(nav.querySelectorAll(".snf"), function (r) { r.classList.toggle("secili", r === satir); });
+    [].forEach.call(nav.querySelectorAll(".g-snf"), function (g) { g.classList.toggle("aktif", !!g.querySelector("[aria-current]")); });
+    if (satir) aktifA = nav.querySelector(".g-snf.aktif>button");
+    if (!dz) return;
+    [].forEach.call(nav.querySelectorAll("a[aria-current]"), function (a) { a.removeAttribute("aria-current"); var g = a.closest(".umut-grup"); if (g) g.classList.remove("aktif"); });
+    if (satir) return;
+    var ayni = [].filter.call(nav.querySelectorAll("a"), function (a) { return a.pathname === yol && !a.closest(".snf-p,.g-snf"); }), sec = null;
+    ayni.forEach(function (a) { if (a.hash ? a.hash === "#" + n : yol === "/oyss.html") sec = a; });
+    if (!sec) return;
     sec.setAttribute("aria-current", "page");
     var gr = sec.closest(".umut-grup"); if (gr) gr.classList.add("aktif");
-    aktifA = gr && sec !== gr.querySelector(".umut-tek") ? gr.querySelector("button") : sec;
+    aktifA = gr ? gr.querySelector("button") : sec;
   };
   var bas = function (sinif, ad) { var s = document.createElement("span"); s.className = sinif; s.textContent = ad; return s; };
   // grup başlığı (yalnız solda görünür): dil = sınav adı, yanında kimin için olduğu
   var gbasKur = function (m) { var s = document.createElement("span"); s.className = "umut-gbas"; s.setAttribute("aria-hidden", "true");
     s.appendChild(bas("u-dil", m.ad)); if (m.kim) s.appendChild(bas("u-kim", m.kim)); return s; };
+  var sonraki = [], herk = false, sonH = null, acikP = null, SNF = [];
+  // sınıfın üç bağlantısı
+  var sinifBag = function (kutu, n) { kutu.textContent = ""; var b = bas("snf-ad", n + ". sınıf"); kutu.appendChild(b);
+    SINIF_BAG.forEach(function (x) { var a = document.createElement("a"); a.href = x[0] + n; a.textContent = x[1]; kutu.appendChild(a); }); };
+  var pKapat = function (odak) { if (!acikP) return; var b = acikP.b; acikP.p.remove(); acikP = null; b.setAttribute("aria-expanded", "false"); if (odak) b.focus(); };
+  var dugme = function (n, bas1) { var b = document.createElement("button"); b.type = "button"; b.className = "snf-d"; b.textContent = n + "."; b.setAttribute("aria-label", n + ". sınıf"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", function (e) { e.stopPropagation(); bas1(b); }); SNF.push([n, b]); return b; };
+  // PC: kutunun altındaki satır
+  var sinifSatir = function (g, sf) { var r = document.createElement("div"); r.className = "snf"; r.setAttribute("role", "group"); r.setAttribute("aria-label", sf[0]); r.appendChild(bas("snf-b", sf[0]));
+    sf[1].forEach(function (n) { r.appendChild(dugme(n, function (b) {
+      var ayni = acikP && acikP.b === b; pKapat(); if (ayni) return;
+      var p = document.createElement("div"); p.className = "snf-p"; sinifBag(p, n); b.after(p); b.setAttribute("aria-expanded", "true"); acikP = { b: b, p: p };
+      var y = b.getBoundingClientRect(); p.style.top = Math.max(10, Math.min(y.top + y.height / 2 - p.offsetHeight / 2, window.innerHeight - p.offsetHeight - 10)) + "px";
+    })); });
+    g.appendChild(r); };
+  // telefon ve tablet: kendi düğmesi
+  var sinifGrup = function (sf) { var g = document.createElement("div"); g.className = "umut-grup g-snf"; g.dataset.ad = sf[0];
+    var d = document.createElement("button"); d.type = "button"; d.textContent = sf[0]; d.setAttribute("aria-expanded", "false");
+    var l = document.createElement("div"); l.className = "umut-acilir"; var sira = document.createElement("div"); sira.className = "snf-s"; var ic = document.createElement("div"); ic.className = "snf-ic"; ic.appendChild(bas("snf-ad", "Kaçıncı sınıftasın?"));
+    sf[1].forEach(function (n) { sira.appendChild(dugme(n, function (b) { [].forEach.call(sira.children, function (x) { x.setAttribute("aria-expanded", x === b ? "true" : "false"); }); sinifBag(ic, n); })); });
+    l.appendChild(sira); l.appendChild(ic); l.addEventListener("click", function (e) { if (!e.target.closest("a")) e.stopPropagation(); });
+    grupAc(g, d); g.appendChild(d); g.appendChild(l); gruplar.push(g); return g; };
+  var grupAc = function (g, d) { d.addEventListener("click", function (e) {
+    e.stopPropagation(); var ac = !g.classList.contains("acik");
+    gruplar.forEach(function (x) { x.classList.remove("acik"); x.querySelector("button").setAttribute("aria-expanded", "false"); });
+    if (ac) { g.classList.add("acik"); d.setAttribute("aria-expanded", "true"); } }); };
   MODULLER.forEach(function (m) {
-    if (m.baslik) { var h = bas("umut-baslik", m.baslik); h.setAttribute("aria-hidden", "true"); nav.appendChild(h); return; }
-    if (m.tek) { // tek bağlantılı başlık: üst şeritte başlık adıyla düğme, solda başlık + alt ad
-      var gt = document.createElement("div"); gt.className = "umut-grup umut-tekli";
-      var bt = bag(m.tek); bt.a.className = "umut-tek"; bt.a.textContent = "";
-      bt.a.appendChild(bas("u-ust", m.ad)); bt.a.appendChild(bas("u-yan", m.tek[1]));
-      if (bt.bu) { gt.classList.add("aktif"); aktifA = bt.a; }
-      var gb = gbasKur(m);
-      gt.appendChild(gb); gt.appendChild(bt.a); nav.appendChild(gt); return;
-    }
-    if (!m.alt) { var b = bag(m); if (b.bu) aktifA = b.a; nav.appendChild(b.a); return; }
+    if (m.baslik) { herk = true; var h = bas("umut-baslik", m.baslik); h.setAttribute("aria-hidden", "true"); nav.appendChild(h); return; }
+    if (!m.alt) { var b = bag(m); if (b.bu) aktifA = b.a; if (herk) { b.a.classList.add("u-herk"); sonH = b.a; }
+      if (m[2]) { b.a.classList.add("umut-tek"); b.a.textContent = ""; b.a.appendChild(bas("u-ust", m[2])); b.a.appendChild(bas("u-yan", m[1])); b.a.setAttribute("aria-label", m[1]); }
+      nav.appendChild(b.a); return; }
     var g = document.createElement("div"); g.className = "umut-grup g-" + m.ad.toLowerCase();  // g-lgs / g-yks: pastel renk
     g.appendChild(gbasKur(m));
     var d = document.createElement("button"); d.type = "button"; d.textContent = m.ad; d.setAttribute("aria-expanded", "false");
     var l = document.createElement("div"); l.className = "umut-acilir";
     m.alt.forEach(function (s) { var b = bag(s); if (b.bu) { g.classList.add("aktif"); if (!aktifA) aktifA = d; } l.appendChild(b.a); });
-    d.addEventListener("click", function (e) {
-      e.stopPropagation(); var ac = !g.classList.contains("acik");
-      gruplar.forEach(function (x) { x.classList.remove("acik"); x.querySelector("button").setAttribute("aria-expanded", "false"); });
-      if (ac) { g.classList.add("acik"); d.setAttribute("aria-expanded", "true"); }
-    });
+    grupAc(g, d);
     g.appendChild(d); g.appendChild(l); gruplar.push(g); nav.appendChild(g);
+    if (m.sinif) { sinifSatir(g, m.sinif); sonraki.push(m.sinif); }
+    if (sonraki.length === 2) { sonraki.forEach(function (sf) { nav.appendChild(sinifGrup(sf)); }); sonraki = []; } // ikisi yan yana: LGS, YKS, Ortaokul, Lise
   });
+  if (sonH) sonH.classList.add("u-son");
   var kir = document.createElement("span"); kir.className = "umut-kir"; kir.setAttribute("aria-hidden", "true"); nav.appendChild(kir); // telefonda satır başı
   // hesap düğmesi: içini hesap.js günceller (giriş yapılınca baş harf); hesap.js her sayfaya buradan eklenir
   var hd = document.createElement("button"); hd.type = "button"; hd.id = "umut-hesap"; hd.setAttribute("aria-label", "Üye ol / Giriş yap");
@@ -342,6 +391,9 @@
   if (!document.querySelector("script[src='/hesap.js']")) { var hs = document.createElement("script"); hs.src = "/hesap.js"; hs.async = true; (document.head || html).appendChild(hs); }
   var kapat = function () { gruplar.forEach(function (x) { x.classList.remove("acik"); x.querySelector("button").setAttribute("aria-expanded", "false"); }); };
   document.addEventListener("click", kapat);
+  document.addEventListener("click", function (e) { if (acikP && (!acikP.p.contains(e.target) || e.target.closest("a"))) pKapat(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") pKapat(true); });
+  window.addEventListener("resize", function () { pKapat(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") kapat(); });
 
   // Menü sayfa gövdesinin (body) hemen üstüne konur: sayfanın kendi düzeni menüyü etkilemez
@@ -365,9 +417,9 @@
 
   // ajanda kulakçığı: menünün sol kenarından 3 px içeride başlar, sayfanın başladığı yerde biter; rengi sayfanın o anki zemini
   var kulakKur = function () {
-    var a = nav.querySelector("a[aria-current]:not(.umut-logo)"); if (!a) return;
-    var k = document.createElement("i"); k.className = "u-kulak"; k.setAttribute("aria-hidden", "true"); a.appendChild(k);
-    window.addEventListener("hashchange", function () { diyezSec(); a = nav.querySelector("a[aria-current]:not(.umut-logo)") || a; a.appendChild(k); ikisi(); });
+    var bul = function () { return nav.querySelector(".snf.secili") || nav.querySelector("a[aria-current]:not(.umut-logo)"); }, a = bul();
+    var k = document.createElement("i"); k.className = "u-kulak"; k.setAttribute("aria-hidden", "true"); if (a) a.appendChild(k);
+    window.addEventListener("hashchange", function () { diyezSec(); a = bul(); if (a) a.appendChild(k); else k.remove(); ikisi(); });
     var gm = window.matchMedia(GENIS);
     var renk = function () {
       var bos = /^(transparent|rgba\(0, 0, 0, 0\))$/, r = document.body ? getComputedStyle(document.body).backgroundColor : "transparent";
@@ -377,7 +429,7 @@
       html.style.setProperty("--uk-yazi", s[0] * .299 + s[1] * .587 + s[2] * .114 > 140 ? "#0B1F44" : "#FFFFFF");
     };
     var yer = function () {
-      if (!gm.matches) return;
+      if (!gm.matches || !a) return;
       var n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
       k.style.setProperty("--kl", (n.left + 3 - r.left - a.clientLeft) + "px"); k.style.setProperty("--kr", (r.right - a.clientLeft - n.left - nav.clientWidth) + "px");
     };
