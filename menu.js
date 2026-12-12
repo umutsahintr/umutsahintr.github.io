@@ -205,6 +205,11 @@
     "#umut-modul-nav a[aria-current]:not(.umut-logo){margin-top:5px!important;margin-bottom:7px!important}" + "}" +
     "@media " + GENIS + " and (max-height:790px){.u-kulak{top:-2px;bottom:-2px}#umut-modul-nav a[aria-current]:not(.umut-logo){margin-top:3px!important;margin-bottom:4px!important}}" +
     "@media not all and " + GENIS + "{.u-kulak{display:none}}";
+  // 2026-12-12 (kullanıcı): telefonda logo, LGS, YKS, ay/güneş ve "Giriş" tek satıra sığar (önceden 411 px altında "Giriş" alt satıra düşüyordu). 345 px altında "Giriş" yalnız simge
+  css += "@media(max-width:411px){html:not(.umut-ana) #umut-modul-nav .umut-logo{padding-right:0!important;margin-right:0!important}html:not(.umut-ana) #umut-modul-nav .umut-logo img{height:26px}" +
+    "html:not(.umut-ana) .umut-grup>button{padding-left:10px;padding-right:8px}html:not(.umut-ana) #tai-tema{width:38px;height:42px;border:none;margin-left:auto}" +
+    "html:not(.umut-ana) #umut-hesap{order:1;margin-left:0}html:not([data-tema-destek]):not(.umut-ana) #umut-hesap{margin-left:auto}html:not(.umut-ana) .g-yks .umut-acilir{left:-100px;right:auto;transform:none}html:not(.umut-ana) #umut-hesap:not(.girildi){height:42px;padding:0 9px 0 7px;gap:4px;font-size:15px}}" +
+    "@media(max-width:345px){html:not(.umut-ana) .g-lgs .umut-acilir{left:-30px}html:not(.umut-ana) #umut-modul-nav .umut-logo img{height:23px}html:not(.umut-ana) #umut-hesap:not(.girildi){width:38px;padding:0;justify-content:center}html:not(.umut-ana) #umut-hesap:not(.girildi) .u-kisa{display:none}}";
   var stil = document.createElement("style");
   stil.id = "umut-modul-nav-stil";
   stil.textContent = css;
