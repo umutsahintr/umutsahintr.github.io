@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-tema-destek>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,10 @@
      Önceki düzen (düğmeli): _eski/ucretsiz-kaynaklar_2026-12-10_dugme_duzeni.html
      Yalnız bağlantı; dosya sitede durmaz. Veri ucretsiz26.js ← belgeler/ucretsiz_kaynaklar/agac2.py + veri_yaz.py.
      Maarif sınıflarına (5, 6, 7, 9, 10, 11) eski programın kaynağı konmaz (kullanıcı kuralı). Bu dosya elle düzenlenir. */
-  :root{--turuncu:#FF7A00;--mavi:#0D47A1;--koyu:#1F2937;--acik:#F2F4F7;--cizgi:#E5E7EB;--soluk:#5B6472}
+  /* 2026-12-12: açık/koyu mod (menüdeki ay/güneş düğmesi). Önceki: _eski/ucretsiz-kaynaklar_2026-12-12_koyu_mod_oncesi.html */
+  :root{--zemin:#F2F5FA;--yuzey:#fff;--yuzey2:#E9EEF6;--cizgi:#DCE3EE;--cizgi2:#B9C4D6;--yazi:#0B1F44;--yazi2:#43516B;--yazi3:#5E6B82;--vurgu:#FF7A00;--vurgu-yazi:#B84D00;
+    --turuncu:var(--vurgu);--mavi:#0D47A1;--koyu:var(--yazi);--acik:var(--zemin);--soluk:var(--yazi3);--surface:var(--yuzey);--text:var(--yazi);--border:var(--cizgi)}
+  html[data-tema=koyu]{color-scheme:dark;--zemin:#07101F;--yuzey:#172C50;--yuzey2:#213C68;--cizgi:#2C4878;--cizgi2:#5574A8;--yazi:#F1F4FA;--yazi2:#C3CEE0;--yazi3:#A9B7CE;--vurgu:#FF8A1F;--vurgu-yazi:#FFA24A;--dugme:#FF8A1F;--dugme-yazi:#0B1F44;--mavi:#9DBEF2}
   *{box-sizing:border-box}
   html{background:var(--acik)}
   body{margin:0;background:var(--acik);color:var(--koyu);font:500 16px/1.45 "Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -35,17 +38,18 @@
   .not button{font:inherit;color:var(--mavi);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 
   /* ağaç: her düzey bir satır, altı açılınca hemen altında */
-  .agac{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+  .agac{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
   details{border-top:1px solid var(--cizgi)}
   .agac>details:first-child{border-top:none}
+  @media(min-width:1100px){details{scroll-margin-top:66px}} /* menüden gelince satır donuk başlığın altında kalmasın */
   summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;line-height:1.35}
   summary::-webkit-details-marker{display:none}
   summary::before{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid var(--turuncu);border-bottom:2.5px solid var(--turuncu);transform:rotate(-45deg);transition:transform .15s}
   details[open]>summary::before{transform:rotate(45deg)}
-  summary:hover{background:#FAFBFC}
+  summary:hover{background:var(--yuzey2)}
   summary small{margin-left:auto;font-size:13px;font-weight:600;color:var(--soluk);white-space:nowrap}
   .d1>summary{font-size:18px;font-weight:800;color:var(--mavi)}
-  .d1[open]>summary{background:#EEF3FB}
+  .d1[open]>summary{background:var(--yuzey2)}
   .d2>summary{font-size:16.5px;font-weight:700;padding-left:30px}
   .d3>summary{font-size:15.5px;font-weight:700;padding-left:46px}
   .d4>summary{font-size:15px;font-weight:600;padding-left:62px}
@@ -63,14 +67,15 @@
   /* açılış uyarısı */
   .uyari{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,24,39,.55)}
   .uyari[hidden]{display:none}
-  .kutu{max-width:440px;width:100%;background:#fff;border-radius:18px;border-top:5px solid var(--turuncu);padding:20px 20px 18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);text-align:center}
-  .kutu img{width:84px;height:84px;border-radius:50%;background:#EEF2F8}
+  .kutu{max-width:440px;width:100%;background:var(--yuzey);border-radius:18px;border-top:5px solid var(--turuncu);padding:20px 20px 18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);text-align:center}
+  .kutu img{width:84px;height:84px;border-radius:50%;background:var(--yuzey2)}
   .kutu h2{margin:8px 0 8px;font-size:21px;font-weight:800}
   .kutu p{margin:0 0 10px;font-size:16px;line-height:1.5}
   .kutu p b{color:var(--mavi)}
-  .kutu .gosterme{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;font-size:16px;color:#374151;cursor:pointer;min-height:40px}
+  .kutu .gosterme{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;font-size:16px;color:var(--yazi2);cursor:pointer;min-height:40px}
   .kutu .gosterme input{width:20px;height:20px;accent-color:var(--turuncu);cursor:pointer;margin:0}
-  .kutu button{margin-top:6px;width:100%;font:800 17px/1 inherit;font-family:inherit;color:#fff;background:var(--turuncu);border:0;border-radius:12px;padding:14px;cursor:pointer}
+  .kutu button{margin-top:6px;width:100%;font-family:inherit;font-size:17px;font-weight:800;line-height:1;color:#fff;background:var(--turuncu);border:0;border-radius:12px;padding:14px;cursor:pointer}
+  html[data-tema=koyu] .kutu button{color:#0B1F44}
 
   /* telefon: daha küçük yazı, daha az iç boşluk (kullanıcı isteği 2026-12-10) */
   @media(max-width:700px){

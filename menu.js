@@ -23,6 +23,7 @@
     { ad: "LGS", kim: "8. sınıf", alt: [
       ["/karnemi-analiz-et.html?sinav=lgs", "Karnemi Analiz Et"],  // ?sinav: sayfa o sınavın örnek karnesini gösterir · karne sayfası LGS ve YKS karnesini okur: iki grupta da
       ["/lgs-puan.html", "Puan ve Yüzdelik"],
+      ["/ozel-yabanci-liseler.html", "Özel Yabancı Liseler"],  // 2026-12-12 (kullanıcı)
       ["/lgs-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07
       ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"] ] },  // 2026-12-10: 8. sınıf kaynakları
     { ad: "YKS", kim: "11–12. sınıf ve mezun", alt: [
@@ -274,6 +275,18 @@
     return { a: a, bu: bu };
   };
   var gruplar = [];
+  // 2026-12-12 (kullanıcı): Ücretsiz MEB Kaynakları LGS (#8) ve YKS (#12) grubunda da var; açık etiket, basılan bağlantıdır (önceden hep en alttaki "Kaynaklar" seçili görünüyordu)
+  var diyezSec = function () {
+    var ayni = [].filter.call(nav.querySelectorAll("a[href^='" + yol + "']"), function (a) { return a.pathname === yol; });
+    if (!ayni.some(function (a) { return a.hash; })) return;
+    var d = location.hash.split("/")[0], sec = null;
+    ayni.forEach(function (a) { if (a.hash && a.hash === d) sec = a; });
+    if (!sec) sec = ayni.filter(function (a) { return !a.hash; })[0]; if (!sec) return;
+    ayni.forEach(function (a) { a.removeAttribute("aria-current"); var g = a.closest(".umut-grup"); if (g) g.classList.remove("aktif"); });
+    sec.setAttribute("aria-current", "page");
+    var gr = sec.closest(".umut-grup"); if (gr) gr.classList.add("aktif");
+    aktifA = gr && sec !== gr.querySelector(".umut-tek") ? gr.querySelector("button") : sec;
+  };
   var bas = function (sinif, ad) { var s = document.createElement("span"); s.className = sinif; s.textContent = ad; return s; };
   // grup başlığı (yalnız solda görünür): dil = sınav adı, yanında kimin için olduğu
   var gbasKur = function (m) { var s = document.createElement("span"); s.className = "umut-gbas"; s.setAttribute("aria-hidden", "true");
@@ -320,6 +333,7 @@
     nav.appendChild(td);
   }
   nav.appendChild(hd);
+  diyezSec();
   if (!document.querySelector("script[src='/hesap.js']")) { var hs = document.createElement("script"); hs.src = "/hesap.js"; hs.async = true; (document.head || html).appendChild(hs); }
   var kapat = function () { gruplar.forEach(function (x) { x.classList.remove("acik"); x.querySelector("button").setAttribute("aria-expanded", "false"); }); };
   document.addEventListener("click", kapat);
@@ -348,6 +362,7 @@
   var kulakKur = function () {
     var a = nav.querySelector("a[aria-current]:not(.umut-logo)"); if (!a) return;
     var k = document.createElement("i"); k.className = "u-kulak"; k.setAttribute("aria-hidden", "true"); a.appendChild(k);
+    window.addEventListener("hashchange", function () { diyezSec(); a = nav.querySelector("a[aria-current]:not(.umut-logo)") || a; a.appendChild(k); ikisi(); });
     var gm = window.matchMedia(GENIS);
     var renk = function () {
       var bos = /^(transparent|rgba\(0, 0, 0, 0\))$/, r = document.body ? getComputedStyle(document.body).backgroundColor : "transparent";
