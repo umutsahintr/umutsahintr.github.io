@@ -176,6 +176,7 @@
   css += "@media " + GENIS + " and (max-height:790px){#umut-modul-nav .umut-gbas .u-kim{white-space:nowrap}#umut-modul-nav .umut-grup a,#umut-modul-nav .umut-baslik+a,#umut-modul-nav .umut-baslik+a+a{padding-left:8px!important;padding-right:6px!important}}";
   css += "@media " + GENIS + " and (max-height:790px){#umut-modul-nav .umut-grup{margin-top:4px!important;padding:2px 5px}#umut-modul-nav .umut-baslik{margin-top:4px!important;padding:4px 12px 0}#umut-modul-nav .umut-grup .umut-acilir a,#umut-modul-nav .umut-baslik+a,#umut-modul-nav .umut-baslik+a+a,#umut-modul-nav .umut-tekli a.umut-tek{padding-top:1px!important;padding-bottom:1px!important}#umut-modul-nav .umut-grup .umut-acilir a:first-child{padding:4px 10px!important;margin-bottom:2px}#umut-modul-nav .umut-grup .umut-gbas .u-dil{font-size:18px}}";
   css += "@media " + GENIS + " and (max-height:620px){#umut-modul-nav .umut-grup{margin-top:3px!important;padding:1px 4px}#umut-modul-nav .umut-baslik{margin-top:3px!important;font-size:17px!important;padding:3px 10px 0}#umut-modul-nav .umut-grup a,#umut-modul-nav .umut-baslik+a,#umut-modul-nav .umut-baslik+a+a{line-height:1.2!important}#umut-modul-nav .umut-grup .umut-acilir a:first-child{padding:3px 8px!important}#umut-modul-nav .umut-grup .umut-gbas .u-dil{font-size:17px;padding-top:2px}}";
+  css += "@media " + GENIS + " and (max-height:605px){#umut-modul-nav .umut-grup a,#umut-modul-nav .umut-baslik+a,#umut-modul-nav .umut-baslik+a+a{line-height:1.08!important}#umut-modul-nav .umut-grup,#umut-modul-nav .umut-baslik{margin-top:2px!important}}"; // 2026-12-12: LGS'ye beşinci satır eklendi
   // 2026-12-11 (kullanıcı videosu): PC'de alçak pencerede sol menü sığmıyor, kendi içinde kayıyordu. Aralıklar sıkışır; menü kaydırılınca sayfa birlikte kaymaz.
   css += "@media " + GENIS + "{#umut-modul-nav{overscroll-behavior:contain}}" +
     "@media " + GENIS + " and (max-height:1020px){#umut-modul-nav{padding-top:16px;padding-bottom:16px}#umut-modul-nav .umut-logo{margin-bottom:10px}.umut-grup,.umut-baslik{margin-top:12px!important}" +
@@ -188,6 +189,21 @@
     "@media " + GENIS + " and (max-height:590px){#umut-modul-nav>a[href='/']:not(.umut-logo){display:none}#umut-modul-nav .umut-logo img{width:92px}.umut-gbas .u-dil{font-size:17px}#umut-hesap{padding-top:5px!important;padding-bottom:5px!important}#tai-tema{width:32px!important;height:32px!important}}" +
     // tema düğmesi logonun hizasında kalsın (sıkışan kademelerde üst boşluk azalıyor)
     "@media " + GENIS + " and (max-height:1020px){#tai-tema{top:16px}}@media " + GENIS + " and (max-height:860px){#tai-tema{top:8px}}@media " + GENIS + " and (max-height:660px){#tai-tema{top:5px;width:34px;height:34px}}";
+  // 2026-12-12 ajanda kulakçığı (kullanıcı, görselle onayladı): PC'de açık sayfanın etiketi kutusundan sola taşar, önde durur, sayfanın zeminiyle
+  // çizgisiz birleşir. Menü zemini sayfadan koyu. Biçim <i class="u-kulak">; yeri ve sayfa rengi (--uk-sayfa) kulakKur'da ölçülür. Taslak: belgeler/tasarim/kulakcik_taslak.jpg
+  css += "@media " + GENIS + "{html{--uk-menu:#D9E1ED;--uk-z:#E6ECF5;--uk-kenar:#B3C0D4;--uk-kutu:#CBD6E6;--uk-sayfa:#F2F5FA;--uk-yazi:#0B1F44;--uk-golge:rgba(11,31,68,.28)}" +
+    "html[data-tema=koyu]{--zemin:#0F2140!important;--bg:#0F2140!important;--uk-menu:#040A15;--uk-z:#0B1730;--uk-kenar:#3D5F99;--uk-kutu:#1C3158;--uk-golge:rgba(0,0,0,.75)}" +
+    "#umut-modul-nav{border-right:0!important;background:linear-gradient(var(--uk-kenar),var(--uk-kenar)) right top/1px 100% no-repeat,var(--uk-menu)!important;overflow-x:hidden}" +
+    "#umut-modul-nav .umut-grup{border-color:var(--uk-kutu)!important}" +
+    "#umut-modul-nav a[aria-current]:not(.umut-logo),#umut-modul-nav a[aria-current]:not(.umut-logo):hover{position:relative;z-index:5;background:none!important;box-shadow:none!important;border-color:transparent!important;color:var(--uk-yazi)!important;font-weight:700!important}" +
+    ".u-kulak{position:absolute;z-index:-1;top:-4px;bottom:-4px;left:var(--kl,-8px);right:var(--kr,-8px);box-sizing:border-box;background:var(--uk-sayfa);border:1px solid var(--uk-kenar);border-right:0;border-radius:14px 0 0 14px;" +
+    "box-shadow:-4px 6px 13px var(--uk-golge),inset 4px 0 0 var(--vurgu,#FF7A00);clip-path:inset(-24px 0 -24px -24px);pointer-events:none}" +
+    ".u-kulak::before,.u-kulak::after{content:'';position:absolute;right:0;width:12px;height:12px}" +
+    ".u-kulak::before{top:-12px;background:radial-gradient(circle at 0 0,transparent 10.5px,var(--uk-kenar) 11px,var(--uk-kenar) 11.5px,var(--uk-sayfa) 12px)}" +
+    ".u-kulak::after{bottom:-12px;background:radial-gradient(circle at 0 100%,transparent 10.5px,var(--uk-kenar) 11px,var(--uk-kenar) 11.5px,var(--uk-sayfa) 12px)}" +
+    "#umut-modul-nav a[aria-current]:not(.umut-logo){margin-top:5px!important;margin-bottom:7px!important}" + "}" +
+    "@media " + GENIS + " and (max-height:790px){.u-kulak{top:-2px;bottom:-2px}#umut-modul-nav a[aria-current]:not(.umut-logo){margin-top:3px!important;margin-bottom:4px!important}}" +
+    "@media not all and " + GENIS + "{.u-kulak{display:none}}";
   var stil = document.createElement("style");
   stil.id = "umut-modul-nav-stil";
   stil.textContent = css;
@@ -327,6 +343,30 @@
   olc();
   window.addEventListener("resize", olc);
   window.addEventListener("load", olc);
+
+  // ajanda kulakçığı: menünün sol kenarından 3 px içeride başlar, sayfanın başladığı yerde biter; rengi sayfanın o anki zemini
+  var kulakKur = function () {
+    var a = nav.querySelector("a[aria-current]:not(.umut-logo)"); if (!a) return;
+    var k = document.createElement("i"); k.className = "u-kulak"; k.setAttribute("aria-hidden", "true"); a.appendChild(k);
+    var gm = window.matchMedia(GENIS);
+    var renk = function () {
+      var bos = /^(transparent|rgba\(0, 0, 0, 0\))$/, r = document.body ? getComputedStyle(document.body).backgroundColor : "transparent";
+      if (bos.test(r)) r = getComputedStyle(html).backgroundColor; if (bos.test(r)) r = "rgb(255, 255, 255)";
+      var s = r.match(/[\d.]+/g) || [255, 255, 255];
+      html.style.setProperty("--uk-sayfa", r);
+      html.style.setProperty("--uk-yazi", s[0] * .299 + s[1] * .587 + s[2] * .114 > 140 ? "#0B1F44" : "#FFFFFF");
+    };
+    var yer = function () {
+      if (!gm.matches) return;
+      var n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+      k.style.setProperty("--kl", (n.left + 3 - r.left - a.clientLeft) + "px"); k.style.setProperty("--kr", (r.right - a.clientLeft - n.left - nav.clientWidth) + "px");
+    };
+    var ikisi = function () { renk(); yer(); };
+    ikisi(); window.addEventListener("load", ikisi); window.addEventListener("resize", ikisi);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ikisi);
+    if (window.MutationObserver) { var g = new MutationObserver(function () { renk(); setTimeout(renk, 400); }), o = { attributes: true, attributeFilter: ["data-tema", "data-theme", "class"] }; g.observe(html, o); if (document.body) g.observe(document.body, o); }
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", kulakKur); else kulakKur();
 
   // Sayfanın kendi eski menüsü varsa kaldır (iki menü olmasın)
   function eskileriSil() {
