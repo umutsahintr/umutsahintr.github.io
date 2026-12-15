@@ -298,6 +298,38 @@
   var yakinda = null;
   function birazSonraEsitle() { if (!kul) return; clearTimeout(yakinda); yakinda = setTimeout(esitle, 1500); }
 
+  // ---------- rehber öğretmen deposu (2026-12-15) ----------
+  // Yetki yalnız Firestore'daki "ogretmenler/<uid>" kaydıyla verilir (konsoldan elle yazılır; siteden yazılamaz).
+  // Öğretmenin sınıf verisi yalnız ogretmenler/<uid>/{veri,deneme,sinif} altında durur; başka hesap okuyamaz (firestore.rules).
+  // Bu kayıtlar cihaza yazılmaz, eşitleme listesine (IZINLI) girmez.
+  var OGR_KOL = ["veri", "deneme", "sinif"];
+  async function girisHazir() {
+    if (!U) { if (lsOku("taifaGiris") !== "1") return false; await yukle(); }
+    return !!kul && onayli;
+  }
+  async function ogretmenMi() {
+    try {
+      if (!(await girisHazir())) return false;
+      return (await F.getDoc(F.doc(db, "ogretmenler", kul.uid))).exists();
+    } catch (e) { return false; }
+  }
+  function ogrKol(kol) {
+    if (!kul || OGR_KOL.indexOf(kol) < 0) throw new Error("ogretmen-kol");
+    return F.collection(db, "ogretmenler", kul.uid, kol);
+  }
+  var OGRETMEN = {
+    mi: ogretmenMi,
+    liste: async function (kol) { var r = []; (await F.getDocs(ogrKol(kol))).forEach(function (d) { r.push({ id: d.id, v: d.data() }); }); return r; },
+    yaz: async function (kol, id, veri) { await F.setDoc(F.doc(ogrKol(kol), id), veri); },
+    sil: async function (kol, id) { await F.deleteDoc(F.doc(ogrKol(kol), id)); },
+    hepsiniSil: async function () {
+      for (var i = 0; i < OGR_KOL.length; i++) {
+        var s = await F.getDocs(ogrKol(OGR_KOL[i]));
+        for (var j = 0; j < s.docs.length; j++) await F.deleteDoc(s.docs[j].ref);
+      }
+    }
+  };
+
   // ---------- cihazdaki kayıtları sil (çıkışta) ----------
   function yereliTemizle() {
     IZINLI.concat([DENEME, "taifaIz", "taifaZaman", "taifaUid"]).forEach(lsSil);
@@ -366,6 +398,7 @@
     Object.keys(b.kayit).forEach(function (k) { yazilar.push([["kayit", k], null, function () {}]); });
     Object.keys(b.deneme).forEach(function (k) { yazilar.push([["deneme", k], null, function () {}]); });
     await yazilariGonder(uid, yazilar);
+    try { if (await ogretmenMi()) await OGRETMEN.hepsiniSil(); } catch (e) { console.warn("Hesap: sınıf verisi silinemedi", e); }
     await F.deleteDoc(F.doc(db, "kullanicilar", uid));
     await U.deleteUser(u);
     lsSil("taifaIz"); lsSil("taifaZaman"); lsSil("taifaUid"); lsSil("taifaGiris");
@@ -594,10 +627,15 @@
         ]));
     });
     silAlani.appendChild(silBas);
+    var sinifYeri = el("div");
+    ogretmenMi().then(function (v) {
+      if (v && sinifYeri.parentNode) sinifYeri.appendChild(el("a", { sinif: "th-d", href: "/sinifim.html", style: "text-decoration:none;color:#fff" }, ["Sınıf ekranım"]));
+    });
     pencere([
       el("h2", { metin: "Hesabım" }),
       el("p", null, [el("b", { metin: d.ad || d.eposta }), d.ad && d.eposta ? el("span", { sinif: "th-not", metin: " · " + d.eposta }) : null]),
       el("p", { metin: bilgi }),
+      sinifYeri,
       el("button", { sinif: "th-d ikinci", type: "button", onclick: function () { this.disabled = true; this.textContent = "Çıkış yapılıyor…"; cikis(); } }, ["Çıkış yap"]),
       el("p", { sinif: "th-not", metin: "Çıkınca bu cihazdaki kayıtların silinir; hesabında durur." }),
       silAlani,
@@ -634,6 +672,8 @@
     yaz: function (k, v) { var ok = lsYaz(k, v); birazSonraEsitle(); return ok; },
     sil: function (k) { lsSil(k); birazSonraEsitle(); },
     durum: durum,
+    ozet: ozet,
+    ogretmen: OGRETMEN,
     ac: ac,
     giris: giris,
     epostaGiris: epostaGiris,
