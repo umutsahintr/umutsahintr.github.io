@@ -103,7 +103,7 @@
   async function oturum(u) {
     kul = u || null; onayli = false;
     if (!u) {
-      durdur(); lsSil("taifaGiris"); hazirlaniyor = false; haber({ tur: "durum" });
+      durdur(); lsSil("taifaGiris"); hazirlaniyor = false; kutuGoster(null); haber({ tur: "durum" });
       return;
     }
     lsYaz("taifaGiris", "1");
@@ -123,6 +123,7 @@
       onayli = true;
       await ilkEsitleme(u);
       baslat();
+      kutuYenile();   // yalnız yönetici hesabında bir şey gösterir
     } catch (e) {
       console.warn("Hesap: oturum açılamadı", e);
       bildir("Hesabına şu an ulaşılamadı. Kayıtların bu cihazda duruyor; sonra yeniden denenecek.");
@@ -381,6 +382,7 @@
     durdur();
     try { if (auth) await U.signOut(auth); } catch (e) {}
     yereliTemizle(); lsSil("taifaGiris");
+    try { sessionStorage.removeItem("taifaYon"); sessionStorage.removeItem("taifaKutuOz"); } catch (e) {}
     location.reload();
   }
   async function hesabiSil(cihazdakilerDe) {
@@ -599,6 +601,112 @@
     pencere(parca, true);
   }
 
+  // ---------- site sahibinin gelen kutusu (2026-12-16) ----------
+  // Yetki yalnız Firestore'daki "yoneticiler/<uid>" kaydıyla (konsoldan elle). Yönetici yalnız üye belgelerinin tarihlerini görür
+  // (olusturma, sonGiris; e-posta ve ad Firestore'da yok), karnelerden yalnız geliş saati / kodlu mu / sonucu var mı.
+  // Karne özeti karne kutusundan Firebase giriş belgesiyle istenir; sunucu belgeyi Google'a sorup yalnız sahibe cevap verir.
+  // Hiçbir yönetici bilgisi cihaza yazılmaz; yalnız "en son ne zaman baktım" saati (taifaKutuBakis) ve oturumluk önbellek.
+  var KUTU_URL = "https://script.google.com/macros/s/AKfycbys3J5xkG57h91Wt9832kmC1aCUJUEDbdSktzlnxFsz2m-hcmeab2aSUO1XclbdYsHmJg/exec";
+  var yonSoz = null;
+  function yoneticiMi() {
+    if (!yonSoz) yonSoz = (async function () {
+      try {
+        if (!(await girisHazir())) return false;
+        var o = null; try { o = sessionStorage.getItem("taifaYon"); } catch (e) {}
+        if (o === kul.uid + ":0") return false;
+        var v = (await F.getDoc(F.doc(db, "yoneticiler", kul.uid))).exists();
+        try { sessionStorage.setItem("taifaYon", kul.uid + ":" + (v ? 1 : 0)); } catch (e) {}
+        return v;
+      } catch (e) { return false; }
+    })();
+    return yonSoz.then(function (v) { if (!v) yonSoz = null; return v; });
+  }
+  async function kutuOzet(taze) {
+    if (!(await yoneticiMi())) throw new Error("yetki");
+    var ok = "taifaKutuOz";
+    if (!taze) { try { var o = JSON.parse(sessionStorage.getItem(ok) || "null"); if (o && o.u === kul.uid && Date.now() - o.z < 180000) return o; } catch (e) {} }
+    var uyeler = [], karne = null, karneHata = "";
+    (await F.getDocs(F.collection(db, "kullanicilar"))).forEach(function (d) {
+      if (d.id === kul.uid) return; var x = d.data() || {};
+      uyeler.push({ o: +x.olusturma || 0, s: +x.sonGiris || 0 });
+    });
+    try {
+      var t = await kul.getIdToken();
+      var c = await (await fetch(KUTU_URL, { method: "POST", body: JSON.stringify({ islem: "ozet", t: t }) })).json();
+      if (c && c.ok && Array.isArray(c.liste)) karne = c.liste; else karneHata = (c && c.hata) || "cevap yok";
+    } catch (e) { karneHata = "ulaşılamadı"; }
+    var r = { u: kul.uid, z: Date.now(), uyeler: uyeler, karne: karne, karneHata: karneHata };
+    try { sessionStorage.setItem(ok, JSON.stringify(r)); } catch (e) {}
+    return r;
+  }
+  function kutuBakis() { var v = +lsOku("taifaKutuBakis"); return v > 0 ? v : Date.now() - 86400000; } // ilk kez: son 24 saat
+  // rozetteki sayı: son bakıştan beri gelen üye + gelen karne + (sonucu henüz gitmemiş kodlu karne)
+  function kutuSay(r, b) {
+    b = b || kutuBakis();
+    var n = r.uyeler.filter(function (x) { return x.o > b; }).length;
+    (r.karne || []).forEach(function (k) { if (k.t > b || (k.k && !k.s)) n++; });
+    return n;
+  }
+  // PC'de (≥1100 geniş, menüye sığdıkça) sol menüde hesap düğmesinin altında "Gelen kutum N"; başka her ekranda hesap düğmesinin köşesinde sayı (bağlantı Hesabım penceresinde)
+  var KUTU_CSS = "#umut-modul-nav #umut-kutu{display:none!important}" +
+    "#umut-kutu .u-sayi,#umut-hesap .u-kutu-sayi{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#FF7A00;color:#1A0E00;font:800 14px/1 'Onest',system-ui,sans-serif}" +
+    "#umut-hesap{position:relative}#umut-hesap .u-kutu-sayi{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 6px;border:2px solid var(--yuzey,#fff)}" +
+    // satır menüyü taşırırsa (alçak pencere) kutuSigdir html'e "kutu-dar" koyar: orada da yalnız köşedeki sayı
+    "@media(min-width:1100px){html:not(.kutu-dar) #umut-hesap .u-kutu-sayi{display:none}" +
+    "html.kutu-var:not(.kutu-dar) #umut-modul-nav>a[href='/']:not(.umut-logo){display:none!important}" + // yer açmak için: ana sayfaya logo da götürür
+    "html:not(.kutu-dar) #umut-modul-nav #umut-kutu{display:flex!important;order:-2;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:8px 14px;border-radius:12px;border:1px solid var(--cizgi,#DCE3EE)!important;background:var(--yuzey,#fff)!important;color:var(--yazi,#0B1F44)!important;font-weight:600!important;font-size:16px;text-decoration:none}" +
+    "#umut-modul-nav #umut-kutu:hover{border-color:var(--vurgu,#FF7A00)!important}#umut-modul-nav #umut-kutu[aria-current]{box-shadow:inset 3px 0 0 var(--vurgu,#FF7A00)}#umut-kutu .u-sayi.sifir{background:var(--yuzey2,#E9EEF6);color:var(--yazi2,#43516B)}}";
+  function kutuGoster(n) {
+    var b = document.getElementById("umut-hesap"); if (!b) return;
+    if (!document.getElementById("kutu-stil")) { var s = document.createElement("style"); s.id = "kutu-stil"; s.textContent = KUTU_CSS; (document.head || document.documentElement).appendChild(s); }
+    var a = document.getElementById("umut-kutu");
+    document.documentElement.classList.toggle("kutu-var", n != null);
+    if (n == null) { if (a) a.remove(); var z = b.querySelector(".u-kutu-sayi"); if (z) z.remove(); return; }
+    if (!a) {
+      a = el("a", { id: "umut-kutu", href: "/kutum.html" }, [el("span", { metin: "Gelen kutum" }), el("span", { sinif: "u-sayi" })]);
+      if (/\/kutum\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page");
+      b.parentNode.insertBefore(a, b.nextSibling);
+    }
+    var sy = a.querySelector(".u-sayi"); sy.textContent = String(n); sy.classList.toggle("sifir", !n);
+    a.setAttribute("aria-label", "Gelen kutum: " + (n ? n + " yeni" : "yeni yok"));
+    var r = b.querySelector(".u-kutu-sayi");
+    if (n) { if (!r) { r = el("span", { sinif: "u-kutu-sayi", "aria-hidden": "true" }); b.appendChild(r); } r.textContent = n > 99 ? "99+" : String(n); }
+    else if (r) r.remove();
+    kutuSigdir();
+    if (!kutuOlcu) { kutuOlcu = true; window.addEventListener("resize", function () { clearTimeout(kutuOlcuS); kutuOlcuS = setTimeout(kutuSigdir, 150); }); }
+  }
+  // PC'de satır sol menüyü taşırıyorsa (alçak pencere) satırı gizle, sayıyı hesap düğmesinin köşesine al
+  var kutuOlcu = false, kutuOlcuS = null;
+  function kutuSigdir() {
+    var h = document.documentElement, nav = document.getElementById("umut-modul-nav");
+    h.classList.remove("kutu-dar");
+    if (!nav || !document.getElementById("umut-kutu") || !(window.matchMedia && matchMedia("(min-width:1100px)").matches)) return;
+    // kaydırma çubuğu menüyü daraltıp satırları kaydırır; ölçerken çubuk kapalı (yoksa taşma kendini sürdürür)
+    var eski = nav.style.overflowY; nav.style.overflowY = "hidden";
+    if (nav.scrollHeight > nav.clientHeight + 1) h.classList.add("kutu-dar");
+    nav.style.overflowY = eski;
+  }
+  var kutuSon = null, kutuSaat = null;
+  function kutuYenile(taze) {
+    if (!kul) { kutuGoster(null); return Promise.resolve(null); }
+    return yoneticiMi().then(function (v) {
+      if (!v) { kutuGoster(null); return null; }
+      // sayfa açık durdukça 5 dakikada bir yeniden bakar (sekme arkadayken bakmaz)
+      if (!kutuSaat) kutuSaat = setInterval(function () { if (document.visibilityState === "visible") kutuYenile(true); }, 300000);
+      return kutuOzet(taze).then(function (r) { kutuSon = r; kutuGoster(kutuSay(r)); return r; });
+    }).catch(function () { return null; });
+  }
+  var KUTU = {
+    mi: yoneticiMi,
+    ozet: kutuOzet,
+    yenile: kutuYenile,
+    bakis: kutuBakis,
+    say: kutuSay,
+    goster: kutuGoster,
+    // gelen kutusu açılınca: bakış saati şimdi olur, rozet yalnız bekleyen karneyi sayar
+    bakildi: function () { lsYaz("taifaKutuBakis", String(Date.now())); if (kutuSon) kutuGoster(kutuSay(kutuSon)); }
+  };
+
   function hesabimPenceresi() {
     var d = durum();
     var bilgi = d.hazirlaniyor ? "Kayıtların eşitleniyor…" :
@@ -630,6 +738,11 @@
     var sinifYeri = el("div");
     ogretmenMi().then(function (v) {
       if (v && sinifYeri.parentNode) sinifYeri.appendChild(el("a", { sinif: "th-d", href: "/sinifim.html", style: "text-decoration:none;color:#fff" }, ["Sınıf ekranım"]));
+    });
+    yoneticiMi().then(function (v) {
+      if (!v || !sinifYeri.parentNode) return;
+      var n = kutuSon ? kutuSay(kutuSon) : 0;
+      sinifYeri.appendChild(el("a", { sinif: "th-d", href: "/kutum.html", style: "text-decoration:none;color:#fff" }, ["Gelen kutum" + (n ? " (" + n + " yeni)" : "")]));
     });
     pencere([
       el("h2", { metin: "Hesabım" }),
@@ -674,6 +787,7 @@
     durum: durum,
     ozet: ozet,
     ogretmen: OGRETMEN,
+    kutu: KUTU,
     ac: ac,
     giris: giris,
     epostaGiris: epostaGiris,
