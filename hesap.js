@@ -22,7 +22,7 @@
     messagingSenderId: "52633590916",
     appId: "1:52633590916:web:c208ddf6a5b0dcc280b6d1"
   };
-  var ONAY_SURUM = 2;            // gizlilik / KVKK metni değişince artar; eski onaylılara yeniden sorulur
+  var ONAY_SURUM = 3;            // gizlilik / KVKK metni değişince artar; eski onaylılara yeniden sorulur
                                  // 2 (2026-12-08): KVKK aydınlatma "okudum, anladım" + açık rıza "kabul ediyorum" ikisi de zorunlu;
                                  // onay belgesi yalnız ikisi de verilince yazılır (Firestore kuralı değişmedi: surum, tarih, veli)
   var DENEME = "karneGecmis";    // deneme deneme ayrı belgelere bölünür
