@@ -113,6 +113,8 @@
       var s = await F.getDoc(ref);
       var v = s.exists() ? s.data() : null;
       if (!v || !v.onay || v.onay.surum < ONAY_SURUM) {
+        // metinlerin kendi sayfasında onay kutusu açılmaz: kutu metni örter, aday okuyamadan onaylamak zorunda kalır
+        if (/\/(kvkk|gizlilik)(\.html)?$/.test(location.pathname)) { hazirlaniyor = false; haber({ tur: "durum" }); return; }
         var onay = await onayEkrani();
         if (!onay) { hazirlaniyor = false; await U.signOut(auth); return; }   // hiçbir şey yazılmadı
         var simdi = Date.now();
