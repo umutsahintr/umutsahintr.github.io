@@ -705,6 +705,16 @@
     bakis: kutuBakis,
     say: kutuSay,
     goster: kutuGoster,
+    // 2026-12-18: canlı ziyaret sayıları (firestore.rules "ziyaret": yalnız yönetici okur). cb(liste) her değişimde; geri dönen işlev dinlemeyi bitirir.
+    ziyaret: async function (cb) {
+      if (!(await yoneticiMi())) throw new Error("yetki");
+      try { localStorage.setItem("taifaSahip", "1"); } catch (e) {}   // bu cihazdaki kendi gezintilerim sayılmasın (menu.js)
+      // tümü okunur (toplam birikir); belge sayısı gün x sayfa x kaynak kadar, yılda en çok on binler. Çok büyürse eski günler özet belgeye toplanmalı.
+      return F.onSnapshot(F.collection(db, "ziyaret"), function (s) {
+        var L = []; s.forEach(function (d) { L.push(d.data()); });
+        cb(L, s.docChanges().map(function (c) { return { tur: c.type, v: c.doc.data(), eski: c.oldIndex }; }));
+      }, function () { cb(null, []); });
+    },
     // gelen kutusu açılınca: bakış saati şimdi olur, rozet yalnız bekleyen karneyi sayar
     bakildi: function () { lsYaz("taifaKutuBakis", String(Date.now())); if (kutuSon) kutuGoster(kutuSay(kutuSon)); }
   };
@@ -781,6 +791,37 @@
       b.classList.remove("girildi"); b.setAttribute("aria-label", "Üye ol / Giriş yap"); b.removeAttribute("title");
     }
   }
+
+  /* 2026-12-18: ziyaret sayacı (menu.js her sayfaya hesap.js'i ekler). Kimliksiz: yalnız "gün + sayfa + nereden geldi (beş sınıf)" belgesi 1 artar
+     (firestore.rules "ziyaret"). Ad, IP, çerez, cihaz bilgisi yok. Sayılmaz: yerel deneme, otomatik tarayıcı, "izleme" kapalıysa,
+     site sahibinin kendi cihazı (taifaSahip), aynı oturumda aynı sayfanın ikinci açılışı. Okuyan yalnız site sahibi (kutum.html). */
+  (function () {
+    try {
+      if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || navigator.webdriver || navigator.doNotTrack === "1") return;
+      if (localStorage.getItem("taifaSahip") === "1") return;
+      var yol = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/^\/|\/$/g, "");
+      var SAYFA = { "": 1, "lgs-puan": 1, "lgs-tercih": 1, "ozel-yabanci-liseler": 1, "lgs-konu-dagilimi": 1, "yks-puan": 1, "yks-tercih": 1, "yks-konu-dagilimi": 1,
+        "karnemi-analiz-et": 1, "baglam-gucu": 1, "gizlilik": 1, "kvkk": 1, "hakkimizda": 1, "iletisim": 1, "oyss": 1, "ucretsiz-kaynaklar": 1, "renk": 1 };
+      if (!SAYFA.hasOwnProperty(yol)) return;
+      var sayfa = yol === "" ? "index" : yol;
+      var anahtar = "taifaZ:" + sayfa;
+      if (sessionStorage.getItem(anahtar)) return;
+      sessionStorage.setItem(anahtar, "1");
+      var kaynak = "dogrudan", ref = document.referrer;
+      if (ref) {
+        var h = ""; try { h = new URL(ref).hostname.toLowerCase(); } catch (e) {}
+        kaynak = h === location.hostname ? "site" : /(^|\.)google\./.test(h) ? "google" : /(^|\.)instagram\.com$/.test(h) ? "instagram" : h ? "diger" : "dogrudan";
+      }
+      var gun = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
+      var kok = "projects/" + AYAR.projectId + "/databases/(default)/documents";
+      var s = function (v) { return { stringValue: v }; };
+      fetch("https://firestore.googleapis.com/v1/" + kok + ":commit?key=" + AYAR.apiKey, {
+        method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ writes: [{ update: { name: kok + "/ziyaret/" + gun + "_" + sayfa + "_" + kaynak, fields: { gun: s(gun), sayfa: s(sayfa), kaynak: s(kaynak) } },
+          updateMask: { fieldPaths: ["gun", "sayfa", "kaynak"] }, updateTransforms: [{ fieldPath: "n", increment: { integerValue: "1" } }] }] })
+      }).catch(function () {});
+    } catch (e) {}
+  })();
 
   window.Hesap = {
     oku: function (k) { return lsOku(k); },
