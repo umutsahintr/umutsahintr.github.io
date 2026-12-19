@@ -336,6 +336,9 @@
   // ---------- cihazdaki kayıtları sil (çıkışta) ----------
   function yereliTemizle() {
     IZINLI.concat([DENEME, "taifaIz", "taifaZaman", "taifaUid"]).forEach(lsSil);
+    // rehber öğretmen: öğrenci başına tutulan plan ve işaretler ("ogrt|…") ile sekmede açık öğrenci
+    try { Object.keys(localStorage).forEach(function (k) { if (k.slice(0, 5) === "ogrt|") lsSil(k); }); } catch (e) {}
+    try { sessionStorage.removeItem("taifaOgretmenAc"); sessionStorage.removeItem("taifaSinifDon"); } catch (e) {}
   }
 
   // ---------- giriş / çıkış ----------
