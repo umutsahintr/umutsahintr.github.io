@@ -630,7 +630,7 @@
     if (!(await yoneticiMi())) throw new Error("yetki");
     var ok = "taifaKutuOz";
     if (!taze) { try { var o = JSON.parse(sessionStorage.getItem(ok) || "null"); if (o && o.u === kul.uid && Date.now() - o.z < 180000) return o; } catch (e) {} }
-    var uyeler = [], karne = null, karneHata = "";
+    var uyeler = [], karne = null, karneHata = "", sahip = false;
     (await F.getDocs(F.collection(db, "kullanicilar"))).forEach(function (d) {
       if (d.id === kul.uid) return; var x = d.data() || {};
       uyeler.push({ o: +x.olusturma || 0, s: +x.sonGiris || 0 });
@@ -638,9 +638,9 @@
     try {
       var t = await kul.getIdToken();
       var c = await (await fetch(KUTU_URL, { method: "POST", body: JSON.stringify({ islem: "ozet", t: t }) })).json();
-      if (c && c.ok && Array.isArray(c.liste)) karne = c.liste; else karneHata = (c && c.hata) || "cevap yok";
+      if (c && c.ok && Array.isArray(c.liste)) { karne = c.liste; sahip = c.sahip === true; } /* sahip: analizi başlatma düğmesi yalnız site sahibinde */ else karneHata = (c && c.hata) || "cevap yok";
     } catch (e) { karneHata = "ulaşılamadı"; }
-    var r = { u: kul.uid, z: Date.now(), uyeler: uyeler, karne: karne, karneHata: karneHata };
+    var r = { u: kul.uid, z: Date.now(), uyeler: uyeler, karne: karne, karneHata: karneHata, sahip: sahip };
     try { sessionStorage.setItem(ok, JSON.stringify(r)); } catch (e) {}
     return r;
   }
