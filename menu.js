@@ -466,8 +466,10 @@
   if (!/^\/($|index\.html|baglam-gucu|renk|sinifim|kutum)/.test(location.pathname)) {
     var altKur = function () {
       (document.head || html).appendChild(ekle("style", { textContent: ".tai-alt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:28px auto 12px;padding:0 16px;font-family:'Onest','Plus Jakarta Sans','Segoe UI',system-ui,Arial,sans-serif}" +
-        ".tai-alt a{padding:10px 2px;color:var(--yazi,var(--koyu,#0B1F44));font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}html[data-tema=koyu] .tai-alt a{color:#F1F4FA}@media print{.tai-alt{display:none!important}}" }));
-      var n = ekle("nav", { className: "tai-alt", innerHTML: "<a href='/hakkimizda.html'>Hakkımızda</a><a href='/iletisim.html'>İletişim</a><a href='/gizlilik.html'>Gizlilik</a><a href='/kvkk.html'>KVKK</a>" });
+        ".tai-alt a{padding:10px 2px;color:var(--yazi,var(--koyu,#0B1F44));font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}html[data-tema=koyu] .tai-alt a{color:#F1F4FA}@media print{.tai-alt{display:none!important}}" +
+        ".tai-alt .tai-il{flex-basis:100%;margin:0 0 4px;text-align:center;font-size:16px;line-height:1.6;color:var(--yazi2,#43516B)}.tai-alt .tai-il a{padding:0;font-weight:600;white-space:nowrap}html[data-tema=koyu] .tai-alt .tai-il{color:#C3CEE0}" }));
+      // 2026-12-22: iletişim ve Instagram her sayfanın sonunda (kullanıcı; bilgeceoku.com incelemesinden)
+      var n = ekle("nav", { className: "tai-alt", innerHTML: "<p class='tai-il'>Soru ve önerin için <a href='mailto:taifamember@gmail.com'>taifamember@gmail.com</a><br>Gelişmeleri takip et: <a href='https://www.instagram.com/umutsahin.tr' rel='noopener'>Instagram @umutsahin.tr</a></p><a href='/hakkimizda.html'>Hakkımızda</a><a href='/iletisim.html'>İletişim</a><a href='/gizlilik.html'>Gizlilik</a><a href='/kvkk.html'>KVKK</a>" });
       document.body.insertBefore(n, document.querySelector(".tai-kurbag"));
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", altKur); else altKur();
