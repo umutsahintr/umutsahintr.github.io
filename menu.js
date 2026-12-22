@@ -40,7 +40,7 @@
   ];
   // 2026-12-12 (kullanıcı, görselle onayladı): LGS kutusunun altında "Ortaokul 5. 6. 7.", YKS kutusunun altında "Lise 9. 10. 11."; sınıfa basınca o sınıfın üç bağlantısı açılır
   // (PC'de menünün sağında küçük pencere; telefon ve tablette "Ortaokul ▾ / Lise ▾" düğmesinin listesinde). "Kaynaklar" ve "OYSS" kutuları kalktı. Önceki: _eski/menu_2026-12-12_ortaokul_lise_oncesi.js
-  var SINIF_BAG = [["/karnemi-analiz-et.html?sinif=", "Karnemi Analiz Et"], ["/oyss.html#", "Yazılı Senaryoları"], ["/ucretsiz-kaynaklar.html#", "Ücretsiz MEB Kaynakları"]];
+  var SINIF_BAG = [["/karnemi-analiz-et.html?sinif=", "Karnemi Analiz Et"], ["/oyss.html#", "Yazılı Senaryoları"], ["/ucretsiz-kaynaklar.html#", "Ücretsiz MEB Kaynakları"], ["/yillik-plan.html#", "MEB Yıllık Planları"]];  // 2026-12-22: LGS/YKS grubuna satır eklenmedi (PC menüsü 540–1090 px yükseklikte taşıyordu); 8 ve 12 ana sayfadaki Müfredat Sayacı'ndan
   var yol = location.pathname.replace(/index\.html$/, "");
   var html = document.documentElement;
   var GENIS = "(min-width:1100px)", YAN = 264; // sol menü: bu genişlikten itibaren; sütun genişliği (px)
@@ -306,7 +306,7 @@
   var gruplar = [];
   // açık sayfanın etiketi: Ücretsiz MEB Kaynakları ve OYSS'de adresteki sınıf belirler (#8 → LGS, #12 → YKS, 5–7 → Ortaokul, 9–11 → Lise satırı)
   var diyezSec = function () {
-    var dz = yol === "/ucretsiz-kaynaklar.html" || yol === "/oyss.html";
+    var dz = yol === "/ucretsiz-kaynaklar.html" || yol === "/oyss.html" || yol === "/yillik-plan.html";
     var n = dz ? parseInt(location.hash.slice(1), 10) : yol === "/karnemi-analiz-et.html" ? parseInt((location.search.match(/[?&]sinif=(\d+)/) || [])[1], 10) : 0;
     var satir = null;
     SNF.forEach(function (x) { var bu = x[0] === n, r = x[1].closest(".snf"), g = x[1].closest(".g-snf");
