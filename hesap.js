@@ -803,9 +803,8 @@
       if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || navigator.webdriver || navigator.doNotTrack === "1") return;
       if (localStorage.getItem("taifaSahip") === "1") return;
       var yol = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/^\/|\/$/g, "");
-      var SAYFA = { "": 1, "lgs-puan": 1, "lgs-tercih": 1, "ozel-yabanci-liseler": 1, "lgs-konu-dagilimi": 1, "yks-puan": 1, "yks-tercih": 1, "yks-konu-dagilimi": 1,
-        "karnemi-analiz-et": 1, "baglam-gucu": 1, "gizlilik": 1, "kvkk": 1, "hakkimizda": 1, "iletisim": 1, "oyss": 1, "ucretsiz-kaynaklar": 1, "renk": 1 };
-      if (!SAYFA.hasOwnProperty(yol)) return;
+      // 2026-12-22 (kullanıcı: "ne varsa sayacak"): liste yok, hesap.js'i yükleyen her sayfa sayılır (yeni sayfalar da). Biçim firestore.rules ziyaretSayfa ile aynı.
+      if (yol !== "" && !/^[a-z0-9-]{1,40}$/.test(yol)) return;
       var sayfa = yol === "" ? "index" : yol;
       var anahtar = "taifaZ:" + sayfa;
       if (sessionStorage.getItem(anahtar)) return;
