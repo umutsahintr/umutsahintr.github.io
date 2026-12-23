@@ -22,9 +22,10 @@
     messagingSenderId: "52633590916",
     appId: "1:52633590916:web:c208ddf6a5b0dcc280b6d1"
   };
-  var ONAY_SURUM = 3;            // gizlilik / KVKK metni değişince artar; eski onaylılara yeniden sorulur
+  var ONAY_SURUM = 4;            // gizlilik / KVKK metni değişince artar; eski onaylılara yeniden sorulur
                                  // 2 (2026-12-08): KVKK aydınlatma "okudum, anladım" + açık rıza "kabul ediyorum" ikisi de zorunlu;
                                  // onay belgesi yalnız ikisi de verilince yazılır (Firestore kuralı değişmedi: surum, tarih, veli)
+                                 // 4 (2026-12-23): giriş soruları (kimin için, çocuk adı ve sınıfı, öğretmen başvurusu) metne eklendi
   var DENEME = "karneGecmis";    // deneme deneme ayrı belgelere bölünür
   // Buluta gidebilen anahtarlar (firestore.rules'taki listeyle AYNI olmalı)
   var IZINLI = [
@@ -32,7 +33,8 @@
     "karnePlanSaat", "karnePlanDers", "karnePlanEsik", "karnePlanGun", "karnePlanElle", "karnePlanEkTur",
     "karneAzSoru", "karneSecim2", "karneYksNet", "karneKodlar",
     "lgs-puan-2026", "lgs-puan-2026-il", "karneSira26", "karneTercih26",
-    "bg_scores", "bg_detay"
+    "bg_scores", "bg_detay",
+    "taifaKim"                   // giriş soruları: öğrenci / veli / öğretmen, öğrencilerin adı ve sınıfı (kimsin.js)
   ];
   var EN_COK = 300000;           // bir değerin en çok uzunluğu (karakter); kurallardaki sınırın altında
   var ARALIK = 15000;            // giriş yapılmışken eşitleme aralığı (ms)
@@ -126,6 +128,7 @@
       await ilkEsitleme(u);
       baslat();
       kutuYenile();   // yalnız yönetici hesabında bir şey gösterir
+      kimYukle().then(function (T) { return T.bak(); }).catch(function (e) { console.warn("Hesap: giriş soruları açılamadı", e); });
     } catch (e) {
       console.warn("Hesap: oturum açılamadı", e);
       bildir("Hesabına şu an ulaşılamadı. Kayıtların bu cihazda duruyor; sonra yeniden denenecek.");
@@ -175,6 +178,7 @@
   async function ilkEsitleme(u) {
     var bulut = await bulutuOku(u.uid);
     if (lsOku("taifaUid") !== u.uid) {
+      if (lsOku("taifaUid")) ["taifaKim", "taifaKimUyg", "taifaKimSonra", "taifaSinifTaslak", "karneOgrenciler", "karneTakmaAd", "karneMezun", "taifaSinif"].forEach(lsSil);   // önceki hesabın öğrenci adları yeni hesaba geçmesin
       // bu cihaz bu hesapla ilk kez eşitleniyor: cihazdakileri habersiz yükleme
       // yalnız deneme karnesi varsa sorulur (ortak bilgisayarda başkasının karnesi hesaba geçmesin); ayar ve kodlar sorulmadan eklenir
       // (2026-12-08, kullanıcı: "plan/ayar kayıtları" sorusu kafa karıştırıyordu)
@@ -333,9 +337,33 @@
     }
   };
 
+  // ---------- giriş soruları ve öğretmen başvurusu (2026-12-23) ----------
+  // Ekranlar /kimsin.js'te; yalnız üyede yüklenir. Başvuru ogretmenbasvuru/<uid>: üye kendininkini yazar, okur, siler;
+  // yalnız site sahibi listeler ve onaylar (onay = ogretmenler/<uid> belgesi). firestore.rules "sahip".
+  function basvuruRef(uid) { return F.doc(db, "ogretmenbasvuru", uid); }
+  var kimSoz = null;
+  function kimYukle() {
+    if (!kimSoz) kimSoz = new Promise(function (coz, ret) {
+      var s = document.createElement("script"); s.src = "/kimsin.js"; s.onload = function () { window.TaiKim.kur({
+        oku: lsOku, yaz: function (k, v) { var ok = lsYaz(k, v); birazSonraEsitle(); return ok; }, sil: function (k) { lsSil(k); birazSonraEsitle(); },
+        esitle: esitle, ozet: ozet, ogretmenMi: ogretmenMi, ad: function () { return kul ? kul.displayName || "" : ""; },
+        basvuruOku: async function () { var d = await F.getDoc(basvuruRef(kul.uid)); return d.exists() ? d.data() : null; },
+        basvur: function (ad, kurum, n) { return Promise.race([F.setDoc(basvuruRef(kul.uid), { ad: ad, kurum: kurum, eposta: kul.email || "", sinif: n, zaman: Date.now(), durum: "bekliyor" }), new Promise(function (_, r) { setTimeout(function () { r(new Error("yavas")); }, 15000); })]); },
+        basvuruSil: function () { return F.deleteDoc(basvuruRef(kul.uid)); }
+      }); coz(window.TaiKim); };
+      s.onerror = function () { kimSoz = null; ret(new Error("kimsin.js")); }; document.head.appendChild(s);
+    });
+    return kimSoz;
+  }
+  function kimAc(kim) { if (!kul || !onayli) return ac(); kimYukle().then(function (T) { kapat(true); if (kim === "ogretmen") T.ogretmen(); else T.ac(); }, function () { bildir("Açılamadı. İnternetini kontrol edip yeniden dene."); }); }
+  async function basvuruListe() {
+    var r = []; (await F.getDocs(F.collection(db, "ogretmenbasvuru"))).forEach(function (d) { r.push(Object.assign({ id: d.id }, d.data())); });
+    return r.sort(function (a, b) { return b.zaman - a.zaman; });
+  }
+
   // ---------- cihazdaki kayıtları sil (çıkışta) ----------
   function yereliTemizle() {
-    IZINLI.concat([DENEME, "taifaIz", "taifaZaman", "taifaUid"]).forEach(lsSil);
+    IZINLI.concat([DENEME, "taifaIz", "taifaZaman", "taifaUid", "taifaKimUyg", "taifaKimSonra", "taifaSinifTaslak", "karneOgrenciler", "karneTakmaAd", "karneMezun", "taifaSinif"]).forEach(lsSil);
     // rehber öğretmen: öğrenci başına tutulan plan ve işaretler ("ogrt|…") ile sekmede açık öğrenci
     try { Object.keys(localStorage).forEach(function (k) { if (k.slice(0, 5) === "ogrt|") lsSil(k); }); } catch (e) {}
     try { sessionStorage.removeItem("taifaOgretmenAc"); sessionStorage.removeItem("taifaSinifDon"); } catch (e) {}
@@ -406,6 +434,7 @@
     Object.keys(b.deneme).forEach(function (k) { yazilar.push([["deneme", k], null, function () {}]); });
     await yazilariGonder(uid, yazilar);
     await geriSilBenim(uid);   // yazdığı geri bildirimler de silinir (2026-12-23)
+    try { await F.deleteDoc(F.doc(db, "ogretmenbasvuru", uid)); } catch (e) { console.warn("Hesap: başvuru silinemedi", e); }
     try { if (await ogretmenMi()) await OGRETMEN.hepsiniSil(); } catch (e) { console.warn("Hesap: sınıf verisi silinemedi", e); }
     await F.deleteDoc(F.doc(db, "kullanicilar", uid));
     await U.deleteUser(u);
@@ -549,7 +578,7 @@
       pencere([
         el("h2", { metin: "Hesabına kaydetmeden önce" }),
         el("ul", null, [
-          el("li", { metin: "Karne sonuçların (deneme adı, tarih, netler, konu sonuçları), haftalık planın ve ayarların hesabında saklanır. Başka cihazdan girince de karşına gelir." }),
+          el("li", { metin: "Karne sonuçların (deneme adı, tarih, netler, konu sonuçları), öğrencinin adı ve sınıfı, haftalık planın ve ayarların hesabında saklanır. Başka cihazdan girince de karşına gelir." }),
           el("li", { metin: "Karne PDF'in hesaba yüklenmez; yine yalnız cihazında okunur." }),
           el("li", { metin: "Kayıtlarını yalnız sen görebilirsin. İstediğin an \"Hesabımı sil\" ile hepsi silinir." }),
           el("li", { metin: "Kayıtlar Avrupa'daki Google sunucularında durur." })
@@ -635,7 +664,8 @@
     if (!(await yoneticiMi())) throw new Error("yetki");
     var ok = "taifaKutuOz";
     if (!taze) { try { var o = JSON.parse(sessionStorage.getItem(ok) || "null"); if (o && o.u === kul.uid && Date.now() - o.z < 180000) return o; } catch (e) {} }
-    var uyeler = [], karne = null, karneHata = "", sahip = false, geriZ = [];
+    var uyeler = [], karne = null, karneHata = "", sahip = false, geriZ = [], basZ = 0;
+    try { basZ = (await basvuruListe()).filter(function (x) { return x.durum === "bekliyor"; }).length; } catch (e) {}   // yalnız site sahibi okuyabilir
     try { geriZ = (await geriListe()).map(function (x) { return x.zaman; }); } catch (e) {}   // rozet için yalnız zamanlar
     (await F.getDocs(F.collection(db, "kullanicilar"))).forEach(function (d) {
       if (d.id === kul.uid) return; var x = d.data() || {};
@@ -646,7 +676,7 @@
       var c = await (await fetch(KUTU_URL, { method: "POST", body: JSON.stringify({ islem: "ozet", t: t }) })).json();
       if (c && c.ok && Array.isArray(c.liste)) { karne = c.liste; sahip = c.sahip === true; } /* sahip: analizi başlatma düğmesi yalnız site sahibinde */ else karneHata = (c && c.hata) || "cevap yok";
     } catch (e) { karneHata = "ulaşılamadı"; }
-    var r = { u: kul.uid, z: Date.now(), uyeler: uyeler, karne: karne, karneHata: karneHata, sahip: sahip, geriZ: geriZ };
+    var r = { u: kul.uid, z: Date.now(), uyeler: uyeler, karne: karne, karneHata: karneHata, sahip: sahip, geriZ: geriZ, basZ: basZ };
     try { sessionStorage.setItem(ok, JSON.stringify(r)); } catch (e) {}
     return r;
   }
@@ -657,7 +687,7 @@
     var n = r.uyeler.filter(function (x) { return x.o > b; }).length;
     (r.karne || []).forEach(function (k) { if (k.t > b || (k.k && !k.s)) n++; });
     (r.geriZ || []).forEach(function (z) { if (z > b) n++; });
-    return n;
+    return n + (r.basZ || 0);
   }
   // PC'de (≥1100 geniş) üst bantta "Gelen kutum N"; telefon ve tablette hesap düğmesinin köşesinde sayı (bağlantı Hesabım penceresinde)
   var KUTU_CSS = "#umut-modul-nav #umut-kutu{display:none!important}" +
@@ -698,6 +728,10 @@
     say: kutuSay,
     goster: kutuGoster,
     geri: async function () { if (!(await yoneticiMi())) throw new Error("yetki"); return geriListe(); },
+    // öğretmen başvuruları: site sahibi değilse null (kural okutmaz)
+    basvurular: async function () { if (!(await yoneticiMi())) throw new Error("yetki"); try { return await basvuruListe(); } catch (e) { if (e && e.code === "permission-denied") return null; throw e; } },
+    basvuruOnay: async function (id) { var b = F.writeBatch(db); b.set(F.doc(db, "ogretmenler", id), { onay: Date.now() }); b.delete(basvuruRef(id)); await b.commit(); },
+    basvuruRed: async function (x) { await F.setDoc(basvuruRef(x.id), { ad: x.ad, kurum: x.kurum, eposta: x.eposta, sinif: x.sinif, zaman: x.zaman, durum: "red" }); },
     geriSil: async function (id) { await F.deleteDoc(F.doc(db, "geribildirim", id)); },
     // 2026-12-18: canlı ziyaret sayıları (firestore.rules "ziyaret": yalnız yönetici okur). cb(liste) her değişimde; geri dönen işlev dinlemeyi bitirir.
     ziyaret: async function (cb) {
@@ -843,12 +877,13 @@
       el("p", null, [el("b", { metin: d.ad || d.eposta }), d.ad && d.eposta ? el("span", { sinif: "th-not", metin: " · " + d.eposta }) : null]),
       el("p", { metin: bilgi }),
       sinifYeri,
+      onayli ? el("button", { sinif: "th-d ikinci", type: "button", onclick: kimAc }, ["Öğrenci ve sınıf bilgileri"]) : null,
       el("button", { sinif: "th-d ikinci", type: "button", onclick: geriBildirim }, ["Geri bildirim yaz"]),
       el("button", { sinif: "th-d ikinci", type: "button", onclick: function () { this.disabled = true; this.textContent = "Çıkış yapılıyor…"; cikis(); } }, ["Çıkış yap"]),
       el("p", { sinif: "th-not", metin: "Çıkınca bu cihazdaki kayıtların silinir; hesabında durur." }),
       silAlani,
       el("p", { sinif: "th-not", style: "margin-top:14px" }, [el("a", { href: "/gizlilik.html" }, ["Gizlilik metni"])])
-    ], true);
+    ].filter(Boolean), true);
   }
 
   function ac() {
@@ -915,6 +950,8 @@
     kutu: KUTU,
     ac: ac,
     geriBildirim: geriBildirim,
+    kim: kimAc,
+    kimYukle: kimYukle,
     giris: giris,
     epostaGiris: epostaGiris,
     cikis: cikis,

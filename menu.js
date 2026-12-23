@@ -311,6 +311,11 @@
     var oku = function () { var v = null; try { v = JSON.parse(localStorage.getItem("taifaSinif")); } catch (e) {}
       var l = v && Array.isArray(v.l) ? HEPSI.filter(function (n) { return v.l.indexOf(n) >= 0; }).slice(0, EN_COK) : [];
       return { l: l, a: l.indexOf(v && v.a) >= 0 ? v.a : l[0] || "" }; };
+    // 2026-12-23 (giriş soruları): iki çocuklu veli sınıf yerine çocuğunun adını görür ("Ece · LGS"); yalnız iki sınıf varken, sığsın diye kısa
+    var cocuk = function (n) { var k = null; try { k = JSON.parse(localStorage.getItem("taifaKim")); } catch (e) {}
+      if (!k || k.r === "ogretmen" || !Array.isArray(k.o) || k.o.length < 2) return "";
+      var t = k.o.filter(function (o) { return (o.s === "m" ? "12" : o.s) === n; }).map(function (o) { return String(o.ad || "").split(" ")[0]; }).filter(Boolean).join(", ");
+      return t.length > 16 ? "" : t; };
     var yaz = function (l, a) { l = HEPSI.filter(function (n) { return l.indexOf(n) >= 0; }); try { localStorage.setItem("taifaSinif", JSON.stringify({ l: l, a: a })); } catch (e) {} };
     var DIYEZ = ["/ucretsiz-kaynaklar.html", "/oyss.html", "/yillik-plan.html"];
     // açık sayfa hangi sınıfın? ("" = herkesin)
@@ -380,7 +385,7 @@
       if (!n) { sol.appendChild(e("span", "ub-soru", "Sınıfın")); HEPSI.forEach(function (x, i) { if (i === 4) sol.appendChild(e("i")); var b = e("button", "ub-d", ad(x, true)); if (x !== "8" && x !== "12") b.setAttribute("aria-label", ad(x));
         b.addEventListener("click", function () { yaz([x], x); gec(x); odakla(); }); sol.appendChild(b); }); }
       else {
-        var L = S.l.length ? S.l : [n]; L.forEach(function (x) { var b = e("button", "ub-d", ad(x, L.length > 2)); b.setAttribute("aria-pressed", x === n ? "true" : "false"); if (L.length > 2) b.setAttribute("aria-label", ad(x));
+        var L = S.l.length ? S.l : [n]; L.forEach(function (x) { var c = L.length === 2 ? cocuk(x) : "", b = e("button", "ub-d", (c ? c + " · " : "") + ad(x, L.length > 2)); b.setAttribute("aria-pressed", x === n ? "true" : "false"); if (L.length > 2) b.setAttribute("aria-label", ad(x));
           b.addEventListener("click", function () { if (x !== aktif()) gec(x); }); sol.appendChild(b); });
         var d = e("button", "ub-deg", "Değiştir"); d.setAttribute("aria-label", "Sınıfı değiştir"); d.setAttribute("aria-expanded", "false"); d.addEventListener("click", function (o) { o.stopPropagation(); if (panel) kapa(); else { d.setAttribute("aria-expanded", "true"); panelAc(); } }); sol.appendChild(d);
         araclar(n).forEach(function (m) { var a = e("a", "", m[1]); a.href = m[0]; if (m[0].split(/[?#]/)[0] === yol && (!p || p === n)) a.setAttribute("aria-current", "page"); altIc.appendChild(a); });
@@ -391,6 +396,7 @@
     document.addEventListener("click", function (o) { if (panel && !panel.contains(o.target)) kapa(); });
     document.addEventListener("keydown", function (o) { if (o.key === "Escape") kapa(true); });
     window.addEventListener("hashchange", function () { elle = ""; ciz(); });
+    window.addEventListener("taifa-kim", function () { elle = ""; ciz(); });
     window.addEventListener("storage", function (o) { if (o.key !== "taifaSinif") return; var y = oku().l.join(); if (y !== sonL) ciz(); }); // başka sekmede sınıf listesi değiştiyse; yalnız etkin sınıf değiştiyse dokunma (iki sekme birbirinin üstüne yazmasın)
     bant.sag = sag; bant.logo = lg.firstChild; ciz();
   })();
