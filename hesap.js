@@ -405,6 +405,7 @@
     Object.keys(b.kayit).forEach(function (k) { yazilar.push([["kayit", k], null, function () {}]); });
     Object.keys(b.deneme).forEach(function (k) { yazilar.push([["deneme", k], null, function () {}]); });
     await yazilariGonder(uid, yazilar);
+    await geriSilBenim(uid);   // yazdığı geri bildirimler de silinir (2026-12-23)
     try { if (await ogretmenMi()) await OGRETMEN.hepsiniSil(); } catch (e) { console.warn("Hesap: sınıf verisi silinemedi", e); }
     await F.deleteDoc(F.doc(db, "kullanicilar", uid));
     await U.deleteUser(u);
@@ -439,6 +440,10 @@
     "#th-kutu input[type=email]:focus{outline:none;border-color:#0D47A1}" +
     "#th-kutu label.th-s{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;cursor:pointer}#th-kutu label.th-s input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#FF7A00}" +
     "#th-kutu .th-not{font-size:16px;color:#475467}" +
+    "#th-kutu{color-scheme:light}#th-kutu b{color:inherit}" +
+    "#th-kutu textarea{display:block;width:100%;box-sizing:border-box;min-height:150px;padding:12px 14px;border:2px solid #D0D5DD;border-radius:12px;background:#fff;color:#1F2937;font:inherit;font-size:17px;resize:vertical}#th-kutu textarea:focus{outline:none;border-color:#0D47A1}" +
+    "#th-kutu .th-konu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}#th-kutu .th-konu button{min-height:48px;padding:8px 10px;border:2px solid #D0D5DD;border-radius:12px;background:#fff;color:#1F2937;font-family:inherit;font-size:17px;font-weight:600;line-height:1.25;cursor:pointer}" +
+    "#th-kutu .th-konu button[aria-pressed=true]{border-color:#FF7A00;background:#FFF4E5}#th-kutu .th-konu button:focus-visible{outline:3px solid #0D47A1;outline-offset:2px}#th-kutu .th-soru{margin:0 0 8px;font-weight:600}" +
     "#th-kutu .th-baslik{margin:14px 0 6px;font-size:16px;font-weight:800;color:#0D47A1}" +
     "#th-kutu table.th-fark{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:16px;line-height:1.35}" +
     "#th-kutu .th-fark th,#th-kutu .th-fark td{padding:8px 6px;border-bottom:1px solid #E4E7EC;vertical-align:middle}" +
@@ -630,7 +635,8 @@
     if (!(await yoneticiMi())) throw new Error("yetki");
     var ok = "taifaKutuOz";
     if (!taze) { try { var o = JSON.parse(sessionStorage.getItem(ok) || "null"); if (o && o.u === kul.uid && Date.now() - o.z < 180000) return o; } catch (e) {} }
-    var uyeler = [], karne = null, karneHata = "", sahip = false;
+    var uyeler = [], karne = null, karneHata = "", sahip = false, geriZ = [];
+    try { geriZ = (await geriListe()).map(function (x) { return x.zaman; }); } catch (e) {}   // rozet için yalnız zamanlar
     (await F.getDocs(F.collection(db, "kullanicilar"))).forEach(function (d) {
       if (d.id === kul.uid) return; var x = d.data() || {};
       uyeler.push({ o: +x.olusturma || 0, s: +x.sonGiris || 0 });
@@ -640,16 +646,17 @@
       var c = await (await fetch(KUTU_URL, { method: "POST", body: JSON.stringify({ islem: "ozet", t: t }) })).json();
       if (c && c.ok && Array.isArray(c.liste)) { karne = c.liste; sahip = c.sahip === true; } /* sahip: analizi başlatma düğmesi yalnız site sahibinde */ else karneHata = (c && c.hata) || "cevap yok";
     } catch (e) { karneHata = "ulaşılamadı"; }
-    var r = { u: kul.uid, z: Date.now(), uyeler: uyeler, karne: karne, karneHata: karneHata, sahip: sahip };
+    var r = { u: kul.uid, z: Date.now(), uyeler: uyeler, karne: karne, karneHata: karneHata, sahip: sahip, geriZ: geriZ };
     try { sessionStorage.setItem(ok, JSON.stringify(r)); } catch (e) {}
     return r;
   }
   function kutuBakis() { var v = +lsOku("taifaKutuBakis"); return v > 0 ? v : Date.now() - 86400000; } // ilk kez: son 24 saat
-  // rozetteki sayı: son bakıştan beri gelen üye + gelen karne + (sonucu henüz gitmemiş kodlu karne)
+  // rozetteki sayı: son bakıştan beri gelen üye + gelen karne + gelen geri bildirim + (sonucu henüz gitmemiş kodlu karne)
   function kutuSay(r, b) {
     b = b || kutuBakis();
     var n = r.uyeler.filter(function (x) { return x.o > b; }).length;
     (r.karne || []).forEach(function (k) { if (k.t > b || (k.k && !k.s)) n++; });
+    (r.geriZ || []).forEach(function (z) { if (z > b) n++; });
     return n;
   }
   // PC'de (≥1100 geniş, menüye sığdıkça) sol menüde hesap düğmesinin altında "Gelen kutum N"; başka her ekranda hesap düğmesinin köşesinde sayı (bağlantı Hesabım penceresinde)
@@ -708,6 +715,8 @@
     bakis: kutuBakis,
     say: kutuSay,
     goster: kutuGoster,
+    geri: async function () { if (!(await yoneticiMi())) throw new Error("yetki"); return geriListe(); },
+    geriSil: async function (id) { await F.deleteDoc(F.doc(db, "geribildirim", id)); },
     // 2026-12-18: canlı ziyaret sayıları (firestore.rules "ziyaret": yalnız yönetici okur). cb(liste) her değişimde; geri dönen işlev dinlemeyi bitirir.
     ziyaret: async function (cb) {
       if (!(await yoneticiMi())) throw new Error("yetki");
@@ -721,6 +730,94 @@
     // gelen kutusu açılınca: bakış saati şimdi olur, rozet yalnız bekleyen karneyi sayar
     bakildi: function () { lsYaz("taifaKutuBakis", String(Date.now())); if (kutuSon) kutuGoster(kutuSay(kutuSon)); }
   };
+
+  // ---------- geri bildirim (2026-12-23, kullanıcı: "üye olanlara bu hakkı verelim") ----------
+  // Yalnız üye yazar (firestore.rules "geribildirim"): belge adı uid_gün_no, günde en çok 5. Yönetici okur ve siler (kutum.html); üye yalnız kendininkini siler (hesap silinince).
+  // Gelen: metin, tür, sayfa adı, cihaz türü, hesap kimliği; e-posta yalnız üye işaretlerse. Açan düğme: data-geri-bildirim taşıyan her öğe.
+  var GERI_GUN = 5, geriTaslak = { tur: "genel", metin: "" }, geriBekle = false;
+  // tür: [düğme, yönlendiren soru, kutuya gelen cümle başı]; türler firestore.rules geriTur ve kutum.html TUR ile aynı ("genel" = konu seçmeden yazan)
+  var GERI_KONU = {
+    takildim: ["Takıldım", "Ne yapmak istiyordun? Neyi bulamadın ya da nereye basınca olmadı?", "Şunu yapmak istedim, yapamadım: "],
+    anlamadim: ["Anlamadım", "Hangi yazıyı ya da sayıyı anlamadın?", "Şunu anlamadım: "],
+    yanlis: ["Sonuç yanlış", "Ekranda ne yazıyordu? Doğrusu ne olmalıydı?", "Bence yanlış çıkan: "],
+    oneri: ["Önerim var", "Ne olsaydı işin kolaylaşırdı? Ne olsa yine girerdin?", "Şu olsa iyi olur: "]
+  };
+  async function geriListe() {
+    var r = []; (await F.getDocs(F.collection(db, "geribildirim"))).forEach(function (d) { r.push(Object.assign({ id: d.id }, d.data())); });
+    return r.sort(function (a, b) { return b.zaman - a.zaman; });
+  }
+  async function geriSilBenim(uid) {
+    var s = await F.getDocs(F.query(F.collection(db, "geribildirim"), F.where("uid", "==", uid)));
+    for (var i = 0; i < s.docs.length; i++) await F.deleteDoc(s.docs[i].ref);
+  }
+  function geriSayfa() { return (location.pathname.replace(/\.html$/, "").replace(/^\/|\/$/g, "").replace(/\/index$/, "") || "index").toLowerCase().replace(/[^a-z0-9-]/g, "-").slice(0, 40); }
+  function geriCihaz() { var g = Math.min(screen.width, screen.height); return !(window.matchMedia && matchMedia("(pointer:coarse)").matches) ? "bilgisayar" : g >= 700 ? "tablet" : "telefon"; }
+  async function geriGonder(tur, metin, eposta) {
+    if (!kul || !onayli) throw new Error("giris");
+    var simdi = Date.now(), gun = Math.floor(simdi / 86400000), son = null;
+    var veri = { uid: kul.uid, gun: gun, no: 1, tur: tur, metin: metin, sayfa: geriSayfa(), cihaz: geriCihaz(), eposta: eposta ? (kul.email || "") : "", zaman: simdi };
+    for (var no = 1; no <= GERI_GUN; no++) {
+      veri.no = no;
+      try {
+        await Promise.race([F.setDoc(F.doc(db, "geribildirim", kul.uid + "_" + gun + "_" + no), veri), new Promise(function (_, r) { setTimeout(function () { r(new Error("yavas")); }, 15000); })]);
+        return;
+      } catch (e) { son = e; if (!e || e.code !== "permission-denied") throw e; }   // o sıra dolu: sonrakini dene
+    }
+    var dolu = (await F.getDocs(F.query(F.collection(db, "geribildirim"), F.where("uid", "==", kul.uid)))).docs.filter(function (d) { return d.data().gun === gun; }).length;
+    throw dolu >= GERI_GUN ? new Error("dolu") : son;
+  }
+  function geriBildirim() {
+    if (!kul || !onayli) {
+      if (hazirlaniyor) { geriBekle = true; bildir("Hesabın açılıyor, bir saniye…"); return; }
+      pencere([el("h2", { metin: "Geri bildirim yaz" }),
+        el("p", { metin: "Takıldığın yeri, anlamadığın bir şeyi ya da önerini bize yazabilirsin. Yazmak için üye olman yeterli; üyelik ücretsiz." }),
+        el("button", { sinif: "th-d", type: "button", onclick: function () { geriBekle = true; ac(); } }, ["Üye ol / Giriş yap"]),
+        el("p", { sinif: "th-not", style: "margin-top:14px" }, ["Üye olmadan e-postayla da yazabilirsin: ", el("a", { href: "mailto:taifamember@gmail.com" }, ["taifamember@gmail.com"])])], true);
+      return;
+    }
+    geriBekle = false;
+    // 2026-12-23 (kullanıcı: "zihin açıcı cümleler kuralım ki yazabilsin"; veli, iki öğrenci ve dil hakemi): konu düğmesi soruyu açar, cümlenin başını kutuya yazar
+    var alan = el("textarea", { id: "th-geri", maxlength: "2000", "aria-describedby": "th-soru" }); alan.value = geriTaslak.metin;
+    var soru = el("p", { id: "th-soru", sinif: "th-soru", "aria-live": "polite" }), dugmeler = {};
+    var bas = function () { var k = GERI_KONU[geriTaslak.tur]; return k ? k[2] : ""; };
+    var dolu = function () { var m = alan.value.trim(), b = bas().trim(); return (m.indexOf(b) === 0 ? m.slice(b.length) : m).trim().length >= 5; };
+    var bak = function () { geriTaslak.metin = alan.value; gonder.disabled = !dolu(); };
+    var konuYaz = function () {
+      var k = GERI_KONU[geriTaslak.tur];
+      soru.textContent = k ? k[1] : "Yukarıdan birini seç ya da doğrudan yaz. Bir cümle yeter.";
+      Object.keys(dugmeler).forEach(function (t) { dugmeler[t].setAttribute("aria-pressed", String(t === geriTaslak.tur)); });
+    };
+    Object.keys(GERI_KONU).forEach(function (t) {
+      dugmeler[t] = el("button", { type: "button", onclick: function () {
+        var b = bas(), m = alan.value;
+        if (!m.trim() || m.trim() === b.trim()) alan.value = GERI_KONU[t][2];                       // boşsa hazır baş
+        else if (b && m.indexOf(b) === 0) alan.value = GERI_KONU[t][2] + m.slice(b.length);        // yazdığı kalır, yalnız baş değişir
+        geriTaslak.tur = t; konuYaz(); bak(); alan.focus(); alan.setSelectionRange(alan.value.length, alan.value.length);
+      } }, [GERI_KONU[t][0]]);
+    });
+    alan.addEventListener("input", bak);
+    var posta = el("input", { type: "checkbox" }), sonuc = el("p", { sinif: "th-not", role: "status", style: "margin:10px 0 0" });
+    var gonder = el("button", { sinif: "th-d", type: "button" }, ["Gönder"]);
+    gonder.addEventListener("click", function () {
+      gonder.disabled = alan.disabled = true; sonuc.textContent = "Gönderiliyor…";
+      geriGonder(geriTaslak.tur, alan.value.trim(), posta.checked).then(function () {
+        geriTaslak = { tur: "genel", metin: "" };
+        pencere([el("h2", { metin: "Mesajın bize ulaştı" }), el("p", { metin: "Teşekkür ederiz." + (posta.checked ? " Cevap yazarsak e-postana gelecek." : "") }),
+          el("button", { sinif: "th-d", type: "button", onclick: function () { kapat(); } }, ["Kapat"])], true);
+      }, function (e) {
+        gonder.disabled = alan.disabled = false;
+        sonuc.textContent = e && e.message === "dolu" ? "Bugün " + GERI_GUN + " mesaj yazdın. Yazdığın burada duruyor; yarın gönderebilirsin." : "Gönderilemedi. Yazdığın burada duruyor; internetini kontrol edip yeniden dene.";
+      });
+    });
+    konuYaz(); bak();
+    pencere([el("h2", { metin: "Geri bildirim yaz" }),
+      el("div", { sinif: "th-konu", role: "group", "aria-label": "Mesajının konusu" }, Object.keys(dugmeler).map(function (t) { return dugmeler[t]; })), soru, alan,
+      kul.email ? el("label", { sinif: "th-s", style: "margin-top:12px" }, [posta, el("span", { metin: "Cevap istiyorum, e-posta adresim de gitsin." })]) : null,
+      gonder, sonuc,
+      el("p", { sinif: "th-not", style: "margin:12px 0 0", metin: "Hangi sayfada olduğun ve cihazının türü de gider. Karnen gitmez." })].filter(Boolean), true);
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-geri-bildirim]"); if (b) { e.preventDefault(); geriBildirim(); } });
+  dinleyiciler.push(function () { if (geriBekle && kul && onayli && !hazirlaniyor) geriBildirim(); });   // giriş yapınca kaldığı yerden
 
   function hesabimPenceresi() {
     var d = durum();
@@ -764,6 +861,7 @@
       el("p", null, [el("b", { metin: d.ad || d.eposta }), d.ad && d.eposta ? el("span", { sinif: "th-not", metin: " · " + d.eposta }) : null]),
       el("p", { metin: bilgi }),
       sinifYeri,
+      el("button", { sinif: "th-d ikinci", type: "button", onclick: geriBildirim }, ["Geri bildirim yaz"]),
       el("button", { sinif: "th-d ikinci", type: "button", onclick: function () { this.disabled = true; this.textContent = "Çıkış yapılıyor…"; cikis(); } }, ["Çıkış yap"]),
       el("p", { sinif: "th-not", metin: "Çıkınca bu cihazdaki kayıtların silinir; hesabında durur." }),
       silAlani,
@@ -834,6 +932,7 @@
     ogretmen: OGRETMEN,
     kutu: KUTU,
     ac: ac,
+    geriBildirim: geriBildirim,
     giris: giris,
     epostaGiris: epostaGiris,
     cikis: cikis,
