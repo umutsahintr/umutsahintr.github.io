@@ -133,6 +133,12 @@
   if (yol === "/lgs-puan.html") css += "@media(min-width:701px){.sonuc{top:calc(var(--umut-nav-h,0px) + var(--tai-bas-h,0px) + 12px)!important}}";
   css += "@media(max-width:700px){html{scroll-padding-top:0}}";
   // 2026-12-23: PC üst bandı (yapısı aşağıda, #ust-bant)
+  var LG = "#ust-bant[data-sinif='8']", lgs = "@media " + GENIS + "{html " + LG + "{--ub-y:#FF7A00;--ub-z:#FFE6D0;--ub-i:#0B1F44;--ub-i2:#0B1F44;--ub-c:#F2A25C;--ub-v:#0B1F44;--ub-h:#FFD3A8;--ub-hy:#0B1F44}" +
+    "html " + LG + " .ub-ust .ub-d[aria-pressed=true]{color:#fff}html " + LG + " .ub-logo img{content:url(/gorsel/logo-lgs.png)}" +
+    "html " + LG + " #umut-hesap .u-harf,html " + LG + " #umut-kutu .u-sayi{background:#0B1F44;color:#fff}html " + LG + " .ub-sag>a:hover{background:#FF9A3D}" +
+    "html " + LG + " .ub-panel{--ub-y:#fff;--ub-i2:#43516B;--ub-c:#D5DCE8;color:var(--ub-i)}html " + LG + " .ub-panel .ub-tamam{color:#fff}" +
+    "html[data-tema=koyu] " + LG + " .ub-alt{--ub-z:#0C1A36;--ub-c:#2C416B;--ub-i:#F1F4FA;--ub-i2:#B9C4D8;--ub-v:#FF7A00}" +
+    "html[data-tema=koyu] " + LG + " .ub-panel{--ub-y:#081226;--ub-i:#F1F4FA;--ub-i2:#B9C4D8;--ub-c:#2C416B;--ub-v:#FF7A00}html[data-tema=koyu] " + LG + " .ub-ust .ub-panel .ub-d[aria-pressed=true],html[data-tema=koyu] " + LG + " .ub-panel .ub-tamam{color:#0B1F44}}";
   css += "#ust-bant{display:none}@media " + GENIS + "{#umut-modul-nav{display:none!important}html[data-tema=koyu]{--zemin:#0F2140!important;--bg:#0F2140!important}" +
     "#ust-bant{--ub-y:#fff;--ub-z:#EDF1F8;--ub-i:#0B1F44;--ub-i2:#43516B;--ub-c:#D5DCE8;--ub-v:#FF7A00;display:block;position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--ub-y);color:var(--ub-i);border-bottom:1px solid var(--ub-c);font:500 16px/1.3 'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;text-align:left}" +
     "html[data-tema=koyu] #ust-bant{--ub-y:#081226;--ub-z:#0C1A36;--ub-i:#F1F4FA;--ub-i2:#B9C4D8;--ub-c:#2C416B;--ub-h:#FF8A1F;--ub-hy:#0B1F44}" +
@@ -147,14 +153,14 @@
     "#ust-bant .ub-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:2;width:430px;padding:18px;background:var(--ub-y);border:1px solid var(--ub-c);border-radius:16px;white-space:normal}#ust-bant .ub-panel>b{display:block;margin:0 0 12px;font:700 21px/1.2 'Bricolage Grotesque','Onest',system-ui,sans-serif}" +
     "#ust-bant .ub-kutular{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#ust-bant .ub-panel .ub-d{min-height:46px;padding:0 4px}" +
     "#ust-bant .ub-cok{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;cursor:pointer}#ust-bant .ub-cok input{width:20px;height:20px;margin:0;accent-color:var(--ub-v)}#ust-bant .ub-not{margin:2px 0 0;color:var(--ub-i2)}" +
-    "#ust-bant .ub-tamam{width:100%;min-height:46px;margin-top:10px;border:0;border-radius:11px;background:var(--ub-v);color:#0B1F44;font-size:17px;font-weight:700}#ust-bant .ub-tamam:disabled{opacity:.45;cursor:default}" +
+    "#ust-bant .ub-kaldir{display:block;width:100%;min-height:44px;margin-top:8px;border:0;background:none;color:var(--ub-i2);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}#ust-bant .ub-kaldir[hidden]{display:none}#ust-bant .ub-tamam{width:100%;min-height:46px;margin-top:10px;border:0;border-radius:11px;background:var(--ub-v);color:#0B1F44;font-size:17px;font-weight:700}#ust-bant .ub-tamam:disabled{opacity:.45;cursor:default}" +
     "#ust-bant .ub-sag{margin-left:auto;display:flex;align-items:center;gap:4px}#ust-bant .ub-sag>a{display:flex;align-items:center;min-height:40px;padding:0 10px;border-radius:9px;color:var(--ub-i2);font-weight:500;text-decoration:none}#ust-bant .ub-sag>a:hover{color:var(--ub-i);background:var(--ub-z)}#ust-bant .ub-sag>a[aria-current]{color:var(--ub-i);font-weight:700;box-shadow:inset 0 -3px 0 var(--ub-v);border-radius:0}" +
     "#ust-bant #tai-tema{flex:none;width:40px;height:40px;margin:0;border:0;color:var(--ub-i)}#ust-bant #umut-hesap{flex:none;min-height:42px;margin:0 0 0 4px;padding:0 15px;border:0;border-radius:11px;background:var(--ub-h,#0B1F44);color:var(--ub-hy,#fff);font-size:16px;gap:8px}#ust-bant #umut-hesap .u-simge{display:none!important}#ust-bant #umut-hesap .u-harf{width:26px;height:26px;font-size:14px;color:#0B1F44}#ust-bant #umut-hesap .u-yazi{display:inline}" +
     "#ust-bant .ub-alt{background:var(--ub-z);border-top:1px solid var(--ub-c)}#ust-bant.ub-bos .ub-alt{display:none}#ust-bant .ub-ic{height:46px;gap:4px;padding:0 13px}" +
     "#ust-bant .ub-ic a{display:flex;align-items:center;height:46px;padding:0 11px;border-bottom:3px solid transparent;border-top:3px solid transparent;color:var(--ub-i2);font-weight:500;text-decoration:none}#ust-bant .ub-ic a:hover{color:var(--ub-i);border-bottom-color:var(--ub-c)}#ust-bant .ub-ic a:first-child{color:var(--ub-i);font-weight:700}#ust-bant .ub-ic a[aria-current]{color:var(--ub-i);font-weight:700;border-bottom-color:var(--ub-v)}" +
     "#ust-bant a:focus-visible,#ust-bant button:focus-visible{outline:2.5px solid var(--ub-v);outline-offset:-2px}}" +
     "@media(min-width:1100px) and (max-width:1279px){#ust-bant .ub-ust{gap:8px;padding:0 14px}#ust-bant .ub-ic{gap:2px;padding:0 7px}#ust-bant .ub-ic a{padding:0 7px}#ust-bant .ub-sinif{gap:4px}#ust-bant .ub-sinif>.ub-d{padding:0 9px}#ust-bant .ub-sag{gap:2px}#ust-bant .ub-sag>a{padding:0 5px}" +
-    "#ust-bant #umut-hesap:not(.girildi) .u-yazi{display:none}#ust-bant #umut-hesap:not(.girildi) .u-kisa{display:inline}#ust-bant #umut-hesap{padding:0 12px}#ust-bant #umut-hesap .u-harf{display:none}}";
+    "#ust-bant #umut-hesap:not(.girildi) .u-yazi{display:none}#ust-bant #umut-hesap:not(.girildi) .u-kisa{display:inline}#ust-bant #umut-hesap{padding:0 12px}#ust-bant #umut-hesap .u-harf{display:none}}" + lgs;
   // 2026-12-12 (kullanıcı): telefonda logo, LGS, YKS, ay/güneş ve "Giriş" tek satıra sığar (önceden 411 px altında "Giriş" alt satıra düşüyordu). 345 px altında "Giriş" yalnız simge
   css += "@media(max-width:411px){html:not(.umut-ana) #umut-modul-nav .umut-logo{padding-right:0!important;margin-right:0!important}html:not(.umut-ana) #umut-modul-nav .umut-logo img{height:26px}" +
     "html:not(.umut-ana) .umut-grup>button{padding-left:10px;padding-right:8px}html:not(.umut-ana) #tai-tema{width:38px;height:42px;border:none;margin-left:auto}" +
@@ -329,8 +335,23 @@
     ic.appendChild(sol); ic.appendChild(sag); alt.appendChild(altIc); bant.appendChild(ic); bant.appendChild(alt);
 
     var kapa = function (odak) { if (!panel) return; panel.remove(); panel = null; var d = sol.querySelector(".ub-deg"); if (d) { d.setAttribute("aria-expanded", "false"); if (odak) d.focus(); } };
-    // sayfa sınıfa göre açılıyorsa (kaynaklar, yazılı, yıllık plan) yeni sınıfa o da geçer
-    var gec = function (n) { elle = n; if (yol === "/oyss.html" && n === "8" && location.hash !== "#8") { location.href = "/oyss.html?yazili=1#8"; return; } if (DIYEZ.indexOf(yol) >= 0 && !(yol === "/oyss.html" && n === "12") && location.hash.slice(1) !== n) location.hash = n; ciz(); };
+    // 2026-12-23 (kullanıcı: "değiştirdiğimde hiçbir şey değişmemiş gibi görünüyor"): sınıf değişince sayfa da değişir.
+    // Aynı aracın o sınıfa ait sayfası açılır (LGS Puan → YKS Puan); o sınıfta yoksa ana sayfa o sınıfın araçlarıyla gelir.
+    var karsiligi = function (n) {
+      if (yol === "/karnemi-analiz-et.html") return yol + (n === "8" ? "?sinav=lgs" : n === "12" ? "?sinav=yks" : "?sinif=" + n);
+      if (yol === "/oyss.html") return n === "12" ? "/" : n === "8" ? "/oyss.html?yazili=1#8" : yol + location.search + "#" + n;
+      if (DIYEZ.indexOf(yol) >= 0) return yol + "#" + n;
+      var es = { "8": ["/yks-", "/lgs-"], "12": ["/lgs-", "/yks-"] }[n];
+      return es && yol.indexOf(es[0]) === 0 ? es[1] + yol.slice(5) : "/";
+    };
+    var gec = function (n) {
+      var once = window.TAI_SINIF || "", p = sayfaninki(), S = oku(); elle = n; if (S.l.indexOf(n) >= 0) yaz(S.l, n);
+      if (yol === "/") { ciz(); window.scrollTo(0, 0); return; }
+      if (p === n || (!p && once === n && sonL)) { ciz(); return; }
+      if (yol === "/karnemi-analiz-et.html") { try { sessionStorage.removeItem("karneAcikAnaliz"); } catch (x) {} } // açık analiz yeni sınıfta kendiliğinden geri gelmesin (denemeler kayıtlı kalır)
+      var h = karsiligi(n), u = new URL(h, location.href);
+      if (u.pathname === location.pathname && u.search === location.search) { location.hash = n; ciz(); window.scrollTo(0, 0); } else location.href = h;
+    };
     var panelAc = function () {
       var S = oku(), sayfa = sayfaninki(), secili = S.l.length ? S.l.slice() : sayfa ? [sayfa] : [], cok = secili.length > 1;
       panel = e("div", "ub-panel"); panel.setAttribute("role", "group"); panel.setAttribute("aria-label", "Sınıf seç");
@@ -345,7 +366,9 @@
       not.textContent = "En çok " + EN_COK + " sınıf seçebilirsin.";
       on.addEventListener("change", function () { cok = on.checked; if (!cok) secili = secili.slice(0, 1); tazele(); });
       tm.addEventListener("click", function () { var a = secili.indexOf(aktif()) >= 0 ? aktif() : HEPSI.filter(function (n) { return secili.indexOf(n) >= 0; })[0]; yaz(secili, a); kapa(); gec(a); odakla(); });
-      [k, et, not, tm].forEach(function (x) { panel.appendChild(x); }); tazele(); sol.appendChild(panel); (k.querySelector("[aria-pressed=true]") || k.firstChild).focus();
+      var kl = e("button", "ub-kaldir", "Seçimi kaldır"); kl.hidden = !S.l.length;
+      kl.addEventListener("click", function () { yaz([], ""); elle = ""; if (yol !== "/") { location.href = "/"; return; } ciz(); window.scrollTo(0, 0); });
+      [k, et, not, tm, kl].forEach(function (x) { panel.appendChild(x); }); tazele(); sol.appendChild(panel); (k.querySelector("[aria-pressed=true]") || k.firstChild).focus();
     };
     var odakla = function () { var d = sol.querySelector(".ub-deg"); if (d) d.focus({ preventScroll: true }); };
     // elle seçilen > sayfanın sınıfı (seçilenler arasındaysa ya da hiç seçim yoksa) > son kullanılan
@@ -353,7 +376,7 @@
     var ciz = function () {
       var S = oku(), n = aktif(), p = sayfaninki(); kapa(); sol.textContent = ""; altIc.textContent = "";
       sonL = S.l.join(); if (S.l.length && n !== S.a) yaz(S.l, n);
-      bant.classList.toggle("ub-bos", !n);
+      bant.classList.toggle("ub-bos", !n); bant.setAttribute("data-sinif", n);
       if (!n) { sol.appendChild(e("span", "ub-soru", "Sınıfın")); HEPSI.forEach(function (x, i) { if (i === 4) sol.appendChild(e("i")); var b = e("button", "ub-d", ad(x, true)); if (x !== "8" && x !== "12") b.setAttribute("aria-label", ad(x));
         b.addEventListener("click", function () { yaz([x], x); gec(x); odakla(); }); sol.appendChild(b); }); }
       else {
@@ -362,7 +385,7 @@
         var d = e("button", "ub-deg", "Değiştir"); d.setAttribute("aria-label", "Sınıfı değiştir"); d.setAttribute("aria-expanded", "false"); d.addEventListener("click", function (o) { o.stopPropagation(); if (panel) kapa(); else { d.setAttribute("aria-expanded", "true"); panelAc(); } }); sol.appendChild(d);
         araclar(n).forEach(function (m) { var a = e("a", "", m[1]); a.href = m[0]; if (m[0].split(/[?#]/)[0] === yol && (!p || p === n)) a.setAttribute("aria-current", "page"); altIc.appendChild(a); });
       }
-      boy();
+      boy(); window.TAI_SINIF = n; window.dispatchEvent(new Event("taifa-sinif"));
     };
     var boy = function () { if (window.matchMedia(GENIS).matches && bant.parentNode) html.style.setProperty("--umut-nav-h", bant.offsetHeight + "px"); };
     document.addEventListener("click", function (o) { if (panel && !panel.contains(o.target)) kapa(); });
