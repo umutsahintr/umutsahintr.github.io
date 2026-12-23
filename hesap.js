@@ -379,7 +379,7 @@
     // açılır pencere tıklamadan hemen sonra açılmalı: Firebase önceden yüklüyse beklemeden aç
     try {
       if (!U) await yukle();
-      var p = new U.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+      var p = new U.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account", hl: "tr" });
       await U.signInWithPopup(auth, p);
       kapat();
     } catch (e) { girisHatasi(e); }
@@ -426,7 +426,7 @@
     if (Date.now() - son > 4 * 60 * 1000) {
       var google = (u.providerData || []).some(function (p) { return p.providerId === "google.com"; });
       if (!google) throw new Error("yeniden-giris");
-      await U.reauthenticateWithPopup(u, new U.GoogleAuthProvider());
+      await U.reauthenticateWithPopup(u, new U.GoogleAuthProvider().setCustomParameters({ hl: "tr" }));
     }
     durdur();
     var b = await bulutuOku(uid), yazilar = [];
