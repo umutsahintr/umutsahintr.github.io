@@ -659,44 +659,26 @@
     (r.geriZ || []).forEach(function (z) { if (z > b) n++; });
     return n;
   }
-  // PC'de (≥1100 geniş, menüye sığdıkça) sol menüde hesap düğmesinin altında "Gelen kutum N"; başka her ekranda hesap düğmesinin köşesinde sayı (bağlantı Hesabım penceresinde)
+  // PC'de (≥1100 geniş) üst bantta "Gelen kutum N"; telefon ve tablette hesap düğmesinin köşesinde sayı (bağlantı Hesabım penceresinde)
   var KUTU_CSS = "#umut-modul-nav #umut-kutu{display:none!important}" +
-    "#umut-kutu .u-sayi,#umut-hesap .u-kutu-sayi{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#FF7A00;color:#1A0E00;font:800 14px/1 'Onest',system-ui,sans-serif}" +
+    "#umut-kutu .u-sayi,#umut-hesap .u-kutu-sayi{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#FF7A00;color:#1A0E00;font:800 14px/1 'Onest',system-ui,sans-serif;box-sizing:border-box}" +
     "#umut-hesap{position:relative}#umut-hesap .u-kutu-sayi{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 6px;border:2px solid var(--yuzey,#fff)}" +
-    // satır menüyü taşırırsa (alçak pencere) kutuSigdir html'e "kutu-dar" koyar: orada da yalnız köşedeki sayı
-    "@media(min-width:1100px){html:not(.kutu-dar) #umut-hesap .u-kutu-sayi{display:none}" +
-    "html.kutu-var:not(.kutu-dar) #umut-modul-nav>a[href='/']:not(.umut-logo){display:none!important}" + // yer açmak için: ana sayfaya logo da götürür
-    "html:not(.kutu-dar) #umut-modul-nav #umut-kutu{display:flex!important;order:-2;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:8px 14px;border-radius:12px;border:1px solid var(--cizgi,#DCE3EE)!important;background:var(--yuzey,#fff)!important;color:var(--yazi,#0B1F44)!important;font-weight:600!important;font-size:16px;text-decoration:none}" +
-    "#umut-modul-nav #umut-kutu:hover{border-color:var(--vurgu,#FF7A00)!important}#umut-modul-nav #umut-kutu[aria-current]{box-shadow:inset 3px 0 0 var(--vurgu,#FF7A00)}#umut-kutu .u-sayi.sifir{background:var(--yuzey2,#E9EEF6);color:var(--yazi2,#43516B)}}";
+    "@media(min-width:1100px){#umut-hesap .u-kutu-sayi{display:none}#ust-bant #umut-kutu{gap:7px}#umut-kutu .u-sayi.sifir{background:var(--yuzey2,#E9EEF6);color:var(--yazi2,#43516B)}}";
   function kutuGoster(n) {
     var b = document.getElementById("umut-hesap"); if (!b) return;
     if (!document.getElementById("kutu-stil")) { var s = document.createElement("style"); s.id = "kutu-stil"; s.textContent = KUTU_CSS; (document.head || document.documentElement).appendChild(s); }
     var a = document.getElementById("umut-kutu");
-    document.documentElement.classList.toggle("kutu-var", n != null);
     if (n == null) { if (a) a.remove(); var z = b.querySelector(".u-kutu-sayi"); if (z) z.remove(); return; }
     if (!a) {
       a = el("a", { id: "umut-kutu", href: "/kutum.html" }, [el("span", { metin: "Gelen kutum" }), el("span", { sinif: "u-sayi" })]);
       if (/\/kutum\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page");
-      b.parentNode.insertBefore(a, b.nextSibling);
+      var t = document.getElementById("tai-tema"); b.parentNode.insertBefore(a, t && t.parentNode === b.parentNode ? t : b);
     }
     var sy = a.querySelector(".u-sayi"); sy.textContent = String(n); sy.classList.toggle("sifir", !n);
     a.setAttribute("aria-label", "Gelen kutum: " + (n ? n + " yeni" : "yeni yok"));
     var r = b.querySelector(".u-kutu-sayi");
     if (n) { if (!r) { r = el("span", { sinif: "u-kutu-sayi", "aria-hidden": "true" }); b.appendChild(r); } r.textContent = n > 99 ? "99+" : String(n); }
     else if (r) r.remove();
-    kutuSigdir();
-    if (!kutuOlcu) { kutuOlcu = true; window.addEventListener("resize", function () { clearTimeout(kutuOlcuS); kutuOlcuS = setTimeout(kutuSigdir, 150); }); }
-  }
-  // PC'de satır sol menüyü taşırıyorsa (alçak pencere) satırı gizle, sayıyı hesap düğmesinin köşesine al
-  var kutuOlcu = false, kutuOlcuS = null;
-  function kutuSigdir() {
-    var h = document.documentElement, nav = document.getElementById("umut-modul-nav");
-    h.classList.remove("kutu-dar");
-    if (!nav || !document.getElementById("umut-kutu") || !(window.matchMedia && matchMedia("(min-width:1100px)").matches)) return;
-    // kaydırma çubuğu menüyü daraltıp satırları kaydırır; ölçerken çubuk kapalı (yoksa taşma kendini sürdürür)
-    var eski = nav.style.overflowY; nav.style.overflowY = "hidden";
-    if (nav.scrollHeight > nav.clientHeight + 1) h.classList.add("kutu-dar");
-    nav.style.overflowY = eski;
   }
   var kutuSon = null, kutuSaat = null;
   function kutuYenile(taze) {
