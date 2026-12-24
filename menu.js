@@ -24,16 +24,16 @@
     // 2026-12-08 sol menü tasarımı: grup adı (LGS / YKS) zaten başlıkta durduğu için bağlantılarda tekrar edilmez; kim = sınavın kimin için olduğu (yalnız solda)
     { ad: "LGS", kim: "8. sınıf", sinif: ["Ortaokul", [5, 6, 7]], alt: [
       ["/karnemi-analiz-et.html?sinav=lgs", "Karnemi Analiz Et"],  // ?sinav: sayfa o sınavın örnek karnesini gösterir · karne sayfası LGS ve YKS karnesini okur: iki grupta da
+      ["/lgs-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07
       ["/lgs-puan.html", "Puan ve Yüzdelik"],
       ["/lgs-tercih.html", "Tercih Robotu"],  // 2026-12-12 (kullanıcı)
       ["/ozel-yabanci-liseler.html", "Özel Yabancı Liseler"],  // 2026-12-12 (kullanıcı)
-      ["/lgs-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07
       ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"] ] },  // 2026-12-10: 8. sınıf kaynakları
     { ad: "YKS", kim: "12. sınıf ve mezun", sinif: ["Lise", [9, 10, 11]], alt: [
       ["/karnemi-analiz-et.html?sinav=yks", "Karnemi Analiz Et"],
+      ["/yks-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07 (TYT, SAY, EA, SÖZ, DİL)
       ["/yks-puan.html", "Puan ve Sıra"],  // 2026-12-06: Karnemi Analiz Et içinden ayrı modül yapıldı
       ["/yks-tercih.html", "Tercih Robotu"],  // 2026-12-12
-      ["/yks-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07 (TYT, SAY, EA, SÖZ, DİL)
       ["/ucretsiz-kaynaklar.html#12", "Ücretsiz MEB Kaynakları"] ] }  // 2026-12-10: 12. sınıf kaynakları
   ];
   var HERKES = [["/baglam-gucu.html", "Okuma Antrenmanı"], ["/renk/", "Rengini Bul"], ["/#sayac", "Sınav Sayacı"]];  // sınıf ayırmayan araçlar
