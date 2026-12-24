@@ -208,8 +208,8 @@
       return HEPSI.indexOf(n) >= 0 ? n : "";
     };
     var araclar = function (n) {
-      if (n === "8") return MODULLER.filter(function (m) { return m.ad === "LGS"; })[0].alt.slice(0, 5).concat([["/oyss.html?yazili=1#8", "Yazılı Senaryoları"], ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"]]); // 8. sınıfın yalnız 1. yazılı dosyaları var
-      if (n === "12") return MODULLER.filter(function (m) { return m.ad === "YKS"; })[0].alt;
+      if (n === "8") return MODULLER.filter(function (m) { return m.ad === "LGS"; })[0].alt.slice(0, 5).concat([["/oyss.html?yazili=2#8", "Yazılı Senaryoları"], ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"]]);
+      if (n === "12") { var y = MODULLER.filter(function (m) { return m.ad === "YKS"; })[0].alt.slice(); y.splice(y.length - 1, 0, ["/oyss.html?yazili=2#12", "Yazılı Senaryoları"]); return y; } // 12. sınıfın yalnız 2. yazılı dosyaları var
       return [0, 1, 3, 2].map(function (i) { return [SINIF_BAG[i][0] + n, SINIF_BAG[i][1]]; });
     };
     var e = function (t, c, y) { var x = document.createElement(t); if (c) x.className = c; if (y) x.textContent = y; if (t === "button") x.type = "button"; return x; };
@@ -224,7 +224,7 @@
     // Aynı aracın o sınıfa ait sayfası açılır (LGS Puan → YKS Puan); o sınıfta yoksa ana sayfa o sınıfın araçlarıyla gelir.
     var karsiligi = function (n) {
       if (yol === "/karnemi-analiz-et.html") return yol + (n === "8" ? "?sinav=lgs" : n === "12" ? "?sinav=yks" : "?sinif=" + n);
-      if (yol === "/oyss.html") return n === "12" ? "/" : n === "8" ? "/oyss.html?yazili=1#8" : yol + location.search + "#" + n;
+      if (yol === "/oyss.html") return n === "12" ? "/oyss.html?yazili=2#12" : yol + location.search + "#" + n;
       if (DIYEZ.indexOf(yol) >= 0) return yol + "#" + n;
       var es = { "8": ["/yks-", "/lgs-"], "12": ["/lgs-", "/yks-"] }[n];
       return es && yol.indexOf(es[0]) === 0 ? es[1] + yol.slice(5) : "/";
