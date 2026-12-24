@@ -146,7 +146,7 @@
     html:not([data-sinif]) .secim[data-tek] .etiket:hover{filter:brightness(1.12)}
     html:not([data-sinif]) .etiket:focus-visible{outline:2.5px solid var(--vurgu);outline-offset:3px}
   }
-  @media(prefers-reduced-motion:reduce){html:not([data-sinif]) .secim,html:not([data-sinif]) .secim>.sinav,html:not([data-sinif]) .sinav .ne,html:not([data-sinif]) .secim .etiket{transition:none}}
+  /* bilgisayarda animasyon kapalı olsa da bu geçiş oynar: basınca olan, kısa bir hareket (kullanıcı, 2026-12-24) */
 
   /* OYSS: doğrudan sayfaya giden ince şerit */
   a.oyss{display:flex;align-items:baseline;gap:6px 22px;flex-wrap:wrap;text-decoration:none;margin-top:20px;padding:22px 28px;border:1.5px solid var(--cizgi);border-radius:28px;background:var(--yuzey)}
@@ -199,7 +199,7 @@
   footer .ad i{font-style:normal;color:var(--vurgu)}
   footer a{white-space:nowrap;color:var(--yazi);font-weight:600;text-decoration:underline;text-decoration-color:var(--vurgu);text-underline-offset:3px}
 
-  @media(prefers-reduced-motion:reduce){.araclar,.sinav .ac-ok,.ic>a{transition:none}}
+  @media(prefers-reduced-motion:reduce){.ic>a{transition:none}}
   @media(max-width:900px){.secim{grid-template-columns:1fr}.giris{grid-template-columns:minmax(0,1fr) 210px;padding-top:28px}}
   @media(max-width:700px){
     .kap{padding:0 16px}
