@@ -71,18 +71,33 @@
   .araclar{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
   .sinav.acik .araclar{grid-template-rows:1fr}
   .araclar>div{overflow:hidden;min-height:0}
-  .ic{padding:4px 16px 16px}
-  a.karne{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:center;text-decoration:none;background:var(--vurgu-zemin);border-radius:20px;padding:18px 20px}
+  .ic{display:grid;gap:15px;padding:4px 16px 21px}
+  /* 2026-12-24 (kullanıcı): her özelliğin kendi pastel rengi, LGS / YKS / ara sınıfta aynı; kenar çizgisi yok, altta koyu tondan düz kenar; dokununca tuş gibi iner. Yalnız basınca bir yere götüren kartlarda. */
+  .ic>.r-karne{--z:#FFF0E2;--c:#FFC48D;--i:#B84D00}html[data-tema=koyu] .ic>.r-karne{--z:#28487C;--c:#4A72B4;--i:#FFA24A}
+  .ic>.r-puan{--z:#EAF1FF;--c:#C3D5FA;--i:#1E4FB0}html[data-tema=koyu] .ic>.r-puan{--z:#1B335F;--c:#35568F;--i:#A9C6FF}
+  .ic>.r-tercih{--z:#E8F6ED;--c:#BBE2C8;--i:#1B6B3A}html[data-tema=koyu] .ic>.r-tercih{--z:#173B34;--c:#2F6653;--i:#9FE0B8}
+  .ic>.r-ozel{--z:#F2EDFD;--c:#D7C8F6;--i:#6236B0}html[data-tema=koyu] .ic>.r-ozel{--z:#2D2C5E;--c:#544F97;--i:#CDB9FF}
+  .ic>.r-konu{--z:#E3F5F7;--c:#AFDDE4;--i:#0B6570}html[data-tema=koyu] .ic>.r-konu{--z:#143E50;--c:#2B6A7E;--i:#93DCE8}
+  .ic>.r-yazili{--z:#FDECF2;--c:#F4C5D6;--i:#A3245A}html[data-tema=koyu] .ic>.r-yazili{--z:#402A4B;--c:#75496F;--i:#FFB5CF}
+  .ic>.r-plan{--z:#F1F6DF;--c:#D2DFA4;--i:#50680F}html[data-tema=koyu] .ic>.r-plan{--z:#33401F;--c:#5F7435;--i:#CFE58A}
+  .ic>.r-kaynak{--z:#FFF7DE;--c:#EBD998;--i:#7A5600}html[data-tema=koyu] .ic>.r-kaynak{--z:#473D1F;--c:#786526;--i:#F2D67E}
+  .ic>a{background:var(--z);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 5px 0 var(--c);transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  html[data-tema=koyu] .ic>a{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 0 var(--c)}
+  @media(hover:hover){html .ic>a:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 0 var(--c)}}
+  html .ic>a:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 var(--c)}
+  .ic>a:focus-visible{outline:2.5px solid var(--vurgu);outline-offset:-3px}
+  .sm{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;color:var(--i);background:color-mix(in srgb,var(--i) 13%,transparent)}
+  .sm svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  a.karne{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:center;text-decoration:none;padding:18px 20px}
   a.karne img{width:72px;height:72px;display:block}
   a.karne b{display:block;font:700 26px/1.1 var(--bas);letter-spacing:-.025em}
   a.karne .ac{display:block;margin-top:4px;color:var(--yazi2);font-size:16.5px;line-height:1.45}
   .dugme{display:inline-block;margin-top:12px;background:var(--dugme);color:var(--dugme-yazi);border-radius:999px;padding:12px 22px;font:600 16px/1 var(--govde)}
   a.karne:hover .dugme{filter:brightness(1.15)}
-  a.satir{display:block;text-decoration:none;padding:16px 12px;border-bottom:1px solid var(--cizgi)}
-  a.satir:last-child{border-bottom:none}
+  a.satir{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto 1fr;column-gap:16px;text-decoration:none;padding:18px 20px}
+  a.satir .sm{grid-row:1/3}
   a.satir b{display:block;font:700 21px/1.2 var(--bas);letter-spacing:-.015em}
   a.satir .ac{display:block;margin-top:3px;color:var(--yazi2);font-size:16.5px;line-height:1.45}
-  a.satir:hover b{color:var(--vurgu-yazi);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 
   /* PC'de sınıf seçilince (üst bant, html[data-sinif]) yalnız o sınıfın araçları, açık gelir */
   #ara{display:none}#ara i{font-style:normal}
@@ -93,17 +108,16 @@
     html[data-sinif] #mfs .sek:not(.alt){display:none}
     html[data-sinif]:not([data-sinif="8"]) #lgs,html[data-sinif]:not([data-sinif="12"]) #yks{display:none}
     html[data-ara] #ara{display:block}
-    html[data-ara] #mfs,html[data-ara] a.oyss,html[data-sinif="12"] a.oyss{display:none}
-    html[data-sinif] .sinav{border-color:var(--cizgi)}
-    html[data-sinif] .sinav>button{display:block;padding:20px 28px;cursor:default}
+    html[data-ara] #mfs,html[data-sinif] a.oyss{display:none}html[data-sinif] .sinav a.dar-ek{display:grid}
+    html[data-sinif] .sinav,html[data-sinif] .araclar>div{overflow:visible}
+    html[data-sinif] .sinav{border:0;border-radius:0;background:none}
+    html[data-sinif] .sinav>button{display:block;padding:0 0 18px;cursor:default}
     html[data-sinif] .sinav>button h2,html[data-sinif] .sinav>button .ne,html[data-sinif] .sinav>button .ac-ok{display:none}
     html[data-sinif] .as-k{margin:0;padding:0;border:0}
     html[data-sinif] .araclar{grid-template-rows:1fr;transition:none}
-    html[data-sinif] .ic{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px 20px}
-    html[data-sinif] #ara .ic{padding-top:20px}
+    html[data-sinif] .ic{grid-template-columns:1fr 1fr;gap:20px 16px;padding:0 0 8px}
+    html[data-sinif] #ara .ic{grid-template-columns:repeat(3,1fr)}
     html[data-sinif] a.karne{grid-column:1/-1}
-    html[data-sinif] a.satir,html[data-sinif] a.satir:last-child{border:1px solid var(--cizgi);border-radius:18px;padding:18px 20px}
-    html[data-sinif] a.satir:hover{border-color:var(--yazi)}
   }
 
   /* OYSS: doğrudan sayfaya giden ince şerit */
@@ -157,7 +171,7 @@
   footer .ad i{font-style:normal;color:var(--vurgu)}
   footer a{white-space:nowrap;color:var(--yazi);font-weight:600;text-decoration:underline;text-decoration-color:var(--vurgu);text-underline-offset:3px}
 
-  @media(prefers-reduced-motion:reduce){.araclar,.sinav .ac-ok{transition:none}}
+  @media(prefers-reduced-motion:reduce){.araclar,.sinav .ac-ok,.ic>a{transition:none}}
   @media(max-width:900px){.secim{grid-template-columns:1fr}.giris{grid-template-columns:minmax(0,1fr) 210px;padding-top:28px}}
   @media(max-width:700px){
     .kap{padding:0 16px}
@@ -341,11 +355,11 @@
     html[data-sinif] .secim{display:block;padding-top:12px}
     html[data-sinif]:not([data-sinif="8"]) #lgs,html[data-sinif]:not([data-sinif="12"]) #yks,html[data-ara] #mfs{display:none}html[data-ara] #ara{display:block}
     html[data-sinif] #mfs .sek:not(.alt){display:none}
-    html[data-sinif] .sinav{border:1px solid var(--cizgi);border-radius:16px}html[data-sinif] .sinav>button{display:none}
-    html[data-sinif] .araclar{grid-template-rows:1fr;transition:none}html[data-sinif] .ic{padding:0}
-    html[data-sinif] .ic a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin:0;padding:8px 20px 8px 16px;border:0;border-top:1px solid var(--cizgi);border-radius:0}
-    html[data-sinif] .ic a.karne{min-height:72px;border-top:0}
-    html[data-sinif] .ic a::after{content:"";flex:none;width:9px;height:9px;border:solid var(--yazi2);border-width:2.4px 2.4px 0 0;transform:rotate(45deg)}
+    html[data-sinif] .sinav,html[data-sinif] .araclar>div{overflow:visible}html[data-sinif] .sinav{border:0;border-radius:0;background:none}html[data-sinif] .sinav>button{display:none}html[data-sinif] .sinav a.dar-ek{display:flex}
+    html[data-sinif] .araclar{grid-template-rows:1fr;transition:none}html[data-sinif] .ic{gap:13px;padding:0 0 6px}
+    html[data-sinif] .ic a{display:flex;align-items:center;gap:12px;min-height:50px;margin:0;padding:8px 20px 8px 16px}
+    html[data-sinif] .ic a.karne{min-height:72px}html[data-sinif] .ic .sm{width:26px;height:26px;background:none}
+    html[data-sinif] .ic a::after{content:"";flex:none;margin-left:auto;width:9px;height:9px;border:solid var(--yazi2);border-width:2.4px 2.4px 0 0;transform:rotate(45deg)}
     html[data-sinif] .ic a b{font:600 18px/1.25 var(--govde);letter-spacing:0;text-decoration:none!important;color:var(--yazi)}
     html[data-sinif] .ic a img,html[data-sinif] .ic .dugme,html[data-sinif] .ic .ac:not(.kisa){display:none}html[data-sinif] .ic .ac.kisa{display:block;margin:0;font-size:16px}
     .mfs{margin-top:14px;border-radius:16px;border-width:1px}
@@ -377,40 +391,40 @@
   <div class="sinav" id="lgs">
     <button type="button" aria-expanded="false" aria-controls="lgs-araclar">
       <h2>LGS</h2>
-      <span class="ne"><b>8. sınıf.</b> Karnemi Analiz Et, Puan ve Yüzdelik, Tercih Robotu, Özel Yabancı Liseler, Konu Dağılımı, Ücretsiz MEB Kaynakları</span>
+      <span class="ne"><b>8. sınıf.</b> Karnemi Analiz Et, Konu Dağılımı, Puan ve Yüzdelik, Tercih Robotu, Özel Yabancı Liseler, Ücretsiz MEB Kaynakları</span>
       <span class="ac-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       <span class="as-k" data-as="LGS"><span class="as-ad">LGS'ye kalan</span><span class="as-s"><span><b data-n="d">–</b><small>gün</small></span><span><b data-n="s">–</b><small>sa</small></span><span><b data-n="dk">–</b><small>dk</small></span><span><b data-n="sn">–</b><small>sn</small></span></span></span>
     </button>
     <div class="araclar" id="lgs-araclar"><div><div class="ic">
-      <a class="karne" href="karnemi-analiz-et.html?sinav=lgs"><img src="gorsel/tai-analiz.png" alt="" loading="lazy"><span><b>Karnemi Analiz Et</b><span class="ac">Deneme karneni yükle; eksik konuların, öncelikli konuların ve haftalık çalışma planın çıksın.</span><span class="ac kisa">Eksiklerin ve haftalık planın</span><span class="dugme">Karneni yükle</span></span></a>
-      <a class="satir" href="lgs-puan.html"><b>Puan ve Yüzdelik</b><span class="ac">Doğru ve yanlışlarını gir; puanını, yüzdelik dilimini ve ilindeki liseleri gör.</span></a>
-      <a class="satir" href="lgs-tercih.html"><b>Tercih Robotu</b><span class="ac">Puanına uygun liseleri bul, 10 tercihlik listeni kur, sırala ve yazdır.</span></a>
-      <a class="satir" href="ozel-yabanci-liseler.html"><b>Özel Yabancı Liseler</b><span class="ac">Amerikan, Alman, Avusturya, Fransız ve İtalyan liselerinin kayıt puanları ve ücretleri.</span></a>
-      <a class="satir" href="lgs-konu-dagilimi.html"><b>Konu Dağılımı</b><span class="ac">2018–2026 LGS’de her konudan yıl yıl kaç soru çıktı.</span></a>
-      <a class="satir dar-ek" href="oyss.html?yazili=1#8"><b>Yazılı Senaryoları</b></a>
-      <a class="satir" href="ucretsiz-kaynaklar.html#8"><b>Ücretsiz MEB Kaynakları</b><span class="ac">8. sınıf için ünite ünite kitaplar, testler, çıkmış sorular.</span></a>
+      <a class="karne r-karne" href="karnemi-analiz-et.html?sinav=lgs"><img src="gorsel/tai-analiz.png" alt="" loading="lazy"><span><b>Karnemi Analiz Et</b><span class="ac">Deneme karneni yükle; eksik konuların, öncelikli konuların ve haftalık çalışma planın çıksın.</span><span class="ac kisa">Eksiklerin ve haftalık planın</span><span class="dugme">Karneni yükle</span></span></a>
+      <a class="satir r-konu" href="lgs-konu-dagilimi.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg></span><b>Konu Dağılımı</b><span class="ac">2018–2026 LGS’de her konudan yıl yıl kaç soru çıktı.</span></a>
+      <a class="satir r-puan" href="lgs-puan.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V11M10 19V5M16 19v-6M21 19H3"/></svg></span><b>Puan ve Yüzdelik</b><span class="ac">Doğru ve yanlışlarını gir; puanını, yüzdelik dilimini ve ilindeki liseleri gör.</span></a>
+      <a class="satir r-tercih" href="lgs-tercih.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.6-2M4 12l1 1 1.6-2M4 18l1 1 1.6-2"/></svg></span><b>Tercih Robotu</b><span class="ac">Puanına uygun liseleri bul, 10 tercihlik listeni kur, sırala ve yazdır.</span></a>
+      <a class="satir r-ozel" href="ozel-yabanci-liseler.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M10 20v-5h4v5"/></svg></span><b>Özel Yabancı Liseler</b><span class="ac">Amerikan, Alman, Avusturya, Fransız ve İtalyan liselerinin kayıt puanları ve ücretleri.</span></a>
+      <a class="satir dar-ek r-yazili" href="oyss.html?yazili=1#8"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span><b>Yazılı Senaryoları</b><span class="ac">8. sınıf ortak yazılı sınavları için senaryolar.</span></a>
+      <a class="satir r-kaynak" href="ucretsiz-kaynaklar.html#8"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></svg></span><b>Ücretsiz MEB Kaynakları</b><span class="ac">8. sınıf için ünite ünite kitaplar, testler, çıkmış sorular.</span></a>
     </div></div></div>
   </div>
   <div class="sinav" id="yks">
     <button type="button" aria-expanded="false" aria-controls="yks-araclar">
       <h2>YKS</h2>
-      <span class="ne"><b>12. sınıf ve mezun.</b> Karnemi Analiz Et, Puan ve Sıra, Tercih Robotu, Konu Dağılımı, Ücretsiz MEB Kaynakları</span>
+      <span class="ne"><b>12. sınıf ve mezun.</b> Karnemi Analiz Et, Konu Dağılımı, Puan ve Sıra, Tercih Robotu, Ücretsiz MEB Kaynakları</span>
       <span class="ac-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       <span class="as-k" data-as="YKS"><span class="as-ad">YKS'ye kalan</span><span class="as-s"><span><b data-n="d">–</b><small>gün</small></span><span><b data-n="s">–</b><small>sa</small></span><span><b data-n="dk">–</b><small>dk</small></span><span><b data-n="sn">–</b><small>sn</small></span></span></span>
     </button>
     <div class="araclar" id="yks-araclar"><div><div class="ic">
-      <a class="karne" href="karnemi-analiz-et.html?sinav=yks"><img src="gorsel/tai-analiz.png" alt="" loading="lazy"><span><b>Karnemi Analiz Et</b><span class="ac">Deneme karneni yükle; eksik konuların, öncelikli konuların ve haftalık çalışma planın çıksın.</span><span class="ac kisa">Eksiklerin ve haftalık planın</span><span class="dugme">Karneni yükle</span></span></a>
-      <a class="satir" href="yks-puan.html"><b>Puan ve Sıra</b><span class="ac">Doğru, yanlış ve diploma notunu gir; puanını, sıranı ve yerleşebileceğin programları gör.</span></a>
-      <a class="satir" href="yks-tercih.html"><b>Tercih Robotu</b><span class="ac">Sırana uygun programları bul, 24 tercihlik listeni kur, sırala ve yazdır.</span></a>
-      <a class="satir" href="yks-konu-dagilimi.html"><b>Konu Dağılımı</b><span class="ac">TYT ve AYT: 2018–2026 YKS’de her konudan yıl yıl kaç soru çıktı.</span></a>
-      <a class="satir" href="ucretsiz-kaynaklar.html#12"><b>Ücretsiz MEB Kaynakları</b><span class="ac">YKS konularına göre konu özetleri, testler, soru bankaları, denemeler.</span></a>
+      <a class="karne r-karne" href="karnemi-analiz-et.html?sinav=yks"><img src="gorsel/tai-analiz.png" alt="" loading="lazy"><span><b>Karnemi Analiz Et</b><span class="ac">Deneme karneni yükle; eksik konuların, öncelikli konuların ve haftalık çalışma planın çıksın.</span><span class="ac kisa">Eksiklerin ve haftalık planın</span><span class="dugme">Karneni yükle</span></span></a>
+      <a class="satir r-konu" href="yks-konu-dagilimi.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg></span><b>Konu Dağılımı</b><span class="ac">TYT ve AYT: 2018–2026 YKS’de her konudan yıl yıl kaç soru çıktı.</span></a>
+      <a class="satir r-puan" href="yks-puan.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V11M10 19V5M16 19v-6M21 19H3"/></svg></span><b>Puan ve Sıra</b><span class="ac">Doğru, yanlış ve diploma notunu gir; puanını, sıranı ve yerleşebileceğin programları gör.</span></a>
+      <a class="satir r-tercih" href="yks-tercih.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.6-2M4 12l1 1 1.6-2M4 18l1 1 1.6-2"/></svg></span><b>Tercih Robotu</b><span class="ac">Sırana uygun programları bul, 24 tercihlik listeni kur, sırala ve yazdır.</span></a>
+      <a class="satir r-kaynak" href="ucretsiz-kaynaklar.html#12"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></svg></span><b>Ücretsiz MEB Kaynakları</b><span class="ac">YKS konularına göre konu özetleri, testler, soru bankaları, denemeler.</span></a>
     </div></div></div>
   </div>
   <div class="sinav" id="ara"><div class="araclar"><div><div class="ic">
-      <a class="karne" data-b="karnemi-analiz-et.html?sinif="><img src="gorsel/tai-analiz.png" alt="" loading="lazy"><span><b>Karnemi Analiz Et</b><span class="ac">Deneme karneni yükle; eksik konuların, öncelikli konuların ve haftalık çalışma planın çıksın.</span><span class="ac kisa">Eksiklerin ve haftalık planın</span><span class="dugme">Karneni yükle</span></span></a>
-      <a class="satir" data-b="oyss.html#"><b>Yazılı Senaryoları</b><span class="ac"><i></i>. sınıf ortak yazılı sınavları için senaryolar.</span></a>
-      <a class="satir" data-b="yillik-plan.html#"><b>MEB Yıllık Planları</b><span class="ac">Hangi konu hangi hafta işleniyor, bu hafta ne var.</span></a>
-      <a class="satir" data-b="ucretsiz-kaynaklar.html#"><b>Ücretsiz MEB Kaynakları</b><span class="ac"><i></i>. sınıf için MEB’in ücretsiz kaynakları.</span></a>
+      <a class="karne r-karne" data-b="karnemi-analiz-et.html?sinif="><img src="gorsel/tai-analiz.png" alt="" loading="lazy"><span><b>Karnemi Analiz Et</b><span class="ac">Deneme karneni yükle; eksik konuların, öncelikli konuların ve haftalık çalışma planın çıksın.</span><span class="ac kisa">Eksiklerin ve haftalık planın</span><span class="dugme">Karneni yükle</span></span></a>
+      <a class="satir r-yazili" data-b="oyss.html#"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span><b>Yazılı Senaryoları</b><span class="ac"><i></i>. sınıf ortak yazılı sınavları için senaryolar.</span></a>
+      <a class="satir r-plan" data-b="yillik-plan.html#"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8M8 15h3"/></svg></span><b>MEB Yıllık Planları</b><span class="ac">Hangi konu hangi hafta işleniyor, bu hafta ne var.</span></a>
+      <a class="satir r-kaynak" data-b="ucretsiz-kaynaklar.html#"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></svg></span><b>Ücretsiz MEB Kaynakları</b><span class="ac"><i></i>. sınıf için MEB’in ücretsiz kaynakları.</span></a>
   </div></div></div></div>
 </section>
 <script>(function(){
@@ -439,7 +453,7 @@ x=a[0]|a[1]<<8|a[2]<<16|a[3]<<24;var uz=(a[4]|a[5]<<8|a[6]<<16|a[7]<<24)>>>0;
 for(i=8;i<n;i++){x^=x<<13;x^=x>>>17;x^=x<<5;a[i]^=x&255}
 return new TextDecoder("utf-8").decode(ac(a.subarray(8),uz))}
 window._tfk=function(p){var k=coz(p);if(typeof document==="undefined")return k;var s=document.createElement("script");s.text=k;(document.head||document.documentElement).appendChild(s);s.parentNode.removeChild(s)};
-})();_tfk("xleu3yAJAABINSMOt73fHwb+0vyqfo3NKgIBA3qXWPUqB03UHIkIN/29QIO5TjcCmc1kY/zJxu4RDQ+Xk+FrlH1vnLwCeESwjRkpC3nWKnmse3OEFn6z+ineZCqIHECjZn1bESkKqEdT9kLSgOJ0HKYiv8YQRd+VrASoIXSu2G4vZdI1Zlly+44MaF+eMQBbMZF8akafXy4SvHtf9ab0J3JanWJ/74MeGFdCnfEe5oVHpN9o+a95odiIeEIrglDJEU0h4BopjWbkL51FJpbn5B00EQn+IbAb02xsFDIG+cqUrlVlzsRcOeWCTPGl2s7zpgxXN7lMzv+Z8Syz/+YYH93nmeE7y1U1gtpkNSl51S5Wys+vQUAzLyhCJ54bCk5RM+LfKW7D+x/KoRBphRIM8i2Il+SwgdV2NPxxGfVeH1jM/B/X2XnDvXxbyjDCTdgAcFbPZgzaz22f+xkMCLBvd1DNGx8MoRmZ1X0rBoLFoURw0wb2qrXeEZyD4k8SZ8sU1WncyrRoDgo64WKPU7Tcb5Zj52zc9qMjkvhKvfotIFEYuRrMr4yHTqcFIkt3NOl51pY0esMNsS6OETsYdjcHIzvWVSkmecpgn63oAETD3R96UPvtDMY3xtZ6KDDA97RzceTVGdMO80abjW6OmVrEEO50pgEgBQJ63eTCfTCBHyMMR9g08hMw5GSUd3+RSeFjbcGVM47oXUNmz47FH00h/W4DNOi8jnuMol7tKVF731TRQqjM64R4q7Xp9eJFGFjTrz0qoe5qlcpQHeIKozf7eN+I+7bjDdRpvN0g1V14cN9vl8vXSc5twN0wUotRQraDHiQ0t7Eix2soCut3rdBY15L2s+h7ae1UrBVGh9pcZd+R2BS1r7d2270ZuvMDbugE6Zyhc9rXKS6Yr7U/QbrNj6YxS630qHvTAkktjS0768oWKm6XndpmdOPb1ag8oMVVKeGFbFFzubq6y4fJ4osK9VI4KPiddLWkZ5uujnYE06BlqRivkmxYCjGpMw3w5hyygAYobkO+mj0DNoG+Z3Hs/gNRoMlTOGsc1AiSMp0Ksvs+3bFGYmE1HSsHS25Tunvg/FizVbjhCOtDbW4ms1hnBL35ZEu85Nd5EfWl8JU31jrknCuM7szTvq2TQG7yPQy2OhAWtnXWrqAu8Yq7XUBtNcvwESrhxBWLB4QotVNRMEN9dHr1jVP2/FT4NILM8je8Suj2pquX0q4XEn4qPNW6p6elNTbj4S7g/wTyFHZS0a1ixsR5gbwKYtWSATmyRmumZEWZPUUellWmVSSmsfnb5II7D0RZwFcHSNl0XkCNimdj0CHSPb24BXwEMCecJRmPgLZYvvMXnmznhcUF1epeeElLf1M+GZ30uM0BDfc=")</script>
+})();_tfk("4/4/FZEJAABXVmEnAmMbr6JU93s/3Bxxk9Kgd1yhdTAICq8z1paMfyE9K7IwTSk3UpzKpwzWmcj1kndUmNkolMMwUFlnYaBtk1HA4GU2MjQqKArLMbjj7zmJ7j+BhbvZpmwwUjOIq6GMf2nAMx0Ad5MQAyP9oAh403AqAoYVTQ6bNeQMSzZv2ggmurZafLFlour/4C8kdnRY5x5oqAHcHWiW5ATOfOUvJ10QAuzcJMgcjNXzEy4ThZqqydYNEAKqe09Kf7kgQICnpB6WKbcZyg+F19bZSXIJ7hV6HZMzQQS74HGayeiIJb797eFtScdQyCtpS1c9573CqI0JyJVWRtIAP/CJNjYIDQKuRkElZ+NLreomZhyv6FTm+lFenHxWZNTcXMcqlUoRBJVqPYr7t36KE9Ym7/CiFEW4NB25CLlrLdNcJJ0DJ1f6o4jAtQyAaS9bTNpf/58ze03vn0t+J2pc8lD7Hh+iE2lFnXPhzFV/Dm8YHjpiCpUzWua7HHXRzG1yLTqb7S8BP9yNAwvdJypwXvI4I8VjPcRmodJoWqqOLpEB9uHfJymXCjrLxQzcBRf59Cv+B4a65mtuJftnK82fld9Z+NbV0D8bEKoiWLYtPCS/y34pkVDfqjeShvnjwwFfILe9HL4kchggT5qPFDtkkiF2We0Ikt5Vb0r0T8hD1vTB8AsIoGK4pBlJJeyrpcyCVshrtr3MuY1BKcnabfucjGa5as+EGQMvw3Zf/YJojre9rqb9n78BsmAn9+rq2nCo+yjxZq5z+8YMXU535YFg42i7/zOtXa5IggnhYmRkuILlo5nWY6QrFs5XuXcopckj2QppN4Cj0l/HGIE1hPu96ABu+OVbG5CnVMLrhJdm426i4HQ4/WaIdfLmBRXN8FYxtes/6iLfoJ6jH1ullH6qmN/LjJ5CSRBpFCzZcOC3pYI+Mu2qP893o1QnP/sd52eocOlaMUWW2TVeIyycogr5kzOcosYiOWMY3ZFJ4wyEa7LXQUVIC0ZtIXEygeUUzk92WFrG+vYggOQ9LXC5mZTNdf7YxLtNr0vadNCwBIMiRiO81klqhY2aNQXlY0cDD3YR4dKbx07zYjNX1ppekFgqb1yLtvqrzEWLYz8HRuCq8KYAiroVLhH7Xq2lJlx5+KRocJhMt3TN+CvuUPcAA/lMg63Vd7Vej3FrRzRifgHY+b32IBSQsDA6evO1TwU+2oc9J8AbIHtMawZjXbkntlxXCzGA5cLl9FY3alm4qfBB6nJ3lrkBap5angPqqmGmRn9ct3cCBiUL9TGV4wWWkygZ8l6x8ZLu40C4ScXrBsAvwzYsXroYkWN3VdVWpSPq8+XdXQ6SmBQKOGotBA2trtbKFDejYR/EccW44nvFjCFhc3iJB9P9dSHNDtFpeOMROJMFXHaq4wemS9JEXU/jWqpBz4PUYzk1idtg5cHmjUr/unjK")</script>
 
 <section class="mfs" id="mfs" aria-label="MEB'in Yıllık Planlarına Göre Müfredat Sayacı">
   <button type="button" class="mfs-bas" aria-expanded="false" aria-controls="mfs-ic">
