@@ -847,6 +847,7 @@
     var K = jsonOku("taifaKim", null); if (!K) return "Adını ve sınıfını yaz";
     var O = (K.o || []).filter(function (o) { return o && o.ad; }), sn = function (s) { return s === "8" ? "LGS" : s === "12" ? "YKS" : s === "m" ? "Mezun" : s ? s + ". sınıf" : ""; };
     if (!O.length) return K.r === "ogretmen" ? "Öğretmen" : "Adını ve sınıfını yaz";
+    if (O.length > 3) return O.length + " öğrenci";
     return O.length === 1 ? O[0].ad + (sn(O[0].s) ? ", " + sn(O[0].s) : "") : O.map(function (o) { return o.ad + (sn(o.s) ? " (" + sn(o.s) + ")" : ""); }).join(", ");
   }
   function hesabimPenceresi() {
