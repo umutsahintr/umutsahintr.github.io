@@ -553,3 +553,144 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hazir); else hazir();
 })();
+/* DUYURU-BAS */
+/* TaiFA duyuru şeridi (2026-12-24). Kullanım: TaiDuyuru([{metin:"Kısa tam cümle.", adres:"/sayfa.html"}, …])
+   İsteğe bağlı sinif:["8","12"] → yalnız o sınıf seçiliyken görünür ("" = sınıf seçilmemiş).
+   Cümle telefonda en çok iki satırdır (en çok ~65 harf). Üst bandın altında, sayfa akışında durur; sayfayla birlikte kayar. */
+(function () {
+  "use strict";
+  var KAYIT = "taifaDuyuruKapali", G = "(min-width:1100px)", d = document, HAM = [], kok, sakin, yenile, tekrar = [];
+  var IK = { kapat: "M6 6l12 12M18 6L6 18", geri: "M14.5 6l-6 6 6 6", ileri: "M9.5 6l6 6-6 6" };
+  var ORTAK = "#tai-duyuru{position:relative;z-index:1;box-sizing:border-box;display:flex;height:44px;margin:0;padding:0;overflow:hidden;background:var(--z);color:var(--y);font:500 16px/19px 'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;letter-spacing:0;text-align:left;transition:opacity .18s}" +
+    "#tai-duyuru,#tai-duyuru *{box-sizing:border-box;touch-action:pan-y}" +
+    "#tai-duyuru a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}" +
+    "#tai-duyuru button{position:relative;z-index:5;flex:none;display:grid;place-items:center;width:44px;height:100%;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+    "#tai-duyuru button svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}" +
+    "#tai-duyuru :focus-visible{outline:2.5px solid currentColor;outline-offset:-5px;border-radius:10px}" +
+    "#tai-duyuru .td-alan{position:relative;flex:1 1 0;min-width:0;height:100%;overflow:hidden}" +
+    "#tai-duyuru .td-d{position:absolute;inset:0;display:flex;align-items:center;visibility:hidden}#tai-duyuru .td-d.var{visibility:visible}" +
+    // cümle: telefonda iki dengeli satır, genişte tek satır; şeridin boyu hep aynıdır
+    "#tai-duyuru .td-b{display:block;font:700 16px/19px 'Bricolage Grotesque','Onest',system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}" +
+    "@media(min-width:700px){#tai-duyuru .td-b{font-size:17px;line-height:20px}}" +
+    "@media " + G + "{#tai-duyuru{height:48px}#tai-duyuru button:hover{background:rgba(127,150,190,.22)}#tai-duyuru .td-kapat{margin-right:12px}}" +
+    // sağ kenardaki araç şeridi: sayfanın bıraktığı 8 px'i kapla, alçak ekranda kapatma düğmesi onun altında kalmasın
+    "@media(max-width:1099px){html.tc-var #tai-duyuru{margin-right:-8px}}@media(max-width:1099px) and (max-height:500px){html.tc-var #tai-duyuru{padding-right:18px}}" +
+    "@media print{#tai-duyuru{display:none!important}}";
+
+  function el(ad, sinif, ust) { var e = d.createElement(ad); if (sinif) e.className = sinif; if (ust) ust.appendChild(e); return e; }
+  function simge(b, ad) { b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + IK[ad] + '"' + "/></svg>"; }
+  function dugme(ust, sinif, ik, etiket, is) { var b = el("button", sinif, ust); b.type = "button"; simge(b, ik); b.setAttribute("aria-label", etiket); b.addEventListener("click", is); return b; }
+  function kimlik(x) { return x.adres + "|" + x.metin; }
+  function kapalilar() { try { return JSON.parse(localStorage.getItem(KAYIT)) || []; } catch (e) { return []; } }
+  function kapat(liste) {
+    try { localStorage.setItem(KAYIT, JSON.stringify(kapalilar().concat(liste.map(kimlik)).slice(-40))); } catch (e) {}
+    kok.style.opacity = 0; setTimeout(temizle, 180);
+  }
+  function temizle() { tekrar.forEach(function (f) { f(); }); tekrar = []; if (kok && kok.parentNode) kok.parentNode.removeChild(kok); kok = null; }
+  // seçili sınıf üst banttan okunur: LGS'de bant turuncudur, şerit ona göre renk değiştirir
+  function sinifOku() {
+    if (!kok) return; var b = d.querySelector(window.matchMedia(G).matches ? "#ust-bant" : "#umut-modul-nav"), n; if (!b) return; n = b.getAttribute("data-sinif") || "";
+    if (kok.getAttribute("data-s") === n) return; var ilk = !kok.hasAttribute("data-s"); kok.setAttribute("data-s", n);
+    if (!ilk && HAM.some(function (x) { return x.sinif; })) { clearTimeout(yenile); yenile = setTimeout(function () { if (kok) window.TaiDuyuru(HAM); }, 0); } // sınıf değişti: duyurular yeniden süzülür
+  }
+  // sayfanın sınıfı (üst banttan); bant yoksa kayıtlı seçim
+  function secili() { var b = d.querySelector(window.matchMedia(G).matches ? "#ust-bant" : "#umut-modul-nav"); if (b && b.hasAttribute("data-sinif")) return b.getAttribute("data-sinif"); try { return String((JSON.parse(localStorage.getItem("taifaSinif")) || {}).a || ""); } catch (e) { return ""; } }
+  function sinifIzle() {
+    sinifOku(); var g = new MutationObserver(sinifOku), m = window.matchMedia(G);
+    var bagla = function () { sinifOku(); [].forEach.call(d.querySelectorAll("#ust-bant,#umut-modul-nav"), function (b) { g.observe(b, { attributes: true, attributeFilter: ["data-sinif"] }); }); };
+    bagla(); if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", bagla);
+    window.addEventListener("resize", sinifOku); tekrar.push(function () { g.disconnect(); window.removeEventListener("resize", sinifOku); });
+  }
+
+  /* Tek tek gösterenler için ortak saat: her duyuru SURE kadar durur; fareyle üstüne gelince, parmak basılıyken,
+     klavyeyle üzerindeyken, sekme arkadayken ve şerit ekrandan çıkınca bekler. Parmakla yana çekince öbürüne geçer. */
+  function sahne(alan, liste, gecis, ayar) {
+    var SURE = 5000, a = [], su = -1, gecen = 0, mesgul = false, uzerinde = false, basili = false, odak = false, gorunur = true, durdu = false, adim = 0, bekleyen = 0, x0 = null, y0 = 0, cekti = false;
+    liste.forEach(function (x, i) {
+      var e = el("a", "td-d", alan); e.href = x.adres; e.draggable = false; if (ayar.once) ayar.once(e, i);
+      el("span", "td-b", e).textContent = x.metin.replace(/(\d\.) /g, "$1\u00a0"); a.push(e); // "2. ortak", "12. sınıf" satır sonunda bölünmez
+    });
+    var S = {
+      git: function (i, yon) {
+        i = (i + a.length) % a.length; if (mesgul) { bekleyen = yon || 1; return; } if (i === su || !kok) return; var es = a[su], ye = a[i]; su = i; gecen = 0; mesgul = true; adim++;
+        ye.classList.add("var"); if (es && d.activeElement === es) ye.focus({ preventScroll: true }); (sakin ? sol : gecis)(es, ye, yon || 1, function () { if (es) es.classList.remove("var"); mesgul = false; if (bekleyen) { var b = bekleyen; bekleyen = 0; S.git(su + b, b); } }, adim);
+      },
+      ileri: function () { S.git(su + 1, 1); }, geri: function () { S.git(su - 1, -1); }
+    };
+    alan.addEventListener("pointerenter", function (o) { if (o.pointerType === "mouse") uzerinde = true; });
+    alan.addEventListener("pointerleave", function (o) { if (o.pointerType === "mouse") uzerinde = false; });
+    kok.addEventListener("pointerdown", function (o) { basili = true; cekti = false; x0 = o.clientX; y0 = o.clientY; });
+    var birak = function (o) {
+      if (x0 === null) return; var dx = o.clientX - x0, dy = o.clientY - y0; basili = false; x0 = null;
+      if (o.type === "pointerup" && Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy) * 1.5 && a.length > 1) { cekti = true; dx < 0 ? S.ileri() : S.geri(); }
+    };
+    window.addEventListener("pointerup", birak); window.addEventListener("pointercancel", birak);
+    kok.addEventListener("click", function (o) { if (cekti) { o.preventDefault(); cekti = false; } }, true);
+    kok.addEventListener("focusin", function (o) { try { odak = o.target.matches(":focus-visible"); } catch (e) { odak = true; } });
+    kok.addEventListener("focusout", function () { odak = false; });
+    kok.addEventListener("keydown", function (o) { if (o.key === "ArrowRight" || o.key === "ArrowLeft") { o.key === "ArrowRight" ? S.ileri() : S.geri(); } });
+    if (window.IntersectionObserver) { var g = new IntersectionObserver(function (l) { gorunur = l[l.length - 1].isIntersecting; }); g.observe(kok); tekrar.push(function () { g.disconnect(); }); }
+    var bas = setTimeout(function () { S.git(0, 1); }, 600); // giriş, sayfa yerine oturunca başlar
+    var saat = setInterval(function () {
+      if (su < 0 || mesgul || uzerinde || basili || odak || !gorunur || durdu || d.hidden || a.length < 2) return;
+      if ((gecen += 100) >= SURE) { if (ayar.tur && adim > a.length * ayar.tur) durdu = true; else S.ileri(); }
+    }, 100);
+    tekrar.push(function () { clearTimeout(bas); clearInterval(saat); window.removeEventListener("pointerup", birak); window.removeEventListener("pointercancel", birak); });
+    return S;
+  }
+  function sol(es, ye, yon, bitti) { if (es) es.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "both" }).onfinish = function () { this.cancel(); es.classList.remove("var"); }; var k = ye.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, delay: es ? 250 : 0, fill: "backwards" }); k.onfinish = bitti; }
+
+  /* Tai sıradaki duyuruyu getirir. Yeni duyuru kendi zemin rengiyle sağdan gelir, önünde Tai vardır; eskisinin üstünü örter. */
+  var OZEL = "#tai-duyuru{--z:#0B1F44;--y:#fff;transition:opacity .18s,color .12s}html[data-tema=koyu] #tai-duyuru{--z:#213C68}" +
+    // sol uçtaki yay (12 px) yalnız geçişte görünür, duyuru yerine oturunca ekranın dışında kalır
+    "#tai-duyuru .td-d{left:-24px;right:-140px;padding:0 188px 0 66px;border:0 solid;border-left-width:12px;border-radius:24px 0 0 24px;overflow:hidden}" +
+    "#tai-duyuru .r0{background:#0B1F44;color:#fff;border-color:#FF7A00}#tai-duyuru .r1{background:#FF7A00;color:#0B1F44;border-color:#fff}" +
+    "html[data-tema=koyu] #tai-duyuru .r0{background:#213C68}" +
+    "#tai-duyuru .td-tai{position:absolute;left:18px;top:2px;width:40px;height:40px;border-radius:50%;background:#fff url(/gorsel/tai-tutamak.png) 50% 6%/38px auto no-repeat}" +
+    "#tai-duyuru[data-s='8'] .td-tai{background:#FFE6D0 url(/gorsel/tai-lgs-75.webp) 48% 10%/66px auto no-repeat}" +
+    "#tai-duyuru .td-ok{display:none}@media(max-width:349px){#tai-duyuru .td-d>.td-tai{display:none}#tai-duyuru .td-d{padding-left:26px}}" +
+    "#tai-duyuru .td-d:focus-visible{outline:0}#tai-duyuru .td-d:focus-visible>span{text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:3px}#tai-duyuru .td-d:focus-visible>.td-tai{outline:2.5px solid currentColor;outline-offset:-2px}" +
+    "@media(min-width:700px){#tai-duyuru .td-d{padding:0 290px 0 80px}#tai-duyuru .td-tai{left:28px}#tai-duyuru .td-ok{display:grid}}" +
+    "@media " + G + "{#tai-duyuru .td-tai{top:3px;width:42px;height:42px}#tai-duyuru .td-b{font-size:21px;line-height:26px;white-space:nowrap}#tai-duyuru .td-d:hover .td-b{text-decoration-thickness:2px;text-decoration:underline;text-underline-offset:4px}}";
+  function kur(liste) {
+    var alan = el("div", "td-alan", kok);
+    alan.style.position = "static"; // renk, düğmelerin altından da geçer: şerit boydan boya boyanır
+    // lacivert ve turuncu sırayla; LGS'de üst bant turuncu olduğundan şerit hep lacivert kalır, geçişi turuncu yay gösterir
+    function boya(ye, adim) { var r = kok.getAttribute("data-s") === "8" || adim % 2 ? "r0" : "r1"; ye.classList.remove("r0", "r1"); ye.classList.add(r); return r; }
+    var S = sahne(alan, liste, function (es, ye, yon, bitti, adim) {
+      var r = boya(ye, adim); ye.style.zIndex = 2; if (es) es.style.zIndex = 1; var W = kok.clientWidth + 30, E = "cubic-bezier(.22,.8,.2,1)", n = W < 700 ? 760 : 1000, son;
+      son = ye.animate([{ transform: "translateX(" + (yon * W) + "px)" }, { transform: "none" }], { duration: n, easing: E, fill: "backwards" });
+      [].forEach.call(ye.querySelectorAll(".td-b"), function (c) { c.animate([{ transform: "translateX(" + yon * (W < 700 ? 40 : 110) + "px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: n * .8, delay: 160, easing: E, fill: "backwards" }); });
+      setTimeout(function () { if (kok) kok.style.color = r === "r1" ? "#0B1F44" : ""; }, n * (yon > 0 ? .13 : .4)); son.onfinish = function () { setTimeout(bitti, 150); };
+    }, { tur: 2, once: function (e) { el("span", "td-tai", e); } });
+    if (liste.length > 1) { dugme(kok, "td-ok", "geri", "Önceki duyuru", S.geri); dugme(kok, "td-ok", "ileri", "Sonraki duyuru", S.ileri); }
+  }
+
+  window.TaiDuyuru = function (liste) {
+    var k = kapalilar(), n = secili(); HAM = liste || []; liste = HAM.filter(function (x) { return k.indexOf(kimlik(x)) < 0 && (!x.sinif || x.sinif.indexOf(n) >= 0); }); temizle(); if (!liste.length || !d.body) return;
+    sakin = window.matchMedia("(prefers-reduced-motion:reduce)").matches || !d.body.animate;
+    if (!d.getElementById("tai-duyuru-css")) { var s = el("style", "", d.head); s.id = "tai-duyuru-css"; s.textContent = ORTAK + OZEL; }
+    kok = el("div"); kok.id = "tai-duyuru"; kok.setAttribute("role", "region"); kok.setAttribute("aria-label", "Duyurular");
+    d.body.insertBefore(kok, d.body.firstChild); kok.setAttribute("data-s", n); sinifIzle(); kur(liste);
+    // ana sayfa "#mufredat" ve "#sayac" adreslerini yalnız açılırken okur: aynı sayfadaysak yeniden açılır
+    kok.addEventListener("click", function (o) {
+      var a = o.target.closest && o.target.closest("a"); if (!a || o.defaultPrevented || o.button || o.ctrlKey || o.metaKey || o.shiftKey || !a.hash || a.pathname !== location.pathname || a.search !== location.search) return;
+      o.preventDefault(); if (location.hash !== a.hash) location.hash = a.hash; try { history.scrollRestoration = "manual"; } catch (e) {} location.reload();
+    });
+    dugme(kok, "td-kapat", "kapat", "Duyuruları kapat", function () { kapat(liste); });
+  };
+})();
+/* Duyurular: yeni bir şey yayınlanınca buraya, en başa eklenir (kısa tam cümle, telefonda en çok iki satır). sinif: yalnız o sınıflar seçiliyken; "" = sınıf seçilmemiş. */
+(function () {
+  if (/kutum|sinifim/.test(location.pathname)) return;
+  var L = [
+    { metin: "5, 6, 7, 9, 10 ve 11. sınıfların 2. ortak yazılı kitapçıkları hazır.", adres: "/oyss.html?yazili=2" },
+    { metin: "MEB planına göre 8 ve 12. sınıfta işlenen konuları gör.", adres: "/#mufredat", sinif: ["", "8", "12"] },
+    { metin: "5'ten 12'ye bütün sınıfların MEB yıllık planları burada.", adres: "/yillik-plan.html" },
+    { metin: "8 ve 12. sınıfların MEBİ deneme tarihleri sınav sayacında.", adres: "/#sayac", sinif: ["", "8", "12"] }
+  ];
+  if (document.body) return window.TaiDuyuru(L);
+  var g = new MutationObserver(function () { if (document.body) { g.disconnect(); window.TaiDuyuru(L); } }); // menu.js <head>'deyse gövde açılır açılmaz
+  g.observe(document.documentElement, { childList: true });
+})();
+/* DUYURU-SON */
