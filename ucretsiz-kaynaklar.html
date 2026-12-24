@@ -75,7 +75,14 @@
   .kutu .gosterme{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;font-size:16px;color:var(--yazi2);cursor:pointer;min-height:40px}
   .kutu .gosterme input{width:20px;height:20px;accent-color:var(--turuncu);cursor:pointer;margin:0}
   .kutu button{margin-top:6px;width:100%;font-family:inherit;font-size:17px;font-weight:800;line-height:1;color:#fff;background:var(--turuncu);border:0;border-radius:12px;padding:14px;cursor:pointer}
-  html[data-tema=koyu] .kutu button{color:#0B1F44}
+  /* 2026-12-24: sitenin öbür pencereleriyle aynı görünüm */
+  .uyari{background:rgba(11,31,68,.6);font-family:'Onest',system-ui,sans-serif}
+  .uyari .kutu{max-width:480px;max-height:100%;overflow:auto;padding:22px;background:var(--zemin);border:1px solid var(--cizgi);border-radius:24px;box-shadow:none;text-align:left}
+  .uyari .kutu img{width:80px;height:80px}.uyari .kutu h2{font:700 27px/1.18 'Bricolage Grotesque','Onest',sans-serif;letter-spacing:-.02em;color:var(--yazi)}
+  .uyari .kutu p{font-size:17px;color:var(--yazi2)}.uyari .kutu p b{color:var(--yazi)}.uyari .kutu .gosterme{font-size:16px}
+  .uyari .kutu button{min-height:52px;border-radius:14px;color:#0B1F44;font-size:17px;font-weight:700}.uyari .kutu button:focus-visible{outline:3px solid var(--yazi);outline-offset:2px}
+  html[data-tema=koyu] .uyari .kutu{background:#0F2140}
+  @media(max-width:560px){.uyari .kutu{padding:18px}}
 
   /* telefon: daha küçük yazı, daha az iç boşluk (kullanıcı isteği 2026-12-10) */
   @media(max-width:700px){

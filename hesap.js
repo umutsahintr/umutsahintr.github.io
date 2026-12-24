@@ -452,36 +452,32 @@
   }
 
   // ---------- görünüm ----------
+  // 2026-12-24: bütün pencereler giriş sorularıyla (kimsin.js) aynı görünümde: aynı yazı, renk ve düzen; koyu mod; telefonda tam ekran (kısa olanlar ortada)
+  var YZ = "'Onest',system-ui,-apple-system,'Segoe UI',sans-serif";
   var CSS =
-    "#th-perde{position:fixed;inset:0;z-index:10000;background:rgba(31,41,55,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}" +
-    "#th-kutu{background:#fff;color:#1F2937;border-radius:18px;max-width:460px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:24px 22px;box-shadow:0 18px 50px rgba(0,0,0,.25);font-size:17px;line-height:1.5}" +
-    "#th-kutu h2{margin:0 0 10px;font-size:23px;line-height:1.25;font-weight:800;color:#0D47A1}" +
-    "#th-kutu p{margin:0 0 12px}#th-kutu ul{margin:0 0 14px;padding-left:20px}#th-kutu li{margin:0 0 7px}" +
-    "#th-kutu a{color:#0D47A1;font-weight:700}" +
-    "#th-kutu .th-d{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin:8px 0 0;padding:10px 16px;border-radius:12px;border:2px solid #FF7A00;background:#FF7A00;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;text-align:center}" +
-    "#th-kutu .th-d:disabled{opacity:.45;cursor:not-allowed}" +
-    "#th-kutu .th-d.ikinci{background:#fff;color:#0D47A1;border-color:#0D47A1}" +
-    "#th-kutu .th-d.google{background:#fff;color:#1F2937;border-color:#D0D5DD}" +
-    "#th-kutu .th-d.sil{background:#fff;color:#B42318;border-color:#B42318}" +
-    "#th-kutu .th-d.sil.dolu{background:#B42318;color:#fff}" +
-    "#th-kutu .th-ya{display:flex;align-items:center;gap:10px;margin:16px 0 6px;color:#667085;font-size:16px}#th-kutu .th-ya:before,#th-kutu .th-ya:after{content:'';flex:1;border-top:1px solid #E4E7EC}" +
-    "#th-kutu input[type=email]{width:100%;box-sizing:border-box;min-height:50px;padding:10px 14px;border:2px solid #D0D5DD;border-radius:12px;font:inherit;font-size:17px}" +
-    "#th-kutu input[type=email]:focus{outline:none;border-color:#0D47A1}" +
-    "#th-kutu label.th-s{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;cursor:pointer}#th-kutu label.th-s input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#FF7A00}" +
-    "#th-kutu .th-not{font-size:16px;color:#475467}" +
-    "#th-kutu{color-scheme:light}#th-kutu b{color:inherit}" +
-    "#th-kutu textarea{display:block;width:100%;box-sizing:border-box;min-height:150px;padding:12px 14px;border:2px solid #D0D5DD;border-radius:12px;background:#fff;color:#1F2937;font:inherit;font-size:17px;resize:vertical}#th-kutu textarea:focus{outline:none;border-color:#0D47A1}" +
-    "#th-kutu .th-konu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}#th-kutu .th-konu button{min-height:48px;padding:8px 10px;border:2px solid #D0D5DD;border-radius:12px;background:#fff;color:#1F2937;font-family:inherit;font-size:17px;font-weight:600;line-height:1.25;cursor:pointer}" +
-    "#th-kutu .th-konu button[aria-pressed=true]{border-color:#FF7A00;background:#FFF4E5}#th-kutu .th-konu button:focus-visible{outline:3px solid #0D47A1;outline-offset:2px}#th-kutu .th-soru{margin:0 0 8px;font-weight:600}" +
-    "#th-kutu .th-baslik{margin:14px 0 6px;font-size:16px;font-weight:800;color:#0D47A1}" +
-    "#th-kutu table.th-fark{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:16px;line-height:1.35}" +
-    "#th-kutu .th-fark th,#th-kutu .th-fark td{padding:8px 6px;border-bottom:1px solid #E4E7EC;vertical-align:middle}" +
-    "#th-kutu .th-fark thead th{font-size:16px;font-weight:800;color:#0D47A1;text-align:center;width:72px;border-bottom:2px solid #D0D5DD}" +
-    "#th-kutu .th-fark tbody th{text-align:left;font-weight:600}" +
-    "#th-kutu .th-fark td{text-align:center;font-size:20px;font-weight:900}#th-kutu .th-fark td.var{color:#FF7A00}#th-kutu .th-fark td.yok{color:#98A2B3}" +
-    "#th-kutu .th-uyari{background:#FFF4E5;border:2px solid #FFD8A8;border-radius:12px;padding:12px 14px;margin:0 0 12px}" +
-    "#th-kutu .th-kapat{float:right;margin:-8px -6px 0 8px;background:none;border:none;font-size:28px;line-height:1;color:#667085;cursor:pointer;padding:4px 8px}" +
-    "#th-bildirim{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10001;max-width:min(92vw,520px);background:#1F2937;color:#fff;border-radius:14px;padding:14px 18px;font:600 16px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}";
+    "#th-perde{--kz:#F2F5FA;--ky:#fff;--ki:#0B1F44;--ki2:#43516B;--kc:#CBD5E4;--kv:#FFF0E2;--kk:#B42318;position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,31,68,.6);font:500 17px/1.45 " + YZ + "}" +
+    "html[data-tema=koyu] #th-perde{--kz:#0F2140;--ky:#172C50;--ki:#F1F4FA;--ki2:#B9C4D8;--kc:#3A5486;--kv:#28487C;--kk:#FFB4AB}" +
+    "#th-perde *{box-sizing:border-box}#th-perde [hidden]{display:none!important}" +
+    "#th-kutu{display:flex;flex-direction:column;width:100%;max-width:480px;max-height:100%;overflow:auto;overscroll-behavior:contain;padding:0 22px 22px;background:var(--kz);color:var(--ki);border:1px solid var(--kc);border-radius:24px;text-align:left;outline:none;color-scheme:light}html[data-tema=koyu] #th-kutu{color-scheme:dark}#th-kutu>*{flex:none}" +
+    "#th-kutu .th-ust{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -22px 4px;padding:16px 22px 8px;background:var(--kz)}#th-kutu .th-ust:not(:has(h2)){justify-content:flex-end;margin-bottom:0;padding-bottom:4px}" +
+    "#th-kutu .th-kapat{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--kc);border-radius:12px;background:var(--ky);color:var(--ki);font:500 24px/1 " + YZ + ";cursor:pointer}" +
+    "#th-kutu h2{margin:0;font:700 27px/1.18 'Bricolage Grotesque','Onest',system-ui,sans-serif;letter-spacing:-.02em;color:var(--ki);text-wrap:balance;overflow-wrap:anywhere}#th-kutu .th-tai{display:flex;align-items:center;gap:16px;margin:0 0 12px}#th-kutu .th-tai img{flex:none;width:80px;height:auto}" +
+    "#th-kutu p{margin:0 0 14px;color:var(--ki2)}#th-kutu b{color:var(--ki)}#th-kutu ul{margin:0 0 14px;padding-left:20px;color:var(--ki)}#th-kutu li{margin:0 0 7px}" +
+    "#th-kutu a{color:var(--ki);font-weight:600;text-underline-offset:4px}#th-kutu .th-bag{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ki);font:600 16px/1.3 " + YZ + ";text-decoration:underline;text-underline-offset:4px;cursor:pointer}#th-kutu .th-bag.sil{align-self:center;color:var(--kk)}" +
+    "#th-kutu .th-kart{margin:0 0 14px;padding:14px 16px;border:1px solid var(--kc);border-radius:16px;background:var(--ky)}#th-kutu .th-kart>:last-child{margin-bottom:0}" +
+    "#th-kutu .th-l{margin:0 0 14px;padding:0 16px;border:1px solid var(--kc);border-radius:16px;background:var(--ky);overflow:hidden}#th-kutu .th-r{display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% + 32px);min-height:60px;margin:0 -16px;padding:9px 20px 9px 16px;border:0;border-radius:0;border-top:1px solid var(--kc);background:none;color:var(--ki2);font:500 16px/1.35 " + YZ + ";text-align:left;text-decoration:none;cursor:pointer}#th-kutu .th-r:first-child{border-top:0}#th-kutu .th-r b{display:block;font-size:17px;font-weight:600}#th-kutu .th-r span{min-width:0;overflow-wrap:anywhere}" +
+    "#th-kutu .th-r::after{content:'';flex:none;width:9px;height:9px;border:solid var(--ki2);border-width:2.4px 2.4px 0 0;transform:rotate(45deg)}#th-kutu .th-r:hover b{text-decoration:underline;text-underline-offset:4px}" +
+    "#th-kutu .th-d{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0 0 10px;padding:10px 16px;border:1px solid #FF7A00;border-radius:14px;background:#FF7A00;color:#0B1F44;font:700 17px/1.3 " + YZ + ";text-align:center;text-decoration:none;cursor:pointer}" +
+    "#th-kutu .th-d:disabled{opacity:.5;cursor:default}#th-kutu .th-d.ikinci{background:none;border-color:var(--kc);color:var(--ki)}#th-kutu .th-kart .th-d.ikinci{background:var(--kz)}#th-kutu .th-d.sil{background:#B42318;border-color:#B42318;color:#fff}" +
+    "#th-kutu .th-et{display:block;margin:0 0 6px;font-weight:600;color:var(--ki)}" +
+    "#th-kutu input[type=email],#th-kutu textarea{display:block;width:100%;min-height:50px;margin:0 0 10px;padding:10px 14px;border:1px solid var(--kc);border-radius:12px;background:var(--ky);color:var(--ki);font:500 17px/1.4 " + YZ + "}#th-kutu .th-kart input[type=email]{background:var(--kz)}#th-kutu textarea{min-height:150px;resize:vertical}#th-kutu ::placeholder{color:var(--ki2);opacity:1}" +
+    "#th-kutu label.th-s{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;color:var(--ki);cursor:pointer}#th-kutu label.th-s input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#FF7A00}" +
+    "#th-kutu .th-not{font-size:16px}#th-kutu .th-not:empty{display:none}#th-kutu .th-alt{margin-top:auto;padding-top:6px}#th-kutu .th-alt>:last-child{margin-bottom:0}" +
+    "#th-kutu .th-konu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}#th-kutu .th-konu button{min-height:48px;padding:8px 10px;border:1px solid var(--kc);border-radius:12px;background:var(--ky);color:var(--ki);font:600 17px/1.25 " + YZ + ";cursor:pointer}#th-kutu .th-konu button[aria-pressed=true]{border-color:#FF7A00;box-shadow:inset 0 0 0 1px #FF7A00;background:var(--kv)}#th-kutu .th-soru{margin:0 0 8px;font-weight:600;color:var(--ki)}" +
+    "#th-kutu .th-baslik{margin:0 0 8px;font-weight:700;color:var(--ki)}#th-kutu .th-uyari{margin:0 0 14px;padding:14px 16px;border:1px solid #FF7A00;border-radius:16px;background:var(--kv)}#th-kutu .th-uyari p{color:var(--ki)}#th-kutu .th-uyari>:last-child{margin-bottom:0}" +
+    "#th-kutu button:focus-visible,#th-kutu a:focus-visible,#th-kutu input:focus-visible,#th-kutu textarea:focus-visible{outline:3px solid #FF7A00;outline-offset:2px}#th-kutu .th-r:focus-visible{outline-offset:-3px}" +
+    "@media(max-width:560px){#th-perde:not(.kisa){padding:0;align-items:stretch}#th-perde:not(.kisa) #th-kutu{max-width:none;border:0;border-radius:0}#th-kutu{padding:0 18px 18px}#th-kutu .th-ust{margin:0 -18px 4px;padding:12px 18px 8px}}" +
+    "#th-bildirim{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10001;width:max-content;max-width:min(92vw,520px);padding:14px 18px;border:1px solid #3A5486;border-radius:14px;background:#0B1F44;color:#fff;font:600 16px/1.45 " + YZ + "}";
   function stil() {
     if (document.getElementById("th-stil")) return;
     var s = document.createElement("style"); s.id = "th-stil"; s.textContent = CSS;
@@ -498,32 +494,43 @@
     (cocuklar || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
     return e;
   }
-  // 2026-12-08: giriş yapanla yapmayan arasındaki fark (kullanıcı isteği). gizlilik.html'deki tabloyla aynı tutulur.
-  var FARK = [["Bütün araçları kullanırsın",1,1],["Karnen analiz edilir, haftalık planın kurulur",1,1],["Kayıtların bu cihazda durur",1,1],["Kayıtların hesabında da saklanır",0,1],["Başka telefon ve bilgisayarda da açılır",0,1],["Telefon değişince ya da tarayıcı temizlenince kaybolmaz",0,1]];
-  function farkTablosu() {
-    var isaret = function (v) { return el("td", { sinif: v ? "var" : "yok", "aria-label": v ? "var" : "yok" }, [v ? "✓" : "–"]); };
-    return el("table", { sinif: "th-fark" }, [
-      el("thead", null, [el("tr", null, [el("th", { scope: "col" }, [""]), el("th", { scope: "col" }, ["Üyeliksiz"]), el("th", { scope: "col" }, ["Üye"])])]),
-      el("tbody", null, FARK.map(function (r) { return el("tr", null, [el("th", { scope: "row" }, [r[0]]), isaret(r[1]), isaret(r[2])]); }))
-    ]);
-  }
-  var perde = null, kapaninca = null;
-  function pencere(icerik, kapatilabilir, kapaninca_) {
-    stil(); kapat(true);
-    kapaninca = kapaninca_ || null;
-    var kutu = el("div", { id: "th-kutu", role: "dialog", "aria-modal": "true" });
-    if (kapatilabilir) kutu.appendChild(el("button", { sinif: "th-kapat", type: "button", "aria-label": "Kapat", onclick: function () { kapat(); } }, ["×"]));
-    icerik.forEach(function (c) { kutu.appendChild(c); });
-    perde = el("div", { id: "th-perde" }, [kutu]);
-    if (kapatilabilir) perde.addEventListener("click", function (e) { if (e.target === perde) kapat(); });
-    document.body.appendChild(perde);
-    var ilk = kutu.querySelector("input,button:not(.th-kapat)"); if (ilk) try { ilk.focus({ preventScroll: true }); } catch (e) {}
+  var perde = null, kapaninca = null, onceki = null, kapanir = false;
+  // sec.alt: pencerenin dibinde duranlar; sec.kisa: telefonda tam ekran olmaz; sec.odak: ilk odaklanan kutu
+  function pencere(icerik, kapatilabilir, kapaninca_, sec) {
+    stil(); var o = onceki || document.activeElement; kapat(true); onceki = o; sec = sec || {};
+    kapaninca = kapaninca_ || null; kapanir = !!kapatilabilir;
+    var ilk = icerik[0], bas = ilk && ilk.tagName === "H2" ? ilk : null, kutu = el("div", { id: "th-kutu", role: "dialog", "aria-modal": "true", tabindex: "-1" });
+    kutu.appendChild(el("div", { sinif: "th-ust" }, [bas, kapanir ? el("button", { sinif: "th-kapat", type: "button", "aria-label": "Kapat", onclick: function () { kapat(); } }, ["×"]) : null]));
+    icerik.forEach(function (c) { if (c && c !== bas) kutu.appendChild(c); });
+    if (sec.alt) kutu.appendChild(el("div", { sinif: "th-alt" }, sec.alt));
+    var h = kutu.querySelector("h2"); if (h) { h.id = "th-bas"; kutu.setAttribute("aria-labelledby", "th-bas"); }
+    perde = el("div", { id: "th-perde", sinif: sec.kisa ? "kisa" : "" }, [kutu]);
+    if (kapanir) perde.addEventListener("click", function (e) { if (e.target === perde) kapat(); });
+    document.body.appendChild(perde); document.documentElement.style.overflow = "hidden"; document.addEventListener("keydown", tus);
+    try { (sec.odak || kutu).focus({ preventScroll: true }); } catch (e) {}
     return kutu;
   }
   function kapat(sessiz) {
-    if (perde) { perde.remove(); perde = null; }
+    if (perde) {
+      perde.remove(); perde = null; document.documentElement.style.overflow = ""; document.removeEventListener("keydown", tus);
+      var o = onceki; onceki = null; if (o && o.focus && o.isConnected) try { o.focus({ preventScroll: true }); } catch (e) {}
+    }
     var f = kapaninca; kapaninca = null;
     if (f && !sessiz) f();
+  }
+  function tus(e) {
+    if (!perde) return;
+    if (e.key === "Escape" && kapanir) { e.preventDefault(); kapat(); return; }
+    if (e.key !== "Tab") return;
+    var l = [].filter.call(perde.querySelectorAll("button,a[href],input,textarea"), function (x) { return !x.disabled && x.getClientRects().length; }); if (!l.length) return;
+    var i = l.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); l[l.length - 1].focus(); } else if (!e.shiftKey && i === l.length - 1) { e.preventDefault(); l[0].focus(); }
+  }
+  function taili(yazi) { return el("div", { sinif: "th-tai" }, [el("img", { src: "/gorsel/tai-merhaba.png", alt: "", width: "80", height: "79" }), el("h2", { metin: yazi })]); }
+  // listedeki satır: başlık, altında kısa bilgi; ne = adres ya da işlev
+  function satir(baslik, alt, ne) {
+    var o = { sinif: "th-r" }; if (typeof ne === "string") o.href = ne; else { o.type = "button"; o.onclick = ne; }
+    return el(typeof ne === "string" ? "a" : "button", o, [el("span", null, [el("b", { metin: baslik }), alt || null])]);
   }
   var bildirimZ = null;
   function bildir(metin) {
@@ -539,7 +546,7 @@
         el("h2", { metin: baslik }), el("p", { metin: metin }),
         el("button", { sinif: "th-d", type: "button", onclick: function () { kapat(true); coz(true); } }, [evet]),
         el("button", { sinif: "th-d ikinci", type: "button", onclick: function () { kapat(true); coz(false); } }, [hayir])
-      ], false);
+      ], false, null, { kisa: true });
     });
   }
   function epostaSor() {
@@ -550,7 +557,7 @@
         el("p", { metin: "Bağlantıyı istediğin e-posta adresini yaz." }),
         girdi,
         el("button", { sinif: "th-d", type: "button", onclick: function () { var v = girdi.value.trim(); if (v) { kapat(true); coz(v); } } }, ["Giriş yap"])
-      ], true, function () { coz(null); });
+      ], true, function () { coz(null); }, { kisa: true, odak: girdi });
     });
   }
 
@@ -583,15 +590,21 @@
           el("li", { metin: "Kayıtlarını yalnız sen görebilirsin. İstediğin an \"Hesabımı sil\" ile hepsi silinir." }),
           el("li", { metin: "Kayıtlar Avrupa'daki Google sunucularında durur." })
         ]),
+        el("div", { sinif: "th-kart" }, [
         el("p", { sinif: "th-baslik", metin: "1. Aydınlatma" }),
-        el("label", { sinif: "th-s" }, [okudum, el("span", null, [bag("/kvkk.html", "KVKK Aydınlatma Metni"), "'ni okudum, anladım."])]),
+        el("label", { sinif: "th-s" }, [okudum, el("span", null, [bag("/kvkk.html", "KVKK Aydınlatma Metni"), "'ni okudum, anladım."])])
+        ]),
+        el("div", { sinif: "th-kart" }, [
         el("p", { sinif: "th-baslik", metin: "2. Açık rıza" }),
         el("label", { sinif: "th-s" }, [kabul, el("span", null, [bag("/kvkk.html#acik-riza", "Açık Rıza Metni"), "'ni okudum, kabul ediyorum."])]),
         el("label", { sinif: "th-s" }, [ret, el("span", { metin: "Kabul etmiyorum." })]),
-        retNot,
+        retNot
+        ]),
+        el("div", { sinif: "th-kart" }, [
         el("p", { sinif: "th-baslik", metin: "3. Yaş" }),
         el("label", { sinif: "th-s" }, [buyuk, el("span", { metin: "18 yaşından büyüğüm." })]),
-        el("label", { sinif: "th-s" }, [kucuk, el("span", { metin: "18 yaşından küçüğüm; velim de bu metinleri okudu ve onayladı." })]),
+        el("label", { sinif: "th-s" }, [kucuk, el("span", { metin: "18 yaşından küçüğüm; velim de bu metinleri okudu ve onayladı." })])
+        ]),
         devam,
         el("button", { sinif: "th-d ikinci", type: "button", onclick: function () { kapat(true); coz(null); } }, ["Vazgeç (hiçbir şey kaydedilmez)"])
       ], false);
@@ -602,9 +615,9 @@
 
   function girisPenceresi() {
     var ici = uygulamaIci();
-    var girdi = el("input", { type: "email", autocomplete: "email", placeholder: "ornek@gmail.com", "aria-label": "E-posta adresin" });
-    var gonder = el("button", { sinif: "th-d ikinci", type: "button" }, ["E-postama giriş bağlantısı gönder"]);
-    var sonuc = el("p", { sinif: "th-not", "aria-live": "polite" });
+    var girdi = el("input", { id: "th-eposta", type: "email", autocomplete: "email", placeholder: "E-posta adresin" });
+    var gonder = el("button", { sinif: "th-d" + (ici ? "" : " ikinci"), type: "button" }, ["Bana giriş bağlantısı gönder"]);
+    var sonuc = el("p", { sinif: "th-not", "aria-live": "polite", metin: "E-postana gelen bağlantıya dokununca girmiş olursun." });
     gonder.addEventListener("click", function () {
       gonder.disabled = true; sonuc.textContent = "Gönderiliyor…";
       epostaGiris(girdi.value).then(function () {
@@ -614,11 +627,8 @@
         sonuc.textContent = e && e.message === "eposta" ? "E-posta adresini kontrol et." : "Gönderilemedi. Biraz sonra yeniden dene.";
       });
     });
-    var parca = [
-      el("h2", { metin: "Üye ol / Giriş yap" }),
-      el("p", { metin: "Ayrı bir üyelik formu yok: ilk kez girdiğinde hesabın kendiliğinden açılır. Üye olursan karne sonuçların ve haftalık planın her cihazda seninle gelir. Üye olmadan da her şey çalışır." }),
-      farkTablosu()
-    ];
+    girdi.addEventListener("keydown", function (e) { if (e.key === "Enter" && !gonder.disabled) { e.preventDefault(); gonder.click(); } });
+    var parca = [taili("Üye ol / Giriş yap"), el("p", { metin: "Üye olursan karne sonuçların ve planın hesabında saklanır. Telefonun değişse de kaybolmaz." })];
     if (ici) {
       var kopya = el("button", { sinif: "th-d ikinci", type: "button" }, ["Sayfa adresini kopyala"]);
       kopya.addEventListener("click", function () {
@@ -629,15 +639,12 @@
         el("p", { metin: "Sağ üstteki ⋮ ya da ··· düğmesine dokun, \"Tarayıcıda aç\"ı seç. Sonra yeniden \"Üye ol / Giriş yap\"a bas." }),
         kopya
       ]));
-      parca.push(el("p", { sinif: "th-not", metin: "Ya da e-postana giriş bağlantısı gönderelim:" }));
     } else {
-      parca.push(el("button", { sinif: "th-d google", type: "button", onclick: giris }, [
-        el("span", { "aria-hidden": "true", style: "font-weight:900;font-size:20px;color:#4285F4" }, ["G"]), "Google ile giriş yap"]));
-      parca.push(el("div", { sinif: "th-ya", metin: "ya da" }));
+      parca.push(el("button", { sinif: "th-d", type: "button", onclick: giris }, ["Google ile devam et"]));
+      parca.push(el("p", { sinif: "th-not", metin: "İlk girişinde hesabın kendiliğinden açılır." }));
     }
-    parca.push(girdi, gonder, sonuc);
-    parca.push(el("p", { sinif: "th-not" }, [el("a", { href: "/gizlilik.html" }, ["Gizlilik metni"])]));
-    pencere(parca, true);
+    parca.push(el("div", { sinif: "th-kart" }, [el("label", { sinif: "th-et", "for": "th-eposta" }, [ici ? "Ya da " : "Google kullanmak istemiyorsan ", el("span", { style: "white-space:nowrap", metin: "e-postanı" }), " yaz"]), girdi, gonder, sonuc]));
+    pencere(parca, true, null, { alt: [el("p", { sinif: "th-not", style: "margin:0", metin: "Üye olmadan da bütün araçları kullanabilirsin." }), el("a", { sinif: "th-bag", href: "/gizlilik.html" }, ["Gizlilik metni"])] });
   }
 
   // ---------- site sahibinin gelen kutusu (2026-12-16) ----------
@@ -788,7 +795,7 @@
       pencere([el("h2", { metin: "Geri bildirim yaz" }),
         el("p", { metin: "Takıldığın yeri, anlamadığın bir şeyi ya da önerini bize yazabilirsin. Yazmak için üye olman yeterli; üyelik ücretsiz." }),
         el("button", { sinif: "th-d", type: "button", onclick: function () { geriBekle = true; ac(); } }, ["Üye ol / Giriş yap"]),
-        el("p", { sinif: "th-not", style: "margin-top:14px" }, ["Üye olmadan e-postayla da yazabilirsin: ", el("a", { href: "mailto:taifamember@gmail.com" }, ["taifamember@gmail.com"])])], true);
+        el("p", { sinif: "th-not", style: "margin-top:14px" }, ["Üye olmadan e-postayla da yazabilirsin: ", el("a", { href: "mailto:taifamember@gmail.com" }, ["taifamember@gmail.com"])])], true, null, { kisa: true });
       return;
     }
     geriBekle = false;
@@ -819,7 +826,7 @@
       geriGonder(geriTaslak.tur, alan.value.trim(), posta.checked).then(function () {
         geriTaslak = { tur: "genel", metin: "" };
         pencere([el("h2", { metin: "Mesajın bize ulaştı" }), el("p", { metin: "Teşekkür ederiz." + (posta.checked ? " Cevap yazarsak e-postana gelecek." : "") }),
-          el("button", { sinif: "th-d", type: "button", onclick: function () { kapat(); } }, ["Kapat"])], true);
+          el("button", { sinif: "th-d", type: "button", onclick: function () { kapat(); } }, ["Kapat"])], true, null, { kisa: true });
       }, function (e) {
         gonder.disabled = alan.disabled = false;
         sonuc.textContent = e && e.message === "dolu" ? "Bugün " + GERI_GUN + " mesaj yazdın. Yazdığın burada duruyor; yarın gönderebilirsin." : "Gönderilemedi. Yazdığın burada duruyor; internetini kontrol edip yeniden dene.";
@@ -835,17 +842,22 @@
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-geri-bildirim]"); if (b) { e.preventDefault(); geriBildirim(); } });
   dinleyiciler.push(function () { if (geriBekle && kul && onayli && !hazirlaniyor) geriBildirim(); });   // giriş yapınca kaldığı yerden
 
+  // "Ece, LGS" · "Ece (LGS), Can (YKS)"
+  function kimYazisi() {
+    var K = jsonOku("taifaKim", null); if (!K) return "Adını ve sınıfını yaz";
+    var O = (K.o || []).filter(function (o) { return o && o.ad; }), sn = function (s) { return s === "8" ? "LGS" : s === "12" ? "YKS" : s === "m" ? "Mezun" : s ? s + ". sınıf" : ""; };
+    if (!O.length) return K.r === "ogretmen" ? "Öğretmen" : "Adını ve sınıfını yaz";
+    return O.length === 1 ? O[0].ad + (sn(O[0].s) ? ", " + sn(O[0].s) : "") : O.map(function (o) { return o.ad + (sn(o.s) ? " (" + sn(o.s) + ")" : ""); }).join(", ");
+  }
   function hesabimPenceresi() {
     var d = durum();
-    var bilgi = d.hazirlaniyor ? "Kayıtların eşitleniyor…" :
-      (d.denemeSayisi ? d.denemeSayisi + " deneme hesabında kayıtlı." : "Hesabında henüz deneme yok.") +
-      (d.sonEsitleme ? " Son eşitleme: " + saat(d.sonEsitleme) + "." : "");
-    var silAlani = el("div");
-    var silBas = el("button", { sinif: "th-d sil", type: "button" }, ["Hesabımı sil"]);
+    var bilgi = d.hazirlaniyor ? "Kayıtların eşitleniyor…" : d.denemeSayisi ? d.denemeSayisi + " deneme" + (d.sonEsitleme ? ", son kayıt " + saat(d.sonEsitleme).replace(":", ".") : "") : "Hesabında henüz deneme yok";
+    var silAlani = el("div", { style: "display:flex;flex-direction:column" });
+    var silBas = el("button", { sinif: "th-bag sil", type: "button" }, ["Hesabımı sil"]);
     silBas.addEventListener("click", function () {
       var cihaz = el("input", { type: "checkbox" });
       var sonuc = el("p", { sinif: "th-not", "aria-live": "polite" });
-      var evet = el("button", { sinif: "th-d sil dolu", type: "button" }, ["Evet, hesabımı kalıcı olarak sil"]);
+      var evet = el("button", { sinif: "th-d sil", type: "button" }, ["Evet, hesabımı kalıcı olarak sil"]);
       evet.addEventListener("click", function () {
         evet.disabled = true; sonuc.textContent = "Siliniyor…";
         hesabiSil(cihaz.checked).catch(function (e) {
@@ -855,35 +867,35 @@
             : "Silinemedi. Biraz sonra yeniden dene.";
         });
       });
-      silAlani.replaceChildren(
-        el("div", { sinif: "th-uyari" }, [
+      var u = el("div", { sinif: "th-uyari", tabindex: "-1", style: "margin:0;outline:none" }, [
           el("p", { metin: "Hesabın ve hesabındaki bütün kayıtlar kalıcı olarak silinir. Geri alınamaz." }),
           el("label", { sinif: "th-s" }, [cihaz, el("span", { metin: "Bu cihazdaki kayıtlar da silinsin." })]),
-          evet, sonuc
-        ]));
+          evet, el("button", { sinif: "th-d ikinci", type: "button", onclick: function () { silAlani.replaceChildren(silBas); silBas.focus(); } }, ["Vazgeç"]), sonuc
+        ]);
+      silAlani.replaceChildren(u); u.focus({ preventScroll: true }); u.scrollIntoView({ block: "end" });
     });
     silAlani.appendChild(silBas);
-    var sinifYeri = el("div");
-    ogretmenMi().then(function (v) {
-      if (v && sinifYeri.parentNode) sinifYeri.appendChild(el("a", { sinif: "th-d", href: "/sinifim.html", style: "text-decoration:none;color:#fff" }, ["Sınıf ekranım"]));
-    });
+    var kayitli = satir("Kayıtlı analizlerin", bilgi, "/karnemi-analiz-et.html");
+    kayitli.addEventListener("click", function () { try { sessionStorage.removeItem("karneAcikAnaliz"); } catch (e) {} });   // açık analiz yerine liste gelsin
+    var liste = el("div", { sinif: "th-l" }, [kayitli,
+      onayli ? satir("Öğrenci ve sınıf bilgileri", kimYazisi(), kimAc) : null,
+      satir("Geri bildirim yaz", "Neyi daha iyi yapalım?", geriBildirim),
+      satir("Gizlilik metni", "", "/gizlilik.html")
+    ]);
+    ogretmenMi().then(function (v) { if (v && liste.isConnected) liste.insertBefore(satir("Sınıf ekranım", "Öğrencilerin ve denemeleri", "/sinifim.html"), liste.firstChild); });
     yoneticiMi().then(function (v) {
-      if (!v || !sinifYeri.parentNode) return;
+      if (!v || !liste.isConnected) return;
       var n = kutuSon ? kutuSay(kutuSon) : 0;
-      sinifYeri.appendChild(el("a", { sinif: "th-d", href: "/kutum.html", style: "text-decoration:none;color:#fff" }, ["Gelen kutum" + (n ? " (" + n + " yeni)" : "")]));
+      liste.insertBefore(satir("Gelen kutum", n ? n + " yeni" : "", "/kutum.html"), liste.firstChild);
     });
+    var ad = String(d.ad || "").trim().split(/\s+/)[0];
     pencere([
-      el("h2", { metin: "Hesabım" }),
-      el("p", null, [el("b", { metin: d.ad || d.eposta }), d.ad && d.eposta ? el("span", { sinif: "th-not", metin: " · " + d.eposta }) : null]),
-      el("p", { metin: bilgi }),
-      sinifYeri,
-      onayli ? el("button", { sinif: "th-d ikinci", type: "button", onclick: kimAc }, ["Öğrenci ve sınıf bilgileri"]) : null,
-      el("button", { sinif: "th-d ikinci", type: "button", onclick: geriBildirim }, ["Geri bildirim yaz"]),
+      el("h2", { metin: ad ? "Merhaba " + ad : "Hesabım" }),
+      d.eposta ? el("p", { style: "overflow-wrap:anywhere", metin: d.eposta }) : null,
+      liste,
       el("button", { sinif: "th-d ikinci", type: "button", onclick: function () { this.disabled = true; this.textContent = "Çıkış yapılıyor…"; cikis(); } }, ["Çıkış yap"]),
-      el("p", { sinif: "th-not", metin: "Çıkınca bu cihazdaki kayıtların silinir; hesabında durur." }),
-      silAlani,
-      el("p", { sinif: "th-not", style: "margin-top:14px" }, [el("a", { href: "/gizlilik.html" }, ["Gizlilik metni"])])
-    ].filter(Boolean), true);
+      el("p", { sinif: "th-not", metin: "Çıkınca kayıtların bu cihazdan silinir ama hesabında kalır." })
+    ], true, null, { alt: [silAlani] });
   }
 
   function ac() {
