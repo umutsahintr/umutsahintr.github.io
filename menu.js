@@ -182,37 +182,34 @@
     ".tb-p a:focus-visible,.tb-p button:focus-visible,.tb-p input:focus-visible{outline:2.5px solid #FF7A00;outline-offset:-2px}" +
     "@media(min-width:561px) and (max-width:1099px){dialog.tb-p{bottom:16px;border-radius:22px;padding:22px 20px}}" +
     // PC'de araç satırının başında sınıfın kendi sayfasına dönüş
-    "#ust-bant .ub-ic .ub-ev{gap:7px;margin-right:9px;color:var(--ub-i)!important;font-weight:600}#ust-bant .ub-ic .ub-ev svg{width:18px;height:18px;flex:none}#ust-bant .ub-ic .ub-ev[aria-current]{font-weight:700}#ust-bant .ub-ic .ub-ev:not([aria-current])+a{color:var(--ub-i);font-weight:700}.tb-p .tb-l svg{flex:none;width:20px;height:20px;margin-right:-2px}.tb-p .tb-l svg+span{flex:1}#ust-bant .ub-ic .ub-ev::after{content:'';width:1px;height:20px;margin:0 -10px 0 6px;background:var(--ub-c)}@media(min-width:1100px) and (max-width:1339px){#ust-bant .ub-ic .ub-ev span{display:none}#ust-bant .ub-ic .ub-ev{margin-right:6px}}" +
+    "#ust-bant .ub-ic .ub-ev{gap:7px;margin-right:9px;color:var(--ub-i)!important;font-weight:600}#ust-bant .ub-ic .ub-ev svg{width:18px;height:18px;flex:none}#ust-bant .ub-ic .ub-ev[aria-current]{font-weight:700}.tb-p .tb-l svg{flex:none;width:20px;height:20px;margin-right:-2px}.tb-p .tb-l svg+span{flex:1}#ust-bant .ub-ic .ub-ev::after{content:'';width:1px;height:20px;margin:0 -10px 0 6px;background:var(--ub-c)}@media(min-width:1100px) and (max-width:1339px){#ust-bant .ub-ic .ub-ev span{display:none}#ust-bant .ub-ic .ub-ev{margin-right:6px}}" +
     "@media print{" + NV + ",#ust-bant,dialog.tb-p{display:none!important}html{padding-top:0!important}}";
   if (yol === "/lgs-puan.html") css += "@media(min-width:701px){.sonuc{top:calc(var(--umut-nav-h,0px) + var(--tai-bas-h,0px) + 12px)!important}}";
   // 2026-12-23: PC üst bandı (yapısı aşağıda, #ust-bant)
   var LG = "#ust-bant[data-sinif='8']", lgs = "@media " + GENIS + "{html " + LG + "{--ub-y:#FF7A00;--ub-z:#FFE6D0;--ub-i:#0B1F44;--ub-i2:#0B1F44;--ub-c:#F2A25C;--ub-v:#0B1F44;--ub-h:#FFD3A8;--ub-hy:#0B1F44}" +
     "html " + LG + " .ub-ust .ub-d[aria-pressed=true]{color:#fff}html " + LG + " .ub-logo img{content:url(/gorsel/logo-lgs.png)}" +
     "html " + LG + " #umut-hesap .u-harf,html " + LG + " #umut-kutu .u-sayi{background:#0B1F44;color:#fff}html " + LG + " .ub-sag>a:hover{background:#FF9A3D}" +
-    "html " + LG + " .ub-panel{--ub-y:#fff;--ub-i2:#43516B;--ub-c:#D5DCE8;color:var(--ub-i)}html " + LG + " .ub-panel .ub-tamam{color:#fff}" +
+    "html " + LG + " .ub-ust .ub-d:not([aria-pressed=true]){background:#fff;border-color:#fff;color:#0B1F44}html " + LG + " .ub-ust .ub-d:hover{border-color:#0B1F44}" +
     "html[data-tema=koyu] " + LG + " .ub-alt{--ub-z:#0C1A36;--ub-c:#2C416B;--ub-i:#F1F4FA;--ub-i2:#B9C4D8;--ub-v:#FF7A00}" +
-    "html[data-tema=koyu] " + LG + " .ub-panel{--ub-y:#081226;--ub-i:#F1F4FA;--ub-i2:#B9C4D8;--ub-c:#2C416B;--ub-v:#FF7A00}html[data-tema=koyu] " + LG + " .ub-ust .ub-panel .ub-d[aria-pressed=true],html[data-tema=koyu] " + LG + " .ub-panel .ub-tamam{color:#0B1F44}}";
+    "}";
   css += "#ust-bant{display:none}@media " + GENIS + "{#umut-modul-nav{display:none!important}html[data-tema=koyu]{--zemin:#0F2140!important;--bg:#0F2140!important}" +
-    "#ust-bant{--ub-y:#fff;--ub-z:#EDF1F8;--ub-i:#0B1F44;--ub-i2:#43516B;--ub-c:#D5DCE8;--ub-v:#FF7A00;display:block;position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--ub-y);color:var(--ub-i);border-bottom:1px solid var(--ub-c);font:500 16px/1.3 'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;text-align:left}" +
+    "#ust-bant{--ub-y:#fff;--ub-z:#EDF1F8;--ub-i:#0B1F44;--ub-i2:#43516B;--ub-c:#D5DCE8;--ub-v:#FF7A00;display:block;position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--ub-y);color:var(--ub-i);border-bottom:1px solid var(--ub-c);transition:background-color .4s ease,border-color .4s ease;font:500 16px/1.3 'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;text-align:left}" +
     "html[data-tema=koyu] #ust-bant{--ub-y:#081226;--ub-z:#0C1A36;--ub-i:#F1F4FA;--ub-i2:#B9C4D8;--ub-c:#2C416B;--ub-h:#FF8A1F;--ub-hy:#0B1F44}" +
     "#ust-bant *{box-sizing:border-box}#ust-bant [hidden]{display:none!important}" +
     "#ust-bant .ub-ust,#ust-bant .ub-ic{display:flex;align-items:center;max-width:1360px;margin:0 auto;padding:0 24px;white-space:nowrap}" +
     "#ust-bant .ub-ust{height:60px;gap:14px}#ust-bant .ub-logo{flex:none;margin-right:6px;border-radius:8px}#ust-bant .ub-logo img{display:block;height:36px;width:auto}" +
-    "#ust-bant .ub-sinif{position:relative;display:flex;align-items:center;gap:6px}#ust-bant .ub-soru{margin-right:4px;font:700 18px/1 'Bricolage Grotesque','Onest',system-ui,sans-serif}#ust-bant .ub-sinif>i{width:1px;height:24px;margin:0 4px;background:var(--ub-c)}" +
+    "#ust-bant .ub-sinif{position:relative;display:flex;align-items:center;gap:6px}#ust-bant .ub-sinif>i{width:1px;height:24px;margin:0 4px;background:var(--ub-c)}" +
     "#ust-bant button{font-family:inherit;cursor:pointer}" +
-    "#ust-bant .ub-d{min-width:40px;min-height:40px;padding:0 13px;border:1px solid var(--ub-c);border-radius:11px;background:none;color:var(--ub-i);font-size:16px;font-weight:600;line-height:1}#ust-bant .ub-d:hover{border-color:var(--ub-v)}" +
+    "#ust-bant .ub-d{min-width:40px;min-height:40px;padding:0 13px;border:1px solid var(--ub-c);border-radius:11px;background:none;color:var(--ub-i);font-size:16px;font-weight:600;line-height:1;transition:background-color .25s ease,border-color .25s ease}#ust-bant .ub-d:hover{border-color:var(--ub-v)}" +
     "#ust-bant .ub-d[aria-pressed=true]{background:var(--ub-v);border-color:var(--ub-v);color:#0B1F44;font-weight:700}#ust-bant .ub-d:disabled{opacity:.45;cursor:default}" +
-    "#ust-bant .ub-deg{min-height:40px;padding:0 8px;border:0;background:none;color:var(--ub-i2);font-size:16px;font-weight:600;text-decoration:underline;text-decoration-color:var(--ub-v);text-decoration-thickness:2px;text-underline-offset:5px}#ust-bant .ub-deg:hover{color:var(--ub-i)}" +
-    "#ust-bant .ub-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:2;width:430px;padding:18px;background:var(--ub-y);border:1px solid var(--ub-c);border-radius:16px;white-space:normal}#ust-bant .ub-panel>b{display:block;margin:0 0 12px;font:700 21px/1.2 'Bricolage Grotesque','Onest',system-ui,sans-serif}" +
-    "#ust-bant .ub-kutular{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#ust-bant .ub-panel .ub-d{min-height:46px;padding:0 4px}" +
-    "#ust-bant .ub-cok{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;cursor:pointer}#ust-bant .ub-cok input{width:20px;height:20px;margin:0;accent-color:var(--ub-v)}#ust-bant .ub-not{margin:2px 0 0;color:var(--ub-i2)}" +
-    "#ust-bant .ub-kaldir{display:block;width:100%;min-height:44px;margin-top:8px;border:0;background:none;color:var(--ub-i2);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}#ust-bant .ub-kaldir[hidden]{display:none}#ust-bant .ub-tamam{width:100%;min-height:46px;margin-top:10px;border:0;border-radius:11px;background:var(--ub-v);color:#0B1F44;font-size:17px;font-weight:700}#ust-bant .ub-tamam:disabled{opacity:.45;cursor:default}" +
+    // kendi sınıfları (birden çok seçen veli / öğretmen): altında kısa çizgi; sınıf yokken araç satırında tek cümle
+    "#ust-bant .ub-d.kendi{position:relative}#ust-bant .ub-d.kendi::after{content:'';position:absolute;left:10px;right:10px;bottom:4px;height:3px;border-radius:2px;background:var(--ub-v)}#ust-bant .ub-d.kendi[aria-pressed=true]::after{background:currentColor}#ust-bant .ub-soz{padding:0 11px;color:var(--ub-i2)}" +
     "#ust-bant .ub-sag{margin-left:auto;display:flex;align-items:center;gap:4px}#ust-bant .ub-sag>a{display:flex;align-items:center;min-height:40px;padding:0 10px;border-radius:9px;color:var(--ub-i2);font-weight:500;text-decoration:none}#ust-bant .ub-sag>a:hover{color:var(--ub-i);background:var(--ub-z)}#ust-bant .ub-sag>a[aria-current]{color:var(--ub-i);font-weight:700;box-shadow:inset 0 -3px 0 var(--ub-v);border-radius:0}" +
     "#ust-bant #tai-tema{flex:none;width:40px;height:40px;margin:0;border:0;color:var(--ub-i)}#ust-bant #umut-hesap{flex:none;min-height:42px;margin:0 0 0 4px;padding:0 15px;border:0;border-radius:11px;background:var(--ub-h,#0B1F44);color:var(--ub-hy,#fff);font-size:16px;gap:8px}#ust-bant #umut-hesap .u-simge{display:none!important}#ust-bant #umut-hesap .u-harf{width:26px;height:26px;font-size:14px;color:#0B1F44}#ust-bant #umut-hesap .u-yazi{display:inline}" +
-    "#ust-bant .ub-alt{background:var(--ub-z);border-top:1px solid var(--ub-c)}#ust-bant.ub-bos .ub-alt{display:none}#ust-bant .ub-ic{height:46px;gap:4px;padding:0 13px}" +
-    "#ust-bant .ub-ic a{display:flex;align-items:center;height:46px;padding:0 11px;border-bottom:3px solid transparent;border-top:3px solid transparent;color:var(--ub-i2);font-weight:500;text-decoration:none}#ust-bant .ub-ic a:hover{color:var(--ub-i);border-bottom-color:var(--ub-c)}#ust-bant .ub-ic a:first-child{color:var(--ub-i);font-weight:700}#ust-bant .ub-ic a[aria-current]{color:var(--ub-i);font-weight:700;border-bottom-color:var(--ub-v)}" +
+    "#ust-bant .ub-alt{background:var(--ub-z);border-top:1px solid var(--ub-c)}#ust-bant.ub-ana .ub-alt{display:none}#ust-bant .ub-ic{height:46px;gap:4px;padding:0 13px}" +
+    "#ust-bant .ub-ic a{display:flex;align-items:center;height:46px;padding:0 11px;border-bottom:3px solid transparent;border-top:3px solid transparent;color:var(--ub-i2);font-weight:500;text-decoration:none}#ust-bant .ub-ic a:hover{color:var(--ub-i);border-bottom-color:var(--ub-c)}#ust-bant .ub-ic a[aria-current]{color:var(--ub-i);font-weight:700;border-bottom-color:var(--ub-v)}" +
     "#ust-bant a:focus-visible,#ust-bant button:focus-visible{outline:2.5px solid var(--ub-v);outline-offset:-2px}}" +
-    "@media(min-width:1100px) and (max-width:1279px){#ust-bant .ub-ust{gap:8px;padding:0 14px}#ust-bant .ub-ic{gap:2px;padding:0 7px}#ust-bant .ub-ic a{padding:0 7px}#ust-bant .ub-sinif{gap:4px}#ust-bant .ub-sinif>.ub-d{padding:0 9px}#ust-bant .ub-sag{gap:2px}#ust-bant .ub-sag>a{padding:0 5px}" +
+    "@media(min-width:1280px) and (max-width:1359px){#ust-bant .ub-ust{gap:12px}#ust-bant .ub-sag>a{padding:0 7px}}@media(min-width:1100px) and (max-width:1279px){#ust-bant .ub-ust{gap:8px;padding:0 14px}#ust-bant .ub-ic{gap:2px;padding:0 7px}#ust-bant .ub-ic a{padding:0 7px}#ust-bant .ub-sinif{gap:4px}#ust-bant .ub-sinif>.ub-d{padding:0 9px}#ust-bant .ub-sag{gap:2px}#ust-bant .ub-sag>a{padding:0 5px}" +
     "#ust-bant #umut-hesap:not(.girildi) .u-yazi{display:none}#ust-bant #umut-hesap:not(.girildi) .u-kisa{display:inline}#ust-bant #umut-hesap{padding:0 12px}#ust-bant #umut-hesap .u-harf{display:none}}" + lgs;
   var stil = document.createElement("style");
   stil.id = "umut-modul-nav-stil";
@@ -276,20 +273,23 @@
   // 2026-12-23 (kullanıcı, görselle onayladı) PC üst bandı: sol menünün yerine iki satır, üstte sabit. Üst satır: logo, seçilen sınıf, herkese açık araçlar, hesap.
   // Alt satır: yalnız seçilen sınıfın araçları. Seçim "taifaSinif" = { l: ["8","10"], a: "8" }, yalnız bu cihazda. Sayfalar kilitlenmez: başka sınıfın sayfası da açılır.
   // Telefon ve tablet bandı (#umut-modul-nav) aynı seçimi kullanır. Taslak: belgeler/arayuz_onerisi/ust_bant_2026-12-23/
-  var dar = function () { nav.classList.remove("tb-dar"); if (nav.scrollWidth > nav.clientWidth) nav.classList.add("tb-dar"); }; // sığmazsa hesap düğmesi yalnız simge
+  var dar = function () { nav.classList.remove("tb-dar"); var hs = nav.querySelector("#umut-hesap"); if (nav.scrollWidth > nav.clientWidth || (hs && hs.getBoundingClientRect().right > nav.clientWidth - 8)) nav.classList.add("tb-dar"); }; // sığmazsa hesap düğmesi yalnız simge
   var bant = document.createElement("nav"); bant.id = "ust-bant"; bant.setAttribute("aria-label", "Menü");
   (function () {
-    var HEPSI = ["5", "6", "7", "8", "9", "10", "11", "12"], EN_COK = 4, elle = "", panel = null, sonL = "";
+    var HEPSI = ["5", "6", "7", "8", "9", "10", "11", "12"], EN_COK = 4, sonL = "";
     var ad = function (n, kisa) { return n === "8" ? "LGS" : n === "12" ? "YKS" : kisa ? n : n + ". sınıf"; };
     var oku = function () { var v = null; try { v = JSON.parse(localStorage.getItem("taifaSinif")); } catch (e) {}
       var l = v && Array.isArray(v.l) ? HEPSI.filter(function (n) { return v.l.indexOf(n) >= 0; }).slice(0, EN_COK) : [];
-      return { l: l, a: l.indexOf(v && v.a) >= 0 ? v.a : l[0] || "" }; };
+      return { l: l, a: v && (v.a === "" || HEPSI.indexOf(v.a) >= 0) ? v.a : l[0] || "" }; }; // l = kendi sınıfları, a = açık olan ("" = Hepsi); a, l dışında da olabilir
     // 2026-12-23 (giriş soruları): iki çocuklu veli sınıf yerine çocuğunun adını görür ("Ece · LGS"); yalnız iki sınıf varken, sığsın diye kısa
     var cocuk = function (n) { var k = null; try { k = JSON.parse(localStorage.getItem("taifaKim")); } catch (e) {}
       if (!k || k.r === "ogretmen" || !Array.isArray(k.o) || k.o.length < 2) return "";
       var t = k.o.filter(function (o) { return (o.s === "m" ? "12" : o.s) === n; }).map(function (o) { return String(o.ad || "").split(" ")[0]; }).filter(Boolean).join(", ");
       return t.length > 16 ? "" : t; };
     var yaz = function (l, a) { l = HEPSI.filter(function (n) { return l.indexOf(n) >= 0; }); try { localStorage.setItem("taifaSinif", JSON.stringify({ l: l, a: a })); } catch (e) {} };
+    // açık sınıfı yazar; birden çok sınıf seçmiş velinin ya da öğretmenin listesi (l) buna hiç karışmaz
+    var sakla = function (n) { var S = oku(); yaz(S.l.length > 1 ? S.l : n ? [n] : [], n); };
+    window.TAI_COCUK = function (n) { return cocuk(n); };
     var DIYEZ = ["/ucretsiz-kaynaklar.html", "/oyss.html", "/yillik-plan.html"];
     // açık sayfa hangi sınıfın? ("" = herkesin)
     var sayfaninki = function () {
@@ -297,7 +297,7 @@
       if (/^\/yks-/.test(yol)) return "12";
       var n = "";
       if (yol === "/karnemi-analiz-et.html") { var s = new URLSearchParams(location.search); n = s.get("sinav") === "lgs" ? "8" : s.get("sinav") === "yks" ? "12" : s.get("sinif") || ""; }
-      else if (DIYEZ.indexOf(yol) >= 0) n = location.hash === "#dyk" ? "12" : location.hash.slice(1);
+      else if (DIYEZ.indexOf(yol) >= 0) n = location.hash === "#dyk" ? "12" : location.hash.slice(1).split("/")[0] || (yol === "/yillik-plan.html" ? "8" : ""); // yıllık plan sınıfsız adreste 8 ile açılır
       return HEPSI.indexOf(n) >= 0 ? n : "";
     };
     var araclar = function (n) {
@@ -312,7 +312,6 @@
       if (yol === m[0]) a.setAttribute("aria-current", "page"); sag.appendChild(a); });
     ic.appendChild(sol); ic.appendChild(sag); alt.appendChild(altIc); bant.appendChild(ic); bant.appendChild(alt);
 
-    var kapa = function (odak) { if (!panel) return; panel.remove(); panel = null; var d = sol.querySelector(".ub-deg"); if (d) { d.setAttribute("aria-expanded", "false"); if (odak) d.focus(); } };
     // 2026-12-23 (kullanıcı: "değiştirdiğimde hiçbir şey değişmemiş gibi görünüyor"): sınıf değişince sayfa da değişir.
     // Aynı aracın o sınıfa ait sayfası açılır (LGS Puan → YKS Puan); o sınıfta yoksa ana sayfa o sınıfın araçlarıyla gelir.
     var karsiligi = function (n) {
@@ -322,33 +321,23 @@
       var es = { "8": ["/yks-", "/lgs-"], "12": ["/lgs-", "/yks-"] }[n];
       return es && yol.indexOf(es[0]) === 0 ? es[1] + yol.slice(5) : "/";
     };
+    var genisMi = function () { return window.matchMedia(GENIS).matches; };
     var gec = function (n) {
-      var once = window.TAI_SINIF || "", p = sayfaninki(), S = oku(); elle = n; if (S.l.indexOf(n) >= 0) yaz(S.l, n);
-      if (yol === "/") { ciz(); window.scrollTo(0, 0); return; }
-      if (p === n || (!p && once === n && sonL)) { ciz(); return; }
+      var p = sayfaninki(); 
+      if (yol === "/") { sakla(n); ciz(); return; }
+      if (p === n) { sakla(n); ciz(); return; }
+      if (!p && genisMi() && DIYEZ.indexOf(yol) < 0 && yol !== "/karnemi-analiz-et.html") { sakla(n); ciz(); return; } // ortak sayfa (Okuma Antrenmanı, Rengini Bul…): yerinde kalır, yalnız araç satırı değişir
       if (yol === "/karnemi-analiz-et.html") { try { sessionStorage.removeItem("karneAcikAnaliz"); } catch (x) {} } // açık analiz yeni sınıfta kendiliğinden geri gelmesin (denemeler kayıtlı kalır)
       var h = karsiligi(n), u = new URL(h, location.href);
+      if (h === "/" && p) { var m = araclar(p).filter(function (x) { return x[0].split("?")[0].split("#")[0] === yol; })[0]; if (m) try { sessionStorage.setItem("taifaYok", JSON.stringify({ n: n, ad: m[1] })); } catch (x) {} } // ana sayfa sebebini söyler
+      sakla(n);
       if (u.pathname === location.pathname && u.search === location.search) { location.hash = n; ciz(); window.scrollTo(0, 0); } else location.href = h;
     };
-    var kaldir = function () { yaz([], ""); elle = ""; if (yol !== "/") { location.href = "/"; return; } ciz(); window.scrollTo(0, 0); };
-    var panelAc = function () {
-      var S = oku(), sayfa = sayfaninki(), secili = S.l.length ? S.l.slice() : sayfa ? [sayfa] : [], cok = secili.length > 1;
-      panel = e("div", "ub-panel"); panel.setAttribute("role", "group"); panel.setAttribute("aria-label", "Sınıf seç");
-      panel.appendChild(e("b", "", "Hangi sınıf?"));
-      var k = e("div", "ub-kutular"), D = HEPSI.map(function (n) { var b = e("button", "ub-d", ad(n)); b.addEventListener("click", function () {
-        if (!cok) { yaz([n], n); kapa(); gec(n); odakla(); return; }
-        var i = secili.indexOf(n); if (i >= 0) secili.splice(i, 1); else secili.push(n); tazele(); }); k.appendChild(b); return [n, b]; });
-      var et = e("label", "ub-cok"), on = e("input"); on.type = "checkbox"; on.checked = cok; et.appendChild(on); et.appendChild(document.createTextNode("Birden çok sınıf seçeceğim"));
-      var not = e("p", "ub-not"), tm = e("button", "ub-tamam", "Tamam");
-      var tazele = function () { D.forEach(function (x) { var v = secili.indexOf(x[0]) >= 0; x[1].setAttribute("aria-pressed", v ? "true" : "false"); x[1].disabled = cok && !v && secili.length >= EN_COK; });
-        not.hidden = !(cok && secili.length >= EN_COK); tm.hidden = !cok; tm.disabled = !secili.length; };
-      not.textContent = "En çok " + EN_COK + " sınıf seçebilirsin.";
-      on.addEventListener("change", function () { cok = on.checked; if (!cok) secili = secili.slice(0, 1); tazele(); });
-      tm.addEventListener("click", function () { var a = secili.indexOf(aktif()) >= 0 ? aktif() : HEPSI.filter(function (n) { return secili.indexOf(n) >= 0; })[0]; yaz(secili, a); kapa(); gec(a); odakla(); });
-      var kl = e("button", "ub-kaldir", "Seçimi kaldır"); kl.hidden = !S.l.length;
-      kl.addEventListener("click", kaldir);
-      [k, et, not, tm, kl].forEach(function (x) { panel.appendChild(x); }); tazele(); sol.appendChild(panel); (k.querySelector("[aria-pressed=true]") || k.firstChild).focus();
-    };
+    // Hepsi: seçim yok. Ortak sayfada yerinde kalır, sınıfın sayfasında ana sayfaya döner. Telefondaki "Seçimi kaldır" listeyi de boşaltır.
+    var kaldir = function (tam) { var p = sayfaninki(); if (tam === true) yaz([], ""); else sakla(""); if (yol !== "/" && (p || !genisMi() || DIYEZ.indexOf(yol) >= 0 || yol === "/karnemi-analiz-et.html")) { location.href = "/"; return; } ciz(); };
+    var DUG = {}, dugKur = function (n, y) { var b = e("button", "ub-d", y); DUG[n] = b; b.addEventListener("click", function () { if (n === aktif()) return; if (n) gec(n); else kaldir(); }); sol.appendChild(b); };
+    sol.setAttribute("role", "group"); sol.setAttribute("aria-label", "Sınıfın"); dugKur("", "Hepsi");
+    HEPSI.forEach(function (n, i) { if (i === 4) sol.appendChild(e("i")); dugKur(n, ad(n, true)); });
     // ---------- telefon ve tablet: tek sıralık bant (#umut-modul-nav) ve alttan açılan iki pencere ----------
     var sd = e("button", "tb-d tb-s"), md = e("button", "tb-d", "Menü"), tp = null;
     [sd, md].forEach(function (b) { b.setAttribute("aria-haspopup", "dialog"); nav.appendChild(b); });
@@ -375,21 +364,15 @@
       var tazele = function () { D.forEach(function (x) { var v = secili.indexOf(x[0]) >= 0; x[1].setAttribute("aria-pressed", v ? "true" : "false"); x[1].disabled = cok && !v && secili.length >= EN_COK; }); not.hidden = !(cok && secili.length >= EN_COK); tm.hidden = !cok; tm.disabled = !secili.length; };
       on.addEventListener("change", function () { cok = on.checked; if (!cok) secili = secili.slice(0, 1); tazele(); });
       tm.addEventListener("click", function () { var n = secili.indexOf(aktif()) >= 0 ? aktif() : HEPSI.filter(function (x) { return secili.indexOf(x) >= 0; })[0]; p.kapat(); yaz(secili, n); gec(n); });
-      kl.addEventListener("click", function () { p.kapat(); kaldir(); });
+      kl.addEventListener("click", function () { p.kapat(); kaldir(true); });
       [iki, uc, et, not, tm, kl].forEach(function (x) { p.appendChild(x); }); tazele(); p.goster();
     };
-    // ana sayfaya "LGS sayfası" ile gelindi (#lgs/#yks, sınıf seçili değil): PC bandı o sınıfta kalır; yalnız görünüm, kayıt ve süzme değişmez. Kart kapanınca ya da değişince bant eski hâline döner
-    var kart = "", kartOku = function () { return yol === "/" && !oku().l.length ? { "#lgs": "8", "#yks": "12" }[location.hash] || "" : ""; };
-    window.addEventListener("taifa-kart", function () { if (kart) { kart = ""; ciz(true); } });
-    // sınıfın kendi sayfası: ana sayfada o sınıfın araçları açık (2026-12-24, kullanıcı: "başladığı yere dönmek")
-    var evGit = function (n) { return oku().l.length ? "/" : n === "8" ? "/#lgs" : n === "12" ? "/#yks" : "/"; };
-    var evBag = function (n, c) { var a = e("a", c); a.href = evGit(n); a.addEventListener("click", function () { if (!oku().l.length && n !== "8" && n !== "12") yaz([n], n); }); a.appendChild(e("span", "", ad(n) + " sayfası")); a.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>'); return a; }; // ara sınıfın sayfası ancak sınıf seçiliyken var
+    var evBag = function (n, c) { var a = e("a", c); a.href = "/"; a.addEventListener("click", function () { sakla(n); }); a.appendChild(e("span", "", (cocuk(n) ? cocuk(n) + " · " : "") + ad(n) + " sayfası")); a.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>'); return a; };
     // telefon ve tablet: sağ kenardaki ince renkli şerit (TaiCubuk, dosyanın başında). Ana sayfada yok, araçlar zaten orada
     var RENK = [["Karnemi", "karne", "M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"], ["Konu", "konu", "M4 5h16v14H4zM4 10h16M10 5v14"], ["Puan", "puan", "M4 19V11M10 19V5M16 19v-6M21 19H3"], ["Tercih", "tercih", "M9 6h11M9 12h11M9 18h11M4 6l1 1 1.6-2M4 12l1 1 1.6-2M4 18l1 1 1.6-2"], ["Özel", "ozel", "M3 20h18M5 20V9l7-5 7 5v11M10 20v-5h4v5"], ["Yazılı", "yazili", "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"], ["Ücretsiz", "kaynak", "M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"], ["MEB", "plan", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"]];
     var cubukCiz = function (n) { if (yol === "/" || !n) { window.TaiCubuk([]); return; } var p0 = sayfaninki();
-      window.TaiCubuk([{ ad: ad(n) + " sayfası", adres: evGit(n), simge: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", renk: "ev" }].concat(araclar(n).map(function (m) { var r = RENK.filter(function (x) { return m[1].indexOf(x[0]) === 0; })[0] || RENK[7];
+      window.TaiCubuk([{ ad: ad(n) + " sayfası", adres: "/", simge: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", renk: "ev" }].concat(araclar(n).map(function (m) { var r = RENK.filter(function (x) { return m[1].indexOf(x[0]) === 0; })[0] || RENK[7];
         return { ad: m[1], adres: m[0], simge: r[2], renk: r[1], simdi: m[0].split(/[?#]/)[0] === yol && (!p0 || p0 === n) }; }))); };
-    document.addEventListener("click", function (o) { var n = aktif(); if (!o.defaultPrevented && o.target.closest && o.target.closest("#tcubuk .t-ev") && n && !oku().l.length && n !== "8" && n !== "12") yaz([n], n); }); // ara sınıfın sayfası ancak sınıf seçiliyken var
     var menuPen = function () {
       var n = aktif(), p0 = sayfaninki(), ana = yol === "/", p = pencere(n && !ana ? ad(n) + " araçların" : "Menü", md), ek = e("div", "tb-l");
       var dug = function (y, f) { var b = e("button", "", y); b.addEventListener("click", function () { p.kapat(); f(); }); ek.appendChild(b); };
@@ -403,32 +386,34 @@
     sd.addEventListener("click", sinifPen); md.addEventListener("click", menuPen);
     if (window.matchMedia(GENIS).addEventListener) window.matchMedia(GENIS).addEventListener("change", function () { if (tp) tp.kapat(); });
     var telCiz = function (n) { cubukCiz(n); if (n) nav.setAttribute("data-sinif", n); else nav.removeAttribute("data-sinif"); sd.textContent = n ? ad(n) : "Sınıf seç"; sd.classList.toggle("var", !!n); sd.setAttribute("aria-label", n ? ad(n) + ", sınıfı değiştir" : "Sınıf seç"); };
-    var odakla = function () { var d = sol.querySelector(".ub-deg"); if (d) d.focus({ preventScroll: true }); };
-    // elle seçilen > sayfanın sınıfı (seçilenler arasındaysa ya da hiç seçim yoksa) > son kullanılan
-    var aktif = function () { var S = oku(), p = sayfaninki(); if (elle && S.l.indexOf(elle) >= 0) return elle; if (p && (!S.l.length || S.l.indexOf(p) >= 0)) return p; return S.a; };
-    var ciz = function (yalniz) {
-      if (kart) kart = kartOku(); var S = oku(), asil = aktif(), n = asil || kart, p = sayfaninki(); kapa(); sol.textContent = ""; altIc.textContent = "";
-      if (asil) kart = ""; sonL = S.l.join(); if (S.l.length && n !== S.a) yaz(S.l, n);
-      bant.classList.toggle("ub-bos", !n); bant.setAttribute("data-sinif", n);
-      if (!n) { sol.appendChild(e("span", "ub-soru", "Sınıfın")); HEPSI.forEach(function (x, i) { if (i === 4) sol.appendChild(e("i")); var b = e("button", "ub-d", ad(x, true)); if (x !== "8" && x !== "12") b.setAttribute("aria-label", ad(x));
-        b.addEventListener("click", function () { yaz([x], x); gec(x); odakla(); }); sol.appendChild(b); }); }
+    // bant hep açık sayfanın sınıfını söyler; sınıfı olmayan sayfada (ana sayfa, ortak sayfalar) son seçilen
+    var aktif = function () { return sayfaninki() || oku().a; };
+    // sayfaya varış (açılış, geri tuşu, sayfanın kendi sınıf düğmesi): açık sınıf kayda geçer. Başkasının karnesi açılırken geçmez.
+    var varis = function (geri) {
+      var h = { "#lgs": "8", "#yks": "12" }[location.hash], p = sayfaninki(), s = history.state;
+      if (yol === "/" && h) { sakla(h); try { history.replaceState(s, "", location.pathname + location.search); } catch (x) {} }
+      else if (yol === "/" && geri && s && typeof s.sinif === "string") sakla(s.sinif); // ana sayfa hangi sınıfla bırakıldıysa öyle gelir
+      else if (p && location.search.indexOf("ogretmen=") < 0 && location.search.indexOf("kod=") < 0 && oku().a !== p) sakla(p);
+    };
+    var ciz = function () {
+      var S = oku(), n = aktif(), p = sayfaninki(); sonL = S.l.join(); altIc.textContent = "";
+      bant.classList.toggle("ub-ana", yol === "/"); bant.setAttribute("data-sinif", n);
+      Object.keys(DUG).forEach(function (x) { var c = x && cocuk(x), y = x ? (c ? c + ", " : "") + ad(x) : "Hepsi, bütün sınıflar"; DUG[x].setAttribute("aria-pressed", x === n ? "true" : "false"); DUG[x].setAttribute("aria-label", y); DUG[x].title = c ? y : ""; DUG[x].classList.toggle("kendi", S.l.length > 1 && S.l.indexOf(x) >= 0); });
+      if (yol === "/") { try { history.replaceState(Object.assign({}, history.state, { sinif: n }), ""); } catch (x) {} }
+      else if (!n) altIc.appendChild(e("span", "ub-soz", "Sınıfını seç, araçların burada görünsün."));
       else {
-        var L = S.l.length ? S.l : [n]; L.forEach(function (x) { var c = L.length === 2 ? cocuk(x) : "", b = e("button", "ub-d", (c ? c + " · " : "") + ad(x, L.length > 2)); b.setAttribute("aria-pressed", x === n ? "true" : "false"); if (L.length > 2) b.setAttribute("aria-label", ad(x));
-          b.addEventListener("click", function () { if (x !== aktif()) gec(x); }); sol.appendChild(b); });
-        var d = e("button", "ub-deg", "Değiştir"); d.setAttribute("aria-label", "Sınıfı değiştir"); d.setAttribute("aria-expanded", "false"); d.addEventListener("click", function (o) { o.stopPropagation(); if (panel) kapa(); else { d.setAttribute("aria-expanded", "true"); panelAc(); } }); sol.appendChild(d);
-        if (yol !== "/" || kart) { var ev = evBag(n, "ub-ev"); if (kart) ev.setAttribute("aria-current", "page"); ev.setAttribute("aria-label", ad(n) + " sayfası"); ev.title = ad(n) + " sayfası"; altIc.appendChild(ev); }
-        araclar(n).forEach(function (m) { var a = e("a", "", m[1]); a.href = m[0]; if (m[0].split(/[?#]/)[0] === yol && (!p || p === n)) a.setAttribute("aria-current", "page"); altIc.appendChild(a); });
+        var ev = evBag(n, "ub-ev"); ev.setAttribute("aria-label", ad(n) + " sayfası"); ev.title = ad(n) + " sayfası"; altIc.appendChild(ev);
+        araclar(n).forEach(function (m) { var a = e("a", "", m[1]); a.href = m[0]; if (m[0].split("?")[0].split("#")[0] === yol && (!p || p === n)) a.setAttribute("aria-current", "page"); altIc.appendChild(a); });
       }
-      telCiz(asil); boy(); if (yalniz) return; window.TAI_SINIF = asil; window.dispatchEvent(new Event("taifa-sinif"));
+      telCiz(n); boy(); window.TAI_SINIF = n; window.dispatchEvent(new Event("taifa-sinif"));
     };
     var boy = function () { if (!window.matchMedia(GENIS).matches) dar(); else if (bant.parentNode) html.style.setProperty("--umut-nav-h", bant.offsetHeight + "px"); };
-    document.addEventListener("click", function (o) { if (panel && !panel.contains(o.target)) kapa(); });
-    document.addEventListener("keydown", function (o) { if (o.key === "Escape") kapa(true); });
-    window.addEventListener("hashchange", function () { elle = ""; kart = kartOku(); ciz(); });
-    window.addEventListener("taifa-kim", function () { elle = ""; ciz(); });
+    window.addEventListener("hashchange", function () { varis(); ciz(); });
+    window.addEventListener("pageshow", function (o) { if (o.persisted) { varis(true); ciz(); } }); // geri tuşu sayfayı bellekten getirdi
+    window.addEventListener("taifa-kim", function () { ciz(); });
     window.addEventListener("storage", function (o) { if (o.key !== "taifaSinif") return; var y = oku().l.join(); if (y !== sonL) ciz(); }); // başka sekmede sınıf listesi değiştiyse; yalnız etkin sınıf değiştiyse dokunma (iki sekme birbirinin üstüne yazmasın)
-    window.TAI_SINIF_SEC = function (n) { yaz([n], n); gec(n); sd.focus({ preventScroll: true }); }; // ana sayfadaki sınıf kartları
-    bant.sag = sag; bant.logo = lg.firstChild; kart = kartOku(); ciz();
+    window.TAI_SINIF_SEC = function (n) { if (!n) { kaldir(); return; } if (genisMi()) sakla(n); else yaz([n], n); gec(n); sd.focus({ preventScroll: true }); }; // ana sayfadaki sınıf kartları
+    bant.sag = sag; bant.logo = lg.firstChild; var gz = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; varis(gz && gz.type === "back_forward"); ciz();
   })();
   // hesap düğmesi: içini hesap.js günceller (giriş yapılınca baş harf); hesap.js her sayfaya buradan eklenir
   var hd = document.createElement("button"); hd.type = "button"; hd.id = "umut-hesap"; hd.setAttribute("aria-label", "Üye ol / Giriş yap");
@@ -560,10 +545,13 @@
   var d = document, S = ["5", "6", "7", "9", "10", "11"], KAYIT = "taifaAfisKapali", AD = "kitapcik2", G = "(min-width:1100px)";
   if (!/^\/(index\.html)?$/.test(location.pathname)) return;
   try { if ((localStorage.getItem(KAYIT) || "").split(",").indexOf(AD) >= 0) return; } catch (e) {}
+  if (Date.now() >= new Date(2027, 0, 13).getTime()) return; // son yazılı 12 Ocak 2027; yeni duyuruda bu tarih de değişir
   var css =
     "#afis{--z:#FF7A00;--y:#0B1F44;--k:#0B1F44;--ky:#fff;position:relative;z-index:1;overflow:hidden;background:var(--z);color:var(--y);font-family:'Bricolage Grotesque','Onest',system-ui,sans-serif}" +
     "#afis[data-s='8']{--z:#0B1F44;--y:#fff;--k:#FF7A00;--ky:#0B1F44}html[data-tema=koyu] #afis[data-s='8']{--z:#213C68}" +
-    "#afis *{box-sizing:border-box}" +
+    "#afis *{box-sizing:border-box}#afis[hidden],#afis [hidden]{display:none!important}" +
+    // seçilen sınıfın afişi: araçların altında, köşeli kart; yalnız o sınıfın kapağı ve tek düğme
+    "#afis.a-kendi{margin-top:26px;border-radius:24px}#afis.a-kendi h2{max-width:calc(100% - 34px);font-size:clamp(28px,8.6vw,36px)}#afis.a-kendi .a-des{top:auto;bottom:-22px;right:14px}#afis.a-kendi .a-ac{padding:0 18px;font-size:20px}#afis .a-ac{position:relative;z-index:3;display:inline-grid;place-items:center;min-height:60px;margin-top:20px;padding:0 24px;border-radius:16px;background:var(--k);color:var(--ky);font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;transition:transform .12s}#afis .a-ac:active{transform:scale(.97)}#afis .a-ac:focus-visible{outline:3px solid var(--y);outline-offset:3px}" +
     "#afis .a-ic{position:relative;max-width:1180px;margin:0 auto;padding:22px 16px 20px}" +
     "#afis h2{position:relative;z-index:3;margin:0;max-width:62vw;font:800 clamp(28px,9.1vw,40px)/1 'Bricolage Grotesque','Onest',sans-serif;letter-spacing:-.035em;color:var(--y)}" +
     "#afis .a-sin{position:relative;z-index:3;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:20px}" +
@@ -578,12 +566,14 @@
     "@media(max-width:349px){#afis .a-des{right:14px;width:72px;height:87px}}" +
     "@media(min-width:700px){#afis .a-ic{padding:34px 32px 32px}#afis h2{font-size:52px;max-width:400px}#afis .a-sin{max-width:396px;gap:9px;margin-top:26px}#afis .a-sin a{height:66px;font-size:31px}#afis p{font-size:20px}#afis .a-des{right:80px;top:44px;width:200px;height:240px}}" +
     "@media " + G + "{#afis .a-ic{padding:44px 40px 42px;min-height:372px}#afis h2{font-size:clamp(57px,5.15vw,66px);max-width:min(660px,52vw)}#afis .a-sin{max-width:min(640px,49vw);gap:12px;margin-top:32px}#afis .a-sin a{height:84px;font-size:42px;border-radius:20px}#afis .a-sin a:hover{background:#fff;color:#0B1F44;transform:translateY(-5px)}#afis p{font-size:22px;margin-top:16px}#afis .a-des{right:120px;top:40px;width:270px;height:324px}#afis .a-des a{border-radius:14px}#afis .a-kap{right:14px;top:10px}#afis .a-kap svg{width:28px;height:28px}}" +
+    "@media(min-width:700px){#afis.a-kendi h2{font-size:42px;max-width:min(360px,50vw)}#afis.a-kendi .a-des{right:70px;top:44px;bottom:auto}}" +
+    "@media " + G + "{#afis.a-kendi{margin-top:32px;border-radius:28px}#afis.a-kendi h2{font-size:50px;max-width:510px}#afis.a-kendi .a-ac{min-height:76px;margin-top:30px;padding:0 34px;border-radius:20px;font-size:28px}#afis.a-kendi .a-ac:hover{background:#fff;color:#0B1F44}#afis.a-kendi .a-des{right:84px;top:46px}}" +
     "@media print{#afis{display:none}}";
   function el(a, s, u) { var e = d.createElement(a); if (s) e.className = s; if (u) u.appendChild(e); return e; }
   function kur() {
     var st = el("style", "", d.head); st.textContent = css;
     var k = el("section"); k.id = "afis"; k.setAttribute("aria-label", "Duyuru");
-    var ic = el("div", "a-ic", k), h = el("h2", "", ic); h.textContent = "OYSS 2.\u00a0yazılı örnek soru kitapçıkların hazır";
+    var ic = el("div", "a-ic", k), h = el("h2", "", ic), BAS; BAS = "OYSS 2.\u00a0yazılı örnek soru kitapçıkların hazır"; h.textContent = BAS;
     var des = el("div", "a-des", ic), sn = el("div", "a-sin", ic), K = [], B = [], sira = S.map(function (x, i) { return i; });
     S.forEach(function (n, i) {
       var u = "/oyss.html?yazili=2#" + n, c = el("a", "", des), b = el("a", "", sn);
@@ -591,24 +581,27 @@
       b.textContent = n; b.setAttribute("aria-label", n + ". sınıf kitapçıkları"); K.push(c); B.push(b);
       b.addEventListener("pointerenter", function (o) { if (o.pointerType === "mouse") { dur = true; one(i); } });
     });
-    var alt = el("p", "", ic);
+    var alt = el("p", "", ic), aci = el("a", "a-ac", ic); alt.textContent = "Sınıfına dokun, dersini seç."; aci.textContent = "Kitapçıkları aç";
     var kp = el("button", "a-kap", ic); kp.type = "button"; kp.setAttribute("aria-label", "Duyuruyu kapat"); kp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    kp.addEventListener("click", function () { try { localStorage.setItem(KAYIT, [localStorage.getItem(KAYIT) || "", AD].join(",")); } catch (e) {} clearInterval(saat); k.remove(); });
-    var dur = false, tur = 0, saat;
+    kp.addEventListener("click", function () { try { localStorage.setItem(KAYIT, [localStorage.getItem(KAYIT) || "", AD].join(",")); } catch (e) {} clearInterval(saat); k.remove(); window.TAI_AFIS = null; });
+    var dur = false, tur = 0, saat, kendi = "";
     // deste: 0 = öndeki; arkadakiler sağa doğru yelpaze gibi açılır
-    function diz() { sira.forEach(function (x, y) { K[x].style.zIndex = 10 - y; K[x].style.transform = "translateX(" + (y ? -14 + y * 9 : -10) + "%) rotate(" + (-7 + y * 6.5) + "deg) scale(" + (1 - y * .035) + ")"; K[x].style.opacity = y > 4 ? 0 : 1; }); B.forEach(function (b, x) { b.classList.toggle("on", x === sira[0]); }); }
+    function diz() { sira.forEach(function (x, y) { K[x].style.zIndex = 10 - y; K[x].style.transform = "translateX(" + (y ? -14 + y * 9 : -10) + "%) rotate(" + (-7 + y * 6.5) + "deg) scale(" + (1 - y * .035) + ")"; K[x].style.opacity = y > (kendi ? 0 : 4) ? 0 : 1; }); B.forEach(function (b, x) { b.classList.toggle("on", x === sira[0]); }); }
     function one(i) { while (sira[0] !== i) sira.push(sira.shift()); diz(); }
     function sonraki() {
-      if (dur || d.hidden) return; var e = K[sira[0]]; e.style.transform = matchMedia(G).matches ? "translate(4%,120%) rotate(-10deg)" : "translate(170%,-6%) rotate(22deg)"; // öndeki kapak çekilir, PC'de aşağı, telefonda sağa çıkıp destenin arkasına gider
-      setTimeout(function () { sira.push(sira.shift()); diz(); }, 330); if (++tur >= S.length * 2) clearInterval(saat);
+      if (dur || kendi || k.hidden || d.hidden) return; var e = K[sira[0]]; e.style.transform = matchMedia(G).matches ? "translate(4%,120%) rotate(-10deg)" : "translate(170%,-6%) rotate(22deg)"; // öndeki kapak çekilir, PC'de aşağı, telefonda sağa çıkıp destenin arkasına gider
+      setTimeout(function () { if (!kendi) sira.push(sira.shift()); diz(); }, 330); if (++tur >= S.length * 2) clearInterval(saat);
     }
-    var band = d.querySelector(matchMedia(G).matches ? "#ust-bant" : "#umut-modul-nav");
-    function renk() {
-      var n = band && band.getAttribute("data-sinif") || ""; k.setAttribute("data-s", n); alt.textContent = "";
-      if (n === "8" || n === "12") { var a = el("a", "", alt); a.href = "/oyss.html?yazili=2#" + n; a.textContent = n + ". sınıf için konu-soru dağılımını aç"; } // bu sınıfların kitapçığı yok
-      else { alt.textContent = "Sınıfına dokun, dersini seç."; if (S.indexOf(n) >= 0) while (S[sira[0]] !== n) sira.push(sira.shift()); }
-    } renk(); if (band) new MutationObserver(renk).observe(band, { attributes: true, attributeFilter: ["data-sinif"] });
-    d.body.insertBefore(k, d.body.firstChild);
+    // Seçim yoksa en üstte, bütün sınıflarla. 5–7 ve 9–11 seçilince araçların altında, yalnız o sınıfın kitapçığı. LGS ve YKS'nin kitapçığı yok: afiş de yok (2026-12-24, kullanıcı şikâyeti + 3 hakem).
+    // Ana sayfa sınıfı her değiştirişinde çağırır (index.html "uygula")
+    window.TAI_AFIS = function (n) {
+      var y = d.querySelector(".secim"); kendi = S.indexOf(n) >= 0 ? n : ""; k.hidden = !!n && (!kendi || !y); k.classList.toggle("a-kendi", !!kendi);
+      sn.hidden = alt.hidden = !!kendi; aci.hidden = !kendi; h.textContent = (kendi ? kendi + ". sınıf " : "") + BAS;
+      if (kendi) { aci.href = "/oyss.html?yazili=2#" + kendi; while (S[sira[0]] !== kendi) sira.push(sira.shift()); y = d.querySelector(".hf") || y; if (y && y.nextElementSibling !== k) y.after(k); }
+      else if (d.body.firstChild !== k) d.body.insertBefore(k, d.body.firstChild);
+      diz();
+    };
+    TAI_AFIS(window.TAI_SINIF || "");
     // Windows'ta animasyonu kapalı bilgisayarda da döner (kullanıcının bilgisayarı böyle; "geçiş sert" demişti); iki turdan sonra durur
     K.forEach(function (c, i) { c.style.transform = "translate(190%,30%) rotate(50deg)"; c.style.zIndex = 10 - i; }); k.offsetWidth;
     K.slice().reverse().forEach(function (c, j) { c.style.transitionDelay = j * 90 + "ms"; }); setTimeout(diz, 250); setTimeout(function () { K.forEach(function (c) { c.style.transitionDelay = ""; }); }, 1600);
