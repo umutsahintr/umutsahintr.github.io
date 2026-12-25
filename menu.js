@@ -147,8 +147,7 @@
     NV + "{--tb-y:var(--yuzey,#fff);--tb-i:var(--yazi,#0B1F44);--tb-c:var(--cizgi,#DCE3EE);--tb-k:transparent;--tb-v:#0B1F44;--tb-vy:#fff;" +
     "position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;gap:8px;height:60px;padding:0 12px;margin:0;box-sizing:border-box;background:var(--tb-y);color:var(--tb-i);border-bottom:1px solid var(--tb-c);font:600 16px/1.2 " + YZ + "}" +
     "html[data-tema=koyu] " + NV + "{--tb-v:#F1F4FA;--tb-vy:#0B1F44}" +
-    // LGS seçiliyken bant turuncu, sınıf düğmesi lacivert (PC bandıyla aynı kural); koyu modda da
-    "html " + NV + "[data-sinif='8']{--tb-y:#FF7A00;--tb-i:#0B1F44;--tb-c:#fff;--tb-k:#fff;--tb-v:#0B1F44;--tb-vy:#fff;border-bottom-color:#FF7A00}" + NV + "[data-sinif='8'] .umut-logo img{content:url(/gorsel/logo-lgs.png)}" +
+    // 2026-12-25 (kullanıcı): bant her sınıfta beyaz; LGS'de turuncu olması kaldırıldı
     NV + " .umut-logo{flex:none;margin-right:auto;display:flex;align-items:center;min-height:44px}" + NV + " .umut-logo img{display:block;height:29px;width:auto}" +
     NV + " .tb-d{flex:none;min-height:44px;padding:0 13px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--tb-c);border-radius:12px;background:var(--tb-k);color:var(--tb-i);font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}" +
     NV + " .tb-s::after{content:'';width:7px;height:7px;margin-top:-4px;border:solid;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}" +
@@ -158,9 +157,8 @@
     "#umut-hesap{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;border:1px solid var(--tb-c);border-radius:999px;background:var(--tb-k);color:var(--tb-i);font:600 16px/1.3 " + YZ + ";white-space:nowrap;cursor:pointer}" +
     "#umut-hesap .u-simge{width:21px;height:21px;flex:none}#umut-hesap .u-harf{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#FF7A00;color:#0B1F44;font-weight:800;font-size:16px}#umut-hesap .u-yazi,.u-kisa{display:none}" +
     NV + " #umut-hesap{font-weight:700;height:44px;min-width:44px;padding:0 13px 0 10px}" + NV + " #umut-hesap:not(.girildi) .u-kisa{display:inline}" + NV + ".tb-dar #umut-hesap,"+ NV + " #umut-hesap.girildi{width:44px;padding:0}" + NV + ".tb-dar #umut-hesap .u-kisa{display:none!important}" +
-    NV + "[data-sinif='8'] #umut-hesap .u-harf{background:#0B1F44;color:#fff}" +
     "#tai-tema{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--cizgi2,#B9C4D6);background:transparent;color:var(--yazi,#0B1F44);display:inline-grid;place-items:center;cursor:pointer;padding:0}#tai-tema:hover{background:var(--yuzey2,#E9EEF6)}#tai-tema svg{width:19px;height:19px}#tai-tema .t-gunes{display:none}html[data-tema=koyu] #tai-tema .t-gunes{display:block}html[data-tema=koyu] #tai-tema .t-ay{display:none}" +
-    NV + " a:focus-visible," + NV + " button:focus-visible{outline:2.5px solid #0B1F44;outline-offset:2px}html[data-tema=koyu] " + NV + ":not([data-sinif='8']) :focus-visible{outline-color:#F1F4FA}" +
+    NV + " a:focus-visible," + NV + " button:focus-visible{outline:2.5px solid #0B1F44;outline-offset:2px}html[data-tema=koyu] " + NV + " :focus-visible{outline-color:#F1F4FA}" +
     // telefonda bant sabit değil: kaydırınca yukarı gider (sayfaların kendi sabit satırlarına yer kalır); tablette sabit
     "@media(max-width:700px){" + NV + "{position:absolute}html{scroll-padding-top:0}}" +
     "@media(max-width:359px){" + NV + "{gap:5px;padding:0 8px}" + NV + " .umut-logo img{height:23px}" + NV + " .tb-d{padding:0 9px;gap:6px}}" +
@@ -186,12 +184,6 @@
     NV + " .tb-s[hidden]{display:none!important}" + NV + " .tb-eve{display:inline-flex;align-items:center;gap:7px}" + NV + " .tb-eve::after{display:none!important}@media print{" + NV + ",#ust-bant,dialog.tb-p{display:none!important}html{padding-top:0!important}}";
   if (yol === "/lgs-puan.html") css += "@media(min-width:701px){.sonuc{top:calc(var(--umut-nav-h,0px) + var(--tai-bas-h,0px) + 12px)!important}}";
   // 2026-12-23: PC üst bandı (yapısı aşağıda, #ust-bant)
-  var LG = "#ust-bant[data-sinif='8']", lgs = "@media " + GENIS + "{html " + LG + "{--ub-y:#FF7A00;--ub-z:#FFE6D0;--ub-i:#0B1F44;--ub-i2:#0B1F44;--ub-c:#F2A25C;--ub-v:#0B1F44;--ub-h:#FFD3A8;--ub-hy:#0B1F44}" +
-    "html " + LG + " .ub-ust .ub-d[aria-pressed=true]{color:#fff}html " + LG + " .ub-logo img{content:url(/gorsel/logo-lgs.png)}" +
-    "html " + LG + " #umut-hesap .u-harf,html " + LG + " #umut-kutu .u-sayi{background:#0B1F44;color:#fff}html " + LG + " .ub-sag>a:hover{background:#FF9A3D}" +
-    "html " + LG + " .ub-ust .ub-d:not([aria-pressed=true]){background:#fff;border-color:#fff;color:#0B1F44}html " + LG + " .ub-ust .ub-d:hover{border-color:#0B1F44}" +
-    "html[data-tema=koyu] " + LG + " .ub-alt{--ub-z:#0C1A36;--ub-c:#2C416B;--ub-i:#F1F4FA;--ub-i2:#B9C4D8;--ub-v:#FF7A00}" +
-    "}";
   css += "#ust-bant{display:none}@media " + GENIS + "{#umut-modul-nav{display:none!important}html[data-tema=koyu]{--zemin:#0F2140!important;--bg:#0F2140!important}" +
     "#ust-bant{--ub-y:#fff;--ub-z:#EDF1F8;--ub-i:#0B1F44;--ub-i2:#43516B;--ub-c:#D5DCE8;--ub-v:#FF7A00;display:block;position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--ub-y);color:var(--ub-i);border-bottom:1px solid var(--ub-c);transition:background-color .4s ease,border-color .4s ease;font:500 16px/1.3 'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;text-align:left}" +
     "html[data-tema=koyu] #ust-bant{--ub-y:#081226;--ub-z:#0C1A36;--ub-i:#F1F4FA;--ub-i2:#B9C4D8;--ub-c:#2C416B;--ub-h:#FF8A1F;--ub-hy:#0B1F44}" +
@@ -210,7 +202,7 @@
     "#ust-bant .ub-ic a{display:flex;align-items:center;height:46px;padding:0 11px;border-bottom:3px solid transparent;border-top:3px solid transparent;color:var(--ub-i2);font-weight:500;text-decoration:none}#ust-bant .ub-ic a:hover{color:var(--ub-i);border-bottom-color:var(--ub-c)}#ust-bant .ub-ic a[aria-current]{color:var(--ub-i);font-weight:700;border-bottom-color:var(--ub-v)}" +
     "#ust-bant a:focus-visible,#ust-bant button:focus-visible{outline:2.5px solid var(--ub-v);outline-offset:-2px}}" +
     "@media(min-width:1280px) and (max-width:1359px){#ust-bant .ub-ust{gap:12px}#ust-bant .ub-sag>a{padding:0 7px}}@media(min-width:1100px) and (max-width:1279px){#ust-bant .ub-ust{gap:8px;padding:0 14px}#ust-bant .ub-ic{gap:2px;padding:0 7px}#ust-bant .ub-ic a{padding:0 7px}#ust-bant .ub-sinif{gap:4px}#ust-bant .ub-sinif>.ub-d{padding:0 9px}#ust-bant .ub-sag{gap:2px}#ust-bant .ub-sag>a{padding:0 5px}" +
-    "#ust-bant #umut-hesap:not(.girildi) .u-yazi{display:none}#ust-bant #umut-hesap:not(.girildi) .u-kisa{display:inline}#ust-bant #umut-hesap{padding:0 12px}#ust-bant #umut-hesap .u-harf{display:none}}" + lgs;
+    "#ust-bant #umut-hesap:not(.girildi) .u-yazi{display:none}#ust-bant #umut-hesap:not(.girildi) .u-kisa{display:inline}#ust-bant #umut-hesap{padding:0 12px}#ust-bant #umut-hesap .u-harf{display:none}}";
   var stil = document.createElement("style");
   stil.id = "umut-modul-nav-stil";
   stil.textContent = css;
@@ -249,7 +241,7 @@
     var ayar = function () {
       var tb = document.querySelector(".tai-bas"); if (!tb) return; // bazı sayfalar başlığı sonradan kurar: her seferinde aranır
       if (!tb.dataset.sf) { tb.dataset.sf = "1"; var bg = getComputedStyle(tb).backgroundColor; if (bg === "transparent" || bg === "rgba(0, 0, 0, 0)") tb.classList.add("seffaf"); }
-      if (!gm.matches) { tb.classList.remove("dar"); html.style.setProperty("--tai-bas-h", "0px"); return; }
+      if (!gm.matches || tb.hasAttribute("data-kayar")) { tb.classList.remove("dar"); html.style.setProperty("--tai-bas-h", "0px"); return; }
       var y = window.scrollY; if (y > 120) tb.classList.add("dar"); else if (y < 40) tb.classList.remove("dar");
       html.style.setProperty("--tai-bas-h", (tb.classList.contains("dar") ? tb.offsetHeight : 0) + "px");
     };
