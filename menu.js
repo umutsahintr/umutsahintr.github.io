@@ -539,7 +539,7 @@
 /* TaiFA duyuru afişi (2026-12-24). Yalnız ana sayfa, üst bandın altında. Okutmaz, gösterir: gerçek kitapçık kapakları deste gibi döner, sınıf düğmesi doğrudan o sınıfın kitapçıklarını açar. */
 (function () {
   "use strict";
-  var d = document, S = ["5", "6", "7", "9", "10", "11"], KAYIT = "taifaAfisKapali", AD = "kitapcik2", G = "(min-width:1100px)";
+  var d = document, S = ["5", "6", "7", "8", "9", "10", "11"], KAYIT = "taifaAfisKapali", AD = "kitapcik3", G = "(min-width:1100px)";
   if (!/^\/(index\.html)?$/.test(location.pathname)) return;
   try { if ((localStorage.getItem(KAYIT) || "").split(",").indexOf(AD) >= 0) return; } catch (e) {}
   if (Date.now() >= new Date(2027, 0, 13).getTime()) return; // son yazılı 12 Ocak 2027; yeni duyuruda bu tarih de değişir
@@ -551,8 +551,8 @@
     "#afis.a-kendi{margin-top:26px;border-radius:24px}#afis.a-kendi h2{max-width:calc(100% - 34px);font-size:clamp(28px,8.6vw,36px)}#afis.a-kendi .a-des{top:auto;bottom:-22px;right:14px}#afis.a-kendi .a-ac{padding:0 18px;font-size:20px}#afis .a-ac{position:relative;z-index:3;display:inline-grid;place-items:center;min-height:60px;margin-top:20px;padding:0 24px;border-radius:16px;background:var(--k);color:var(--ky);font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;transition:transform .12s}#afis .a-ac:active{transform:scale(.97)}#afis .a-ac:focus-visible{outline:3px solid var(--y);outline-offset:3px}" +
     "#afis .a-ic{position:relative;max-width:1180px;margin:0 auto;padding:22px 16px 20px}" +
     "#afis h2{position:relative;z-index:3;margin:0;max-width:62vw;font:800 clamp(28px,9.1vw,40px)/1 'Bricolage Grotesque','Onest',sans-serif;letter-spacing:-.035em;color:var(--y)}" +
-    "#afis .a-sin{position:relative;z-index:3;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:20px}" +
-    "#afis .a-sin a{display:grid;place-items:center;height:58px;border-radius:15px;background:var(--k);color:var(--ky);font-weight:800;font-size:27px;letter-spacing:-.02em;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .16s,background-color .25s,color .25s}" +
+    "#afis .a-sin{position:relative;z-index:3;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:20px}" +
+    "#afis .a-sin a{display:grid;place-items:center;height:58px;border-radius:15px;background:var(--k);color:var(--ky);font-weight:800;font-size:26px;letter-spacing:-.02em;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .16s,background-color .25s,color .25s}" +
     "#afis .a-sin a.on{background:#fff;color:#0B1F44;transform:translateY(-5px)}#afis .a-sin a:active{transform:scale(.94)}" +
     "#afis .a-sin a:focus-visible,#afis button:focus-visible{outline:3px solid var(--y);outline-offset:3px}" +
     "#afis p{position:relative;z-index:3;margin:12px 0 0;font:600 20px/1.3 'Onest',system-ui,sans-serif;color:var(--y)}" +
@@ -589,10 +589,10 @@
       if (dur || kendi || k.hidden || d.hidden) return; var e = K[sira[0]]; e.style.transform = matchMedia(G).matches ? "translate(4%,120%) rotate(-10deg)" : "translate(170%,-6%) rotate(22deg)"; // öndeki kapak çekilir, PC'de aşağı, telefonda sağa çıkıp destenin arkasına gider
       setTimeout(function () { if (!kendi) sira.push(sira.shift()); diz(); }, 330); if (++tur >= S.length * 2) clearInterval(saat);
     }
-    // Seçim yoksa en üstte, bütün sınıflarla. 5–7 ve 9–11 seçilince araçların altında, yalnız o sınıfın kitapçığı. LGS ve YKS'nin kitapçığı yok: afiş de yok (2026-12-24, kullanıcı şikâyeti + 3 hakem).
+    // Seçim yoksa en üstte, bütün sınıflarla. 5–7 ve 9–11 seçilince araçların altında, yalnız o sınıfın kitapçığı. LGS, MSÜ ve YKS ekranında afiş yok (2026-12-24, kullanıcı şikâyeti + 3 hakem); 8. sınıfın kitapçığına üstteki 8 düğmesinden gidilir (2026-12-25).
     // Ana sayfa sınıfı her değiştirişinde çağırır (index.html "uygula")
     window.TAI_AFIS = function (n) {
-      var y = d.querySelector(".secim"); kendi = S.indexOf(n) >= 0 ? n : ""; k.hidden = !!n && (!kendi || !y); k.classList.toggle("a-kendi", !!kendi);
+      var y = d.querySelector(".secim"); kendi = n !== "8" && S.indexOf(n) >= 0 ? n : ""; k.hidden = !!n && (!kendi || !y); k.classList.toggle("a-kendi", !!kendi);
       sn.hidden = alt.hidden = !!kendi; aci.hidden = !kendi; h.textContent = (kendi ? kendi + ". sınıf " : "") + BAS;
       if (kendi) { aci.href = "/oyss.html?yazili=2#" + kendi; while (S[sira[0]] !== kendi) sira.push(sira.shift()); y = d.querySelector(".hf") || y; if (y && y.nextElementSibling !== k) y.after(k); }
       else if (d.body.firstChild !== k) d.body.insertBefore(k, d.body.firstChild);
