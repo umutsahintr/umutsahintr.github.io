@@ -631,6 +631,66 @@ html[data-tema=koyu] .mtb td.cok{color:#0B1F44}
 @media(max-width:700px){html:not([data-sinif]) .giris h1{font-size:clamp(23px,7.4vw,29px)}html:not([data-sinif]) .giris img{width:92px;height:auto}html:not([data-sinif]) .giris-tai{justify-self:end}}
 @media(max-width:1099px){.ilk h2{font:800 20px/1.25 var(--bas);letter-spacing:-.02em;margin-top:22px}}
 </style>
+<style>
+/* 2026-12-25 (kullanıcı): sınav ekranında her bilgi kendi kutusunda, köşeler hafif oval; MSÜ ve YKS aynı düzen */
+.mic .kt{background:var(--yuzey);border:1.5px solid var(--cizgi2);border-radius:20px;padding:24px 26px 26px;margin:0 0 18px;min-width:0}
+html .mic .kt>h3:first-child,html .mic .mtyt>h3{margin:0 0 16px}
+.mic .miki{gap:18px;margin:0 0 18px;align-items:stretch}.mic .miki>.kt{margin:0}
+.mic .mtyt{margin:0 0 18px;border-radius:20px;padding:24px 26px}.mic .miki>.mtyt{margin:0}
+html .mic>.dip{margin:4px 4px 0}
+.mic .mfark>div{border-radius:14px}.miki>.mtyt .mfark>div{grid-template-columns:1fr}
+.kt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.kt2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.kt2.tekil{grid-template-columns:minmax(0,1fr)}
+.ktc{background:var(--zemin);border-radius:16px;padding:18px 18px 14px;min-width:0}
+.ktc h4{margin:0 0 10px;font:800 24px/1.15 var(--bas);letter-spacing:-.02em}
+.ktc .mdl dt{font-size:18px}.ktc .mtb{margin-top:0}
+.adim.alti{grid-template-columns:repeat(3,1fr)}
+.pt{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.pt button{min-height:48px;padding:8px 20px;border:1.5px solid var(--cizgi2);border-radius:14px;background:var(--yuzey);color:var(--yazi);font:700 18px/1.2 var(--bas);cursor:pointer}
+.pt button[aria-pressed=true]{background:#FF7A00;border-color:#FF7A00;color:#0B1F44}.pt button:focus-visible{outline:2.5px solid var(--yazi);outline-offset:2px}
+.bsl{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 0!important;padding:14px 18px;border-radius:14px;background:var(--yuzey2);font-weight:700}.bsl b{font:800 28px/1 var(--bas)}
+@media(min-width:1100px){.secim .sinav.genis .mic{background:var(--zemin);border-top:1.5px solid var(--cizgi);padding:22px 22px 26px!important}html .secim #yks .ic{width:auto;padding:0 0 6px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1099px){.kt3{grid-template-columns:minmax(0,1fr)}html[data-sinif] .mic{padding:0 0 10px}html[data-sinif] #yks .kt-a{all:unset;display:block;margin-bottom:22px}html[data-sinif] #yks .kt-a>h3{display:none}}
+@media(max-width:767px){.mic .kt,.mic .mtyt{padding:18px 16px;margin-bottom:14px}.mic .miki{gap:14px;margin-bottom:14px}.kt2{grid-template-columns:minmax(0,1fr)}.ktc{padding:15px 13px 10px}.adim.alti{grid-template-columns:1fr 1fr}.pt button{padding:8px 15px;font-size:17px}}
+.mic .miki>*{grid-row:auto!important;display:block!important}
+.alan{margin-top:18px}.alan dl{margin:12px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.alan dl>div{padding:14px 18px;border-radius:14px;background:var(--yuzey2)}.alan dt{font:700 20px/1.3 var(--bas)}.alan dd{margin:2px 0 0;font-size:17px;line-height:1.4}
+@media(max-width:1099px){.alan dl{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media(max-width:767px){.adim.alti li:last-child{grid-column:1/-1}}
+/* Ek 1 (tasarım incelemesi): kutu sınırı belirgin, iç kutular tek dilde, boş alan yok */
+html .mic .kt{border:2px solid #8C9DBA}html[data-tema=koyu] .mic .kt{border-color:#6A8AC2}
+html .mic .ktc,html .mic .alan dl>div,html .mic .bsl,html .mic .adim li,html .mic .mfark>div{border-radius:14px}
+html .mic .ktc,html .mic .alan dl>div,html .mic .adim li:not(.simdi){background:var(--zemin);border:1px solid var(--cizgi)}
+html .mic .kt .dip{margin-top:14px}html .mic .mfark:last-child{margin-bottom:0}
+html .mic>.mdon:first-child{margin-bottom:14px}
+.ktc .mtb thead th:nth-child(3){width:27%}
+/* sıra tablosu iki sütun, "Puanın nereden geliyor?" tam genişlik */
+#yks .miki{grid-template-columns:minmax(0,1fr)}
+@media(min-width:768px){
+  .kt3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kt3>.ktc:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:0 32px;align-items:center}
+  .kt3>.ktc:nth-child(3) h4{margin:0 0 6px}.kt3>.ktc:nth-child(3) .mdl{grid-column:2;grid-row:1/3}.kt3>.ktc:nth-child(3) .mdl>div{border-top:0;padding:0}
+  html .mic .kt3>.ktc:nth-child(3) .dip{grid-column:2;margin-top:4px}
+  .kt2{align-items:stretch}.kt2:has(>.ktc:last-child tbody tr:only-child){grid-template-columns:minmax(0,1fr)}
+  #yks .mta{display:block;margin-top:12px}#yks .mta thead{display:none}
+  #yks .mta tbody{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  #yks .mta tr{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--cizgi);padding:11px 0}
+  #yks .mta tr>*{border:0;padding:0;width:auto}#yks .mta td{font-weight:700;white-space:nowrap}
+  #yks .mta tr:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(min-width:1100px){
+  html:not([data-tema=koyu]) .araclar .mic{background:#E1E8F3!important}
+
+  #yks .mfark{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:768px) and (max-width:1099px){.mic .miki{grid-template-columns:minmax(0,1fr)}.kt2{grid-template-columns:minmax(0,1fr)}#yks .mfark{grid-template-columns:minmax(0,1fr)}#yks .mfark>div{grid-template-columns:210px 1fr}}
+@media(max-width:374px){.ktc{padding-inline:10px}.ktc .mtb:not(.mta) thead td{width:84px}.ktc .mtb thead th:nth-child(3){width:30%}}
+@media(min-width:768px){.kt2 .mtb:not(.mta) thead td{width:150px}.ktc .mtb thead th:nth-child(3){width:22%}
+  .kt3>.ktc:nth-child(3){grid-template-rows:auto auto}.kt3>.ktc:nth-child(3) .mdl{grid-row:1/3;align-self:center}html .mic .kt3>.ktc:nth-child(3) .dip{margin-top:0;grid-row:3}}
+@media(min-width:768px) and (max-width:1099px){html .mic .adim.alti li:first-child{grid-column:auto}}
+@media(min-width:1100px){html .secim .sinav.genis .mic{width:calc(var(--tw) + 3px)}
+  .kt2:not(.tekil)>.ktc{display:flex;flex-direction:column}.kt2:not(.tekil)>.ktc .mtb{flex:1}.kt2 .mtb thead tr{height:1px}}
+.ktc .mtb tbody th{padding-right:0}
+@media(max-width:374px){.ktc .mtb tbody th{letter-spacing:-.035em}}
+</style>
 </head>
 <body>
 <script src="/menu.js"></script>
@@ -686,31 +746,31 @@ html[data-tema=koyu] .mtb td.cok{color:#0B1F44}
     </button>
     <div class="araclar" id="msu-ic"><div>
 <div class="mic"><button type="button" class="mdon">Sınavlara ve sınıflara dön</button>
-    <h3>Ne zaman, ne yapılacak?</h3>
+    <section class="kt"><h3>Ne zaman, ne yapılacak?</h3>
     <ol class="adim">
       <li data-a="2027-01-13" data-z="2027-02-10">Başvuru<b>13&nbsp;Ocak – 10&nbsp;Şubat</b><span></span></li>
       <li data-a="2027-02-16" data-z="2027-02-16">Geç başvuru<b>16 Şubat</b><span></span></li>
       <li data-a="2027-03-20" data-z="2027-03-20">Sınav<b>20 Mart</b>Cumartesi</li>
       <li data-a="2027-04-15" data-z="2027-04-15">Sonuç<b>15 Nisan</b><span></span></li>
       <li>Sonuçtan sonra<b>Spor sınavı ve mülakat</b>Seçimin ikinci aşaması</li>
-    </ol>
-    <div class="miki"><div>
+    </ol></section>
+    <div class="miki"><div class="kt">
       <h3>2026 sınavında ne vardı?</h3>
       <div class="mtop"><span class="brm s y"><b>120</b> soru</span>165 dakika</div>
       <dl class="mdl"><div><dt>Türkçe</dt><dd><span class="brm s"><b>40</b> soru</span></dd></div><div><dt>Matematik</dt><dd><span class="brm s"><b>40</b> soru</span></dd></div>
-      <div><dt>Sosyal Bilimler</dt><dd><span class="brm s"><b>20</b> soru</span></dd><dd class="alt">Tarih, Coğrafya, Felsefe ve Din Kültürü: her biri 5 soru</dd></div>
+      <div><dt>Sosyal Bilimler</dt><dd><span class="brm s"><b>20</b> soru</span></dd><dd class="alt">Tarih, Coğrafya, Felsefe, Din Kültürü: 5’er&nbsp;soru</dd></div>
       <div><dt>Fen Bilimleri</dt><dd><span class="brm s"><b>20</b> soru</span></dd><dd class="alt">Fizik 7 soru, Kimya 7&nbsp;soru, Biyoloji 6&nbsp;soru</dd></div></dl>
-    </div><div>
-      <h3>Puanda hangi ders ne kadar etkili?</h3>
+    </div><div class="kt">
+      <h3>Hangi ders ne kadar etkili?</h3>
       <p>Dört puan türü var. Derslerin payı her birinde farklı.</p>
       <table class="mtb"><thead><tr><td></td><th>Sayısal</th><th>Eşit Ağırlık</th><th>Sözel</th><th>Genel</th></tr></thead><tbody>
       <tr><th>Türkçe</th><td>%25</td><td class="cok">%35</td><td class="cok">%35</td><td class="cok">%33</td></tr><tr><th>Matematik</th><td class="cok">%35</td><td class="cok">%35</td><td>%20</td><td class="cok">%33</td></tr>
       <tr><th>Fen</th><td>%30</td><td>%10</td><td>%10</td><td>%17</td></tr><tr><th>Sosyal</th><td>%10</td><td>%20</td><td class="cok">%35</td><td>%17</td></tr></tbody></table>
     </div></div>
-    <div class="miki mpu"><div><h3>Bir soru kaç puan kazandırır?</h3><p>Doğru yaptığın bir sorunun getirdiği yaklaşık puan. 4&nbsp;yanlış, 1&nbsp;doğruyu götürür.</p>
+    <div class="miki mpu"><div class="kt"><h3>2026 MSÜ’de bir soru kaç puan kazandırdı?</h3><p>Doğru yaptığın bir sorunun getirdiği yaklaşık puan. 4&nbsp;yanlış, 1&nbsp;doğruyu götürür.</p>
       <table class="mtb"><thead><tr><td></td><th>Sayısal</th><th>Eşit Ağırlık</th><th>Sözel</th><th>Genel</th></tr></thead><tbody><tr><th>Türkçe</th><td>2,9</td><td>3,7</td><td>3,5</td><td class="cok">3,6</td></tr><tr><th>Matematik</th><td>3,1</td><td>2,8</td><td>1,5</td><td>2,7</td></tr><tr><th>Fen</th><td class="cok">4,3</td><td>1,3</td><td>1,2</td><td>2,3</td></tr><tr><th>Sosyal</th><td>2,2</td><td class="cok">4,1</td><td class="cok">6,7</td><td>3,5</td></tr><tr class="bas"><th>Başlangıç puanı</th><td>138</td><td>138</td><td>146</td><td>137</td></tr></tbody></table>
       <p class="dip">Başlangıç puanı, bütün netlerin sıfıra yakınken alacağın yaklaşık puandır. Yanlışların çoksa altına düşer. Puan 100 ile 500 arasındadır. Türkçe ya da Matematikten en az 0,5 net yapmazsan puanın hesaplanmaz.</p></div>
-      <div><h3>2026’da çağrılmak için kaç puan gerekti?</h3><p>Spor sınavı ve mülakata çağrılanların en düşük puanı.</p>
+      <div class="kt"><h3>2026’da çağrılmak için kaç puan gerekti?</h3><p>Spor sınavı ve mülakata çağrılanların en düşük puanı.</p>
       <table class="mtb mta"><thead><tr><td></td><th>Erkek</th><th>Kadın</th></tr></thead><tbody><tr><th>Hava Harp Okulu<small>Sayısal puanı</small></th><td>343,6</td><td>332,2</td></tr><tr><th>Kara, Deniz ve Sahil Güvenlik<small>Sayısal puanı</small></th><td>291,3</td><td>334,1</td></tr><tr><th>Kara Harp Okulu<small>Eşit Ağırlık puanı</small></th><td>285,7</td><td>343,5</td></tr><tr><th>Kara Harp Okulu<small>Sözel puanı</small></th><td>315,6</td><td class="yk">alınmadı</td></tr><tr><th>Astsubay MYO<small>Genel puanı</small></th><td>253,9</td><td>319,1</td></tr></tbody></table>
       <p class="dip">Bando MYO’da müzik lisesi çıkışlılar ve ilk tercihi bando olan erkekler için bu puan daha düşüktü.</p></div></div>
     <div class="mtyt"><h3>Dersler TYT ile aynı, tarih soruları farklı</h3>
@@ -719,12 +779,12 @@ html[data-tema=koyu] .mtb td.cok{color:#0B1F44}
         <div><dt>TYT’de tarih</dt><dd>2018–2026’da çıkan 45 sorunun yaklaşık 30’unun cevabı verilen metindeydi.</dd></div>
       </dl>
       <p>Ders ve soru sayıları iki sınavda da aynı.<span class="fark"></span></p></div>
-    <h3>MSÜ’ye çalışırken kullanabileceğin araçlar</h3>
+    <section class="kt"><h3>MSÜ’ye çalışırken kullanabileceğin araçlar</h3>
     <div class="ic">
       <a class="satir r-karne" href="karnemi-analiz-et.html?sinav=yks"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 17l2-3 2 1.5 3-4"/></svg></span><b>Karnemi Analiz Et</b><span class="ac">TYT deneme karneni yükle; hangi konularda eksiğin olduğunu gör.</span></a>
       <a class="satir r-konu" href="yks-konu-dagilimi.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg></span><b>Konu Dağılımı</b><span class="ac">TYT’de her konudan kaç soru çıktı.</span></a>
       <a class="satir r-kaynak" href="ucretsiz-kaynaklar.html#12"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></svg></span><b>Ücretsiz MEB Kaynakları</b><span class="ac">TYT derslerinin konu özetleri, testleri ve denemeleri.</span></a>
-    </div>
+    </div></section>
     <p class="dip">Bilgiler 2026 sınavına aittir; 2027 kılavuzu henüz çıkmadı. Bir sorunun puanı her yıl biraz değişir. MSÜ sorularının yalnız %10’u yayımlandığı için konu dağılımı yok.</p>
     <button type="button" class="mdon">Sınavlara ve sınıflara dön</button>
   </div>
@@ -732,29 +792,36 @@ html[data-tema=koyu] .mtb td.cok{color:#0B1F44}
   </div>
   <div class="sinav" id="yks">
     <button type="button" aria-expanded="false" aria-controls="yks-araclar">
-      <h2>YKS<span class="arc"> araçların</span></h2>
+      <h2>YKS</h2>
       <span class="ne"><b>12. sınıf ve mezun.</b> Karnemi Analiz Et, Konu Dağılımı, Puan ve Sıra, Tercih Robotu, Ücretsiz MEB Kaynakları</span>
       <span class="ac-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       <span class="as-k" data-as="YKS"><span class="as-ad">YKS'ye kalan</span><span class="as-s"><span><b data-n="d">–</b><small>gün</small></span><span><b data-n="s">–</b><small>sa</small></span><span><b data-n="dk">–</b><small>dk</small></span><span><b data-n="sn">–</b><small>sn</small></span></span></span>
     </button>
-    <div class="araclar" id="yks-araclar"><div><div class="ic">
+    <div class="araclar" id="yks-araclar"><div><div class="mic">
+    <section class="kt kt-a"><h3>YKS’ye çalışırken kullanabileceğin araçlar</h3>
+    <div class="ic">
       <a class="karne r-karne" href="karnemi-analiz-et.html?sinav=yks"><img src="gorsel/tai-analiz.png" alt="" loading="lazy"><span><b>Karnemi Analiz Et</b><span class="ac">Deneme karneni yükle; eksik konuların, öncelikli konuların ve haftalık çalışma planın çıksın.</span><span class="ac kisa">Eksiklerin ve haftalık planın</span><span class="dugme">Karneni yükle</span></span></a>
       <a class="satir r-konu" href="yks-konu-dagilimi.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg></span><b>Konu Dağılımı</b><span class="ac">TYT ve AYT: 2018–2026 YKS’de her konudan yıl yıl kaç soru çıktı.</span></a>
       <a class="satir r-puan" href="yks-puan.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V11M10 19V5M16 19v-6M21 19H3"/></svg></span><b>Puan ve Sıra</b><span class="ac">Doğru, yanlış ve diploma notunu gir; puanını, sıranı ve yerleşebileceğin programları gör.</span></a>
       <a class="satir r-tercih" href="yks-tercih.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.6-2M4 12l1 1 1.6-2M4 18l1 1 1.6-2"/></svg></span><b>Tercih Robotu</b><span class="ac">Sırana uygun programları bul, 24 tercihlik listeni kur, sırala ve yazdır.</span></a>
       <a class="satir dar-ek r-yazili" href="oyss.html?yazili=2#12"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span><b>Yazılı Senaryoları</b><span class="ac">12. sınıf ortak yazılı sınavları için senaryolar.</span></a>
       <a class="satir r-kaynak" href="ucretsiz-kaynaklar.html#12"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></svg></span><b>Ücretsiz MEB Kaynakları</b><span class="ac">YKS konularına göre konu özetleri, testler, soru bankaları, denemeler.</span></a>
-    </div></div></div>
-  </div>
-  <div class="sinav" id="ara"><div class="araclar"><div><div class="ic">
-      <a class="karne r-karne" data-b="karnemi-analiz-et.html?sinif="><img src="gorsel/tai-analiz.png" alt="" loading="lazy"><span><b>Karnemi Analiz Et</b><span class="ac">Deneme karneni yükle; eksik konuların, öncelikli konuların ve haftalık çalışma planın çıksın.</span><span class="ac kisa">Eksiklerin ve haftalık planın</span><span class="dugme">Karneni yükle</span></span></a>
-      <a class="satir r-yazili" data-b="oyss.html#"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span><b>Yazılı Senaryoları</b><span class="ac"><i></i>. sınıf ortak yazılı sınavları için senaryolar.</span></a>
-      <a class="satir r-plan" data-b="yillik-plan.html#"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8M8 15h3"/></svg></span><b>MEB Yıllık Planları</b><span class="ac">Hangi konu hangi hafta işleniyor, bu hafta ne var.</span></a>
-      <a class="satir r-kaynak" data-b="ucretsiz-kaynaklar.html#"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></svg></span><b>Ücretsiz MEB Kaynakları</b><span class="ac"><i></i>. sınıf için MEB’in ücretsiz kaynakları.</span></a>
-  </div></div></div></div>
-</section>
-<section class="hf" aria-label="Bu hafta okulda" hidden><div class="hf-ust"><h2>Bu hafta okulda</h2><a href="yillik-plan.html">Bütün dersler</a></div><dl></dl><p>MEB planına göre. Okulun geride ya da ileride olabilir.</p></section>
-<script>(function(){
+    </div></section>
+    <section class="kt"><h3>Ne zaman, ne yapılacak?</h3>
+    <ol class="adim alti">
+      <li data-a="2027-02-04" data-z="2027-03-02">Başvuru<b>4&nbsp;Şubat – 2&nbsp;Mart</b><span></span></li>
+      <li data-a="2027-03-16" data-z="2027-03-18">Geç başvuru<b>16 – 18&nbsp;Mart</b><span></span></li>
+      <li data-a="2027-06-19" data-z="2027-06-19">TYT<b>19 Haziran</b>Cumartesi</li>
+      <li data-a="2027-06-20" data-z="2027-06-20">AYT ve YDT<b>20 Haziran</b>Pazar</li>
+      <li data-a="2027-07-21" data-z="2027-07-21">Sonuç<b>21 Temmuz</b><span></span></li>
+      <li>Sonuçtan sonra<b>Tercih</b>Günleri henüz açıklanmadı</li>
+    </ol></section>
+    <section class="kt"><h3>2026 sınavında ne vardı?</h3><div class="kt3"><div class="ktc"><h4>TYT</h4><div class="mtop"><span class="brm s y"><b>120</b> soru</span>165 dakika</div><dl class="mdl"><div><dt>Türkçe</dt><dd><span class="brm s"><b>40</b> soru</span></dd></div><div><dt>Matematik</dt><dd><span class="brm s"><b>40</b> soru</span></dd></div><div><dt>Sosyal Bilimler</dt><dd><span class="brm s"><b>20</b> soru</span></dd><dd class="alt">Tarih, Coğrafya, Felsefe, Din Kültürü: 5’er&nbsp;soru</dd></div><div><dt>Fen Bilimleri</dt><dd><span class="brm s"><b>20</b> soru</span></dd><dd class="alt">Fizik 7, Kimya 7, Biyoloji 6 soru</dd></div></dl></div><div class="ktc"><h4>AYT</h4><div class="mtop"><span class="brm s y"><b>160</b> soru</span>180 dakika</div><dl class="mdl"><div><dt>Matematik</dt><dd><span class="brm s"><b>40</b> soru</span></dd></div><div><dt>Fen Bilimleri</dt><dd><span class="brm s"><b>40</b> soru</span></dd><dd class="alt">Fizik 14, Kimya 13, Biyoloji 13 soru</dd></div><div><dt>Edebiyat ve Sosyal Bilimler-1</dt><dd><span class="brm s"><b>40</b> soru</span></dd><dd class="alt">Edebiyat 24, Tarih-1 10, Coğrafya-1 6 soru</dd></div><div><dt>Sosyal Bilimler-2</dt><dd><span class="brm s"><b>40</b> soru</span></dd><dd class="alt">Tarih-2 11, Coğrafya-2 11, Felsefe Grubu 12, Din Kültürü 6 soru</dd></div></dl></div><div class="ktc"><h4>YDT</h4><div class="mtop"><span class="brm s y"><b>80</b> soru</span>120 dakika</div><dl class="mdl"><div><dt>Yabancı Dil</dt><dd><span class="brm s"><b>80</b> soru</span></dd><dd class="alt">İngilizce, Almanca, Fransızca, Arapça ya da Rusça</dd></div></dl><p class="dip">Yalnız dil bölümlerini isteyenler girer.</p></div></div>
+      <div class="alan"><p><b>AYT’de 160 sorunun yalnız alanındaki 80’ini çözersin:</b></p><dl><div><dt>Sayısal</dt><dd>Matematik, Fen Bilimleri</dd></div><div><dt>Eşit Ağırlık</dt><dd>Matematik, Edebiyat ve Sosyal Bilimler-1</dd></div><div><dt>Sözel</dt><dd>Edebiyat ve Sosyal Bilimler-1, Sosyal Bilimler-2</dd></div></dl></div></section>
+    <section class="kt"><h3>2026 YKS’de bir soru kaç puan kazandırdı?</h3>
+      <p>Doğru yaptığın bir sorunun getirdiği yaklaşık puan. 4&nbsp;yanlış, 1&nbsp;doğruyu götürür. Alanını seç.</p>
+      <div class="pt" role="group" aria-label="Alanını seç"><button type="button" aria-pressed="true" data-pt="0">Sayısal</button><button type="button" aria-pressed="false" data-pt="1">Eşit Ağırlık</button><button type="button" aria-pressed="false" data-pt="2">Sözel</button><button type="button" aria-pressed="false" data-pt="3">Dil</button><button type="button" aria-pressed="false" data-pt="4">Yalnız TYT</button></div>
+      <div id="yks-pt"></div><script>(function(){
 var LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],
 LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
 DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],
@@ -780,7 +847,28 @@ x=a[0]|a[1]<<8|a[2]<<16|a[3]<<24;var uz=(a[4]|a[5]<<8|a[6]<<16|a[7]<<24)>>>0;
 for(i=8;i<n;i++){x^=x<<13;x^=x>>>17;x^=x<<5;a[i]^=x&255}
 return new TextDecoder("utf-8").decode(ac(a.subarray(8),uz))}
 window._tfk=function(p){var k=coz(p);if(typeof document==="undefined")return k;var s=document.createElement("script");s.text=k;(document.head||document.documentElement).appendChild(s);s.parentNode.removeChild(s)};
-})();_tfk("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")</script>
+})();_tfk("SvdK2KMRAACWte7DaeS9YVj/+AAkwkri760XM8nz2h1baUstjTOvOZIkJTen4seyFmYmii4K5cpA1Hxqa5seaCYSr9R63KuKluqpFogamWtvv+D5InBViJFldS669/f67t35wzTWohiKRJNnab3JdHyrcWJyZeN3uRcAN8oYbAcR9rSpK2+D1MPhjwxtRoEdd8S7UeZ4Lf0MQpMX2b6eJxDobXKu+Qjeb6351hkGjTLzfrA61xYnmR6PoqPmJ4n/qRGkOUrVt6TdLVJa5ukemlqSEiqE2LD7j1B7tgM+vdMy2x916mozYt+pn75C/kDk7yQnSPTPABaOA5lZ9sAfnPG4C2HiOTtH3xesjd9TMqcCkSmqmqQh5ANBha8aBTdmXqt3Lv3BIyj5lygoyOp2ewcekhx8UeBVIpVGpIszRhRjXMdPFlzNZSnm2xYNhlj6T857gmSjqHawCTVI2OB+wX6xhnlu2eWoGFzBL0mBZnQXH/JrpnHVYkE0tHnXQeTeH5eXocyGDf7kNpy99U5VRzUtGaqWDZ30XyjcUeM66AxRrc7OGW+DCpGFkZ7izIwPGJq5u0qWPWubGw71RerRQR2ceXrWbzbLj3wbGV1Vckpto/9xEptHjg57P88tDaH7Hr9b5U/PQOsEgydWfxStPZwbPz5X0K0rEV/7B3HM0izP3O+K2094CmqnGVVt9W9sqxAmp5u24joxjJKK04TZRp0d3RLalBytJITPbHuijx8lLILRNtr/EAWIhqRXgxP0TjF+vSg0jvdmratXu3qk5z2tEl6WXCuD+kDdXgwr4Pd5A6m2/uVSARMtwgJsQbF37t2zXv+3WUiZ0Ac6Yvzj6g==")</script><p class="dip">Başlangıç puanı, bütün netlerin sıfıra yakınken alacağın yaklaşık puandır; diploma notun bunun üstüne eklenir. Puanının hesaplanması için Türkçe ya da Matematikten en az 0,5 net gerekir; alan puanı için ayrıca alanındaki bir testten en az 0,5 net gerekir.</p></section>
+    <div class="miki"><div class="kt"><h3>2026’da hangi bölüm kaçıncı sırayı istedi?</h3><p>Bu bölümleri seçebilmek için bu sıranın içinde olmak gerekiyordu.</p>
+      <div id="yks-sr"></div><script>_tfk("cO6c4p8CAABsQEWjAOkYzj2KfkiPzWT0ZdObaMHMtKqZVMTKi/B5XJVd31iduABgpbmwPKM934VyueY9uSqTLNBTvApkvyyb59lMUDjqA/TCZuDE7bLL4bjKSdB8qR+RSIICvbWuVHJ6MMj7AQhtmMo+dKhpRkku2VAQuXWv74UwKR1zmjIb2jbVqdaXF7OUmsr6Z3V4vXSBoM28Jq6nWCOw5mPstDwmqUvk1Zj+12v8wfS8V/KL0X3IKUPnid/8/jzlAMLBRESuZnWlnQIsKSJ0b5vxCUZYO43vg2v2xH1VZcumeSYDqp5PF37jpyIXLvhWSpe+JpVNI7/yt0n6bApAh8LO22R2U/djr/o4Wyl1YxGsRj8t4fI/lKLF")</script>
+      <p class="dip">Vakıf üniversiteleri daha iyi bir sıra isteyebilir. Orman, ziraat ve su ürünleri mühendisliklerinin çoğunda bu şart yoktu.</p></div>
+    <div class="mtyt"><h3>Puanın nereden geliyor?</h3>
+      <dl class="mfark">
+        <div class="ay"><dt>%40’ı TYT’den</dt><dd>Herkes aynı 120 soruyu çözer. İki yıllık bölümlere yalnız TYT puanıyla girilir.</dd></div>
+        <div><dt>%60’ı AYT’den</dt><dd>Dört yıllık bölümler için gerekir. Dil bölümlerinde AYT’nin yerini YDT alır.</dd></div>
+        <div><dt>Üstüne diploma notun eklenir</dt><dd>Diploma notun 100 ise 60 puan, 80 ise 48 puan, 60 ise 36 puan. Geçen yıl bir bölüme yerleştiysen bunun yarısı.</dd></div>
+      </dl></div></div>
+    <p class="dip">Tarihler 2027 YKS’ye, diğer bilgiler 2026 sınavına aittir; 2027 kılavuzu henüz çıkmadı. Bir sorunun puanı her yıl biraz değişir.</p>
+  </div></div></div>
+  </div>
+  <div class="sinav" id="ara"><div class="araclar"><div><div class="ic">
+      <a class="karne r-karne" data-b="karnemi-analiz-et.html?sinif="><img src="gorsel/tai-analiz.png" alt="" loading="lazy"><span><b>Karnemi Analiz Et</b><span class="ac">Deneme karneni yükle; eksik konuların, öncelikli konuların ve haftalık çalışma planın çıksın.</span><span class="ac kisa">Eksiklerin ve haftalık planın</span><span class="dugme">Karneni yükle</span></span></a>
+      <a class="satir r-yazili" data-b="oyss.html#"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span><b>Yazılı Senaryoları</b><span class="ac"><i></i>. sınıf ortak yazılı sınavları için senaryolar.</span></a>
+      <a class="satir r-plan" data-b="yillik-plan.html#"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8M8 15h3"/></svg></span><b>MEB Yıllık Planları</b><span class="ac">Hangi konu hangi hafta işleniyor, bu hafta ne var.</span></a>
+      <a class="satir r-kaynak" data-b="ucretsiz-kaynaklar.html#"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></svg></span><b>Ücretsiz MEB Kaynakları</b><span class="ac"><i></i>. sınıf için MEB’in ücretsiz kaynakları.</span></a>
+  </div></div></div></div>
+</section>
+<section class="hf" aria-label="Bu hafta okulda" hidden><div class="hf-ust"><h2>Bu hafta okulda</h2><a href="yillik-plan.html">Bütün dersler</a></div><dl></dl><p>MEB planına göre. Okulun geride ya da ileride olabilir.</p></section>
+<script>_tfk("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")</script>
 
 <section class="mfs" id="mfs" aria-label="MEB'in Yıllık Planlarına Göre Müfredat Sayacı">
   <button type="button" class="mfs-bas" aria-expanded="false" aria-controls="mfs-ic">
