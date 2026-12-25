@@ -111,7 +111,7 @@
     }
     var sn = []; O.map(function (o) { return o.s; }).concat(K.r === "ogretmen" ? K.d || [] : []).forEach(function (s) { s = s === "m" ? "12" : s; if (SINIF.indexOf(s) >= 0 && sn.indexOf(s) < 0) sn.push(s); });
     var S = js("taifaSinif", null);
-    if (sn.length && (tam || !S || !S.l || !S.l.length)) { sn = sn.slice(0, 4); yaz("taifaSinif", { l: SINIF.filter(function (n) { return sn.indexOf(n) >= 0; }), a: S && sn.indexOf(S.a) >= 0 ? S.a : sn[0] }); }
+    if (sn.length && (tam || !S || !S.l || !S.l.length)) { sn = sn.slice(0, 4); yaz("taifaSinif", { l: SINIF.filter(function (n) { return sn.indexOf(n) >= 0; }), a: S && sn.indexOf(S.a) >= 0 ? S.a : tam ? sn[0] : "" }); }
     D.yaz("taifaKimUyg", String(K.z || 1));
     try { window.dispatchEvent(new Event("taifa-kim")); } catch (e) {}
   }
