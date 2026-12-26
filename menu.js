@@ -556,7 +556,7 @@
     "#duy .d-nk{position:absolute;z-index:5;left:50%;bottom:0;display:flex;transform:translateX(-50%);color:#fff}#duy .d-nk.a{color:#0B1F44}#duy .d-nk button{width:44px;height:44px;padding:14px 0 0;border:0;background:none;color:inherit;cursor:pointer}#duy .d-nk button::before{content:'';display:block;width:12px;height:12px;margin:auto;border:2px solid;border-radius:6px;transition:width .3s}#duy .d-nk .on::before{width:32px;background:currentColor}" +
     "#nba{position:relative;display:flex;background:#0B1F44;color:#fff;font-family:Onest,system-ui,sans-serif}html[data-tema=koyu] #nba{background:#122749}" +
     "#nba .n-ic{flex:1;display:grid;grid-template:'k k' auto 'c c' auto 's s' auto 'n d' 1fr 'f d' auto 'g d' 1fr/minmax(0,1fr) auto;align-content:center;width:100%;max-width:1180px;margin:0 auto;padding:13px 16px 35px}" +
-    "#nba h2{grid-area:k;margin:0 0 14px;padding-right:30px;font:800 clamp(29px,8.4vw,34px)/1.03 " + B + ";letter-spacing:-.035em;color:#fff;text-wrap:balance}" +
+    "#nba h2{grid-area:k;margin:0 0 14px;padding-right:30px;font:800 clamp(29px,8.4vw,34px)/1.03 " + B + ";letter-spacing:-.035em;color:#fff;text-wrap:balance}#nba h2 b{font-size:1.4em;line-height:0;letter-spacing:-.045em;color:#FF7A00}@media(max-width:759px){#nba h2{margin-bottom:9px;padding:5px 0 0}#nba h2 b{font-size:1.32em}}" +
     // ışıklı cam: üç dalga, tek ibre
     "#nba .n-cam{--e:88px;--g:92px;--b:16px;--cm:radial-gradient(56% 130% at 50% 60%,#fff 26%,#FFEBD6 68%,#FFD2A1 100%);z-index:0;grid-area:c;position:relative;margin:0 -16px;padding:9px var(--b) 7px;color:#0B1F44;border:solid transparent;border-width:4px 0;background:var(--cm) padding-box,linear-gradient(90deg,#22417A,#6F8DC4 18%,#2A4A86 36%,#8FA9D8 55%,#22417A 74%,#5E80BC 90%,#22417A) border-box}" +
     "#nba .n-cam p{margin:0;font-size:17px;line-height:1.2}#nba .n-cam .n-bol{font-size:19px;font-weight:700;white-space:nowrap}#nba .n-tam{display:none}#nba .n-bl{position:relative;margin-top:6px}#nba .n-st{display:grid;grid-template-columns:var(--e) minmax(0,1fr) var(--g);align-items:center;height:39px;border-top:1px solid #0B1F4426}#nba .n-st span{font-size:16px;font-weight:600;line-height:1.05}#nba .n-st b{text-align:right;font:800 27px/1 " + B + ";letter-spacing:-.03em;font-variant-numeric:tabular-nums}" +
@@ -575,14 +575,14 @@
   function tr(x) { return String(x).replace(".", ","); }
   function kur() {
     var st = d.createElement("style"); st.textContent = css; d.head.appendChild(st);
-    var D = d.createElement("div"); D.id = "duy"; D.innerHTML = '<div id="dy-r"><section id="nba" aria-label="Bölüm Netleri: istediğin bölüme hangi dersten kaç net gerek">' +
+    var D = d.createElement("div"); D.id = "duy"; D.innerHTML = '<div id="dy-r"><section id="nba" aria-label="Bölüm Netleri: YKS’de istediğin bölüme hangi dersten kaç net gerek">' +
       '<button type="button" class="n-kap" aria-label="Bu duyuruyu kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="n-ic"><h2></h2>' +
       '<div class="n-cam"><p class="n-bol"></p><p class="n-dn"></p><p class="n-ust"></p><div class="n-bl">' + '<div class="n-st"><span></span><div class="n-bn" aria-hidden="true"><div></div></div><b></b></div>'.repeat(2) + '<i class="n-ib" aria-hidden="true"></i></div><p class="n-tam"></p></div>' +
       '<div class="n-yz"><p class="n-ds">Çevir, AYT Matematik netini değiştir</p><p class="n-not"><b></b> net</p><p class="n-dar"></p><a class="n-git" href="yks-netleri.html">Bölümünü ara</a></div>' +
       '<div class="tkn" role="slider" tabindex="0" aria-label="AYT Matematik neti" aria-valuemax="40"><i class="t-e"></i><svg viewBox="0 0 200 200" aria-hidden="true"></svg><i class="t-k"></i><i class="t-b"></i><b class="t-s" aria-hidden="true">Çevir</b><i class="t-i"></i></div>' +
       '</div></section></div><div class="d-nk"></div>';
     var q = function (s) { return D.querySelector(s); }, R = q("#dy-r"), N = q("#nba"), nk = q(".d-nk"), K = q(".tkn"), S = [].slice.call(D.querySelectorAll(".n-st")), b = 0, y = 0, nt = P[0][2], dur = false, tur = 0, t = 0, son = 0, uz = false, gor = true, x0 = null, y1, PX = 14, eski = "";
-    q("h2").textContent = window.TAI_KANCA || "İstediğin bölüme hangi dersten kaç net gerek?";
+    q("h2").innerHTML = "<b>YKS’de</b> istediğin bölüme hangi dersten kaç net gerek?";
     function bant() { // bölüm değişince cetveller yeniden basılır
       PX = innerWidth >= 1100 ? 20 : innerWidth >= 760 ? 18 : 13;
       q(".n-bol").textContent = "Örnek: " + P[b][0]; q(".n-dn").textContent = "Diploma notu " + tr(P[b][1]) + " olan aday için"; S.forEach(function (s, i) {
