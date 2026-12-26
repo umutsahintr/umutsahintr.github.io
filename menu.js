@@ -538,6 +538,111 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hazir); else hazir();
 })();
 /* DUYURU-BAS */
+/* Ana sayfanın en üstündeki duyuru alanı (2026-12-26): Bölüm Netleri ve OYSS afişi aynı yerde sırayla akar; parmakla ya da noktalarla geçilir. Netler 2026 verisinden (ornek_ders.js). Düğmenin (.tkn) biçimi index.html'de, YKS kartıyla ortak. */
+(function () {
+  "use strict";
+  var d = document, KAYIT = "taifaAfisKapali", AD = "bolumnet1", oku = "";
+  if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+  try { oku = localStorage.getItem(KAYIT) || ""; } catch (e) {}
+  if (oku.split(",").indexOf(AD) >= 0) return;
+  // 2026'da bölüme giren bir aday AYT Matematik netini değiştirirse kalan derslerde gereken net (ornek_ders.js üretir)
+  // [bölüm, adayın diploma notu, adayın neti, düğmenin kendi kendine döndüğü net, durak netleri, satırlar: ad, soru sayısı, her durakta gereken net]
+  var P = [["Marmara Hukuk",89.6,24.75,34,[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,24.75,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40],["TYT",120,[119.75,118,116,114.25,112.75,111,109.25,107.5,105.5,103.75,102.25,100.5,98.5,96.75,95,93.25,91.75,90,88,86.25,84.75,83,81.25,79.5,79.5,78.5,77.25,75.75,75.25,74,73,71.75,70.5,69.5,68.25,67,65.75,64.75,63.5,62.5]],["Edebiyat ve Sosyal",40,[39.75,39.5,39.5,39.25,39,38.75,38.5,38.25,38.25,38,37.75,37.5,37.5,37.25,37,36.75,36.5,36.25,36.25,36,35.75,35.5,35.25,35.25,35,34.5,34,33.75,33,32.5,32,31.5,31,30.5,30,29.5,29,28.5,28,27.5]]],
+    ["Ege Tıp",95.7,36.75,31,[29,30,31,32,33,34,35,36,36.75,37,38,39,40],["TYT",120,[119.25,117.5,116.25,114.5,113,111.25,109.5,108.25,106.5,106.5,105.25,103.5,102.5]],["AYT Fen",40,[39.75,39.5,39,38.75,38.5,38.25,38,37.5,37.5,37.25,36.75,36.5,35.75]]],
+    ["Ege Bilgisayar Mühendisliği",95.4,30.25,20,[10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,30.25,31,32,33,34,35,36,37,38,39,40],["TYT",120,[120,118.75,117.5,116.25,114.25,113.5,111.75,110.5,109,107.75,106.5,105.25,104,102.5,101.25,99.5,98.75,96.75,95.5,94.25,93,92.25,91.75,90.25,89,87.25,86,84.5,83.25,82,80.25,78.75]],["AYT Fen",40,[39.75,39.25,38.75,38.25,38,37.25,37,36.5,36,35.5,35,34.5,34,33.5,33,32.75,32,31.75,31.25,30.75,30.25,30.25,29.75,29.25,28.75,28.5,28,27.5,27,26.5,26.25,25.75]]]];
+  var B = "'Bricolage Grotesque',Onest,sans-serif", css =
+    "#duy{position:relative;z-index:1;overflow:hidden;background:#0B1F44}#duy[hidden]{display:none}#duy *{box-sizing:border-box}#dy-r{display:flex;transition:transform .65s cubic-bezier(.3,.8,.3,1)}#dy-r>*{flex:0 0 100%;min-width:0}" +
+    "#dy-r>#afis{display:flex;align-items:center;padding-bottom:26px}#dy-r>#afis>.a-ic{flex:1 1 auto;width:100%}#dy-r>#afis .a-kap{top:-6px}" +
+    "#duy .d-nk{position:absolute;z-index:5;left:50%;bottom:0;display:flex;transform:translateX(-50%);color:#fff}#duy .d-nk.a{color:#0B1F44}#duy .d-nk button{width:44px;height:44px;padding:14px 0 0;border:0;background:none;color:inherit;cursor:pointer}#duy .d-nk button::before{content:'';display:block;width:12px;height:12px;margin:auto;border:2px solid;border-radius:6px;transition:width .3s}#duy .d-nk .on::before{width:32px;background:currentColor}" +
+    "#nba{position:relative;display:flex;background:#0B1F44;color:#fff;font-family:Onest,system-ui,sans-serif}html[data-tema=koyu] #nba{background:#122749}" +
+    "#nba .n-ic{flex:1;display:grid;grid-template:'k k' auto 'c c' auto 's s' auto 'n d' 1fr 'f d' auto 'g d' 1fr/minmax(0,1fr) auto;align-content:center;width:100%;max-width:1180px;margin:0 auto;padding:13px 16px 35px}" +
+    "#nba h2{grid-area:k;margin:0 0 14px;padding-right:30px;font:800 clamp(29px,8.4vw,34px)/1.03 " + B + ";letter-spacing:-.035em;color:#fff;text-wrap:balance}" +
+    // ışıklı cam: üç dalga, tek ibre
+    "#nba .n-cam{--e:88px;--g:92px;--b:16px;--cm:radial-gradient(56% 130% at 50% 60%,#fff 26%,#FFEBD6 68%,#FFD2A1 100%);z-index:0;grid-area:c;position:relative;margin:0 -16px;padding:9px var(--b) 7px;color:#0B1F44;border:solid transparent;border-width:4px 0;background:var(--cm) padding-box,linear-gradient(90deg,#22417A,#6F8DC4 18%,#2A4A86 36%,#8FA9D8 55%,#22417A 74%,#5E80BC 90%,#22417A) border-box}" +
+    "#nba .n-cam p{margin:0;font-size:17px;line-height:1.2}#nba .n-cam .n-bol{font-size:19px;font-weight:700;white-space:nowrap}#nba .n-tam{display:none}#nba .n-bl{position:relative;margin-top:6px}#nba .n-st{display:grid;grid-template-columns:var(--e) minmax(0,1fr) var(--g);align-items:center;height:39px;border-top:1px solid #0B1F4426}#nba .n-st span{font-size:16px;font-weight:600;line-height:1.05}#nba .n-st b{text-align:right;font:800 27px/1 " + B + ";letter-spacing:-.03em;font-variant-numeric:tabular-nums}" +
+    "#nba .n-bn{position:relative;height:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}#nba .n-bn div{position:absolute;left:50%;top:0;bottom:0;will-change:transform;background:repeating-linear-gradient(90deg,#0B1F44 0 2px,transparent 2px calc(var(--p)*5)) -1px 100%/100% 14px no-repeat,repeating-linear-gradient(90deg,#0B1F4490 0 1px,transparent 1px var(--p)) 0 100%/100% 8px no-repeat}#nba .n-bn i{position:absolute;top:5px;transform:translateX(-50%);padding:0 2px;border-radius:4px;background:#FFFAF4;font:600 16px/1 Onest,sans-serif}" +
+    "#nba .n-ib{position:absolute;z-index:-1;top:0;bottom:-7px;left:calc(var(--e) + (100% - var(--e) - var(--g))/2 - 1.5px);width:3px;background:#FF7A00}" +
+    "#nba .n-yz{display:contents}#nba .n-yz p{margin:0;font-size:17px;line-height:1.2}#nba .n-yz .n-ds{grid-area:s;margin-top:10px;font-weight:600}#nba .n-yz .n-not{grid-area:n;align-self:end;font-size:21px;font-weight:700;white-space:nowrap}#nba .n-not b{font:800 50px/.95 " + B + ";letter-spacing:-.045em;font-variant-numeric:tabular-nums}#nba .n-yz .n-dar{grid-area:f;margin-top:4px;color:#D5DEEE;white-space:nowrap}#nba .n-dar b{display:block;color:#FF9A3D;font-size:20px;font-weight:700}" +
+    "#nba .n-git{grid-area:g;justify-self:start;align-self:start;display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;padding:0 17px;border-radius:999px;background:#FF7A00;color:#0B1F44;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap}#nba .n-git:hover{background:#FF962E}" +
+    "#nba .tkn{--c:162px;grid-area:d;margin:6px -4px 0 0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#nba .tkn:active{cursor:grabbing}" +
+    "#duy a:focus-visible,#duy .d-nk button:focus-visible,#nba button:focus-visible{outline:3px solid currentColor;outline-offset:-3px}#nba .n-git:focus-visible{outline-color:#fff;outline-offset:3px}#nba .tkn:focus{outline:0}#nba .tkn:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:50%}" +
+    "#nba .n-kap{position:absolute;right:0;top:0;z-index:2;width:44px;height:44px;padding:11px;border:0;background:none;color:#fff;cursor:pointer}#nba .n-kap svg{display:block;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}" +
+    "@media(max-width:699px){#dy-r>#afis h2{font-size:clamp(34px,10.6vw,44px);max-width:none;padding-right:34px}#dy-r>#afis .a-des{position:relative;right:auto;top:auto;width:112px;height:135px;margin:14px auto 0;left:-8px}#dy-r>#afis .a-sin{margin-top:18px}}" +
+    "@media(max-width:359px){#nba .tkn{--c:146px}#nba .n-not b{font-size:42px}#nba .n-git{padding:0 12px;font-size:17px}#nba .n-cam .n-bol{font-size:17.5px}#nba .n-yz .n-ds{font-size:16px;letter-spacing:-.01em}}" +
+    "@media(min-width:760px){#nba .n-ic{grid-template:'k k d' auto 's s d' auto 'n g d' auto 'c c c' auto/auto 1fr auto;column-gap:34px;padding:26px 32px 48px}#nba h2{margin:0;font-size:40px;padding:0}#nba .n-yz .n-ds{margin-top:8px;font-size:19px}#nba .n-yz .n-not{align-self:center}#nba .n-not b{display:inline-block;font-size:58px}#nba .n-dar{display:none}#nba .n-git{align-self:center;margin:0;min-height:56px;padding:0 26px;font-size:20px}#nba .tkn{--c:212px;margin:-6px 26px 14px 0}#nba .n-cam{--e:180px;--g:110px;--b:20px;display:grid;grid-template-columns:1fr auto;gap:0 20px;margin:0;padding:12px var(--b);border-width:5px;border-radius:14px}#nba .n-cam .n-bol{font-size:22px}#nba .n-cam .n-ust,#nba .n-cam .n-dn{font-size:clamp(17px,1.4vw,18px);white-space:nowrap}#nba .n-cam .n-ust{text-align:right}#nba .n-bol,#nba .n-bl,#nba .n-tam{grid-column:1/-1}#nba .n-ib{bottom:0}#nba .n-cam .n-tam{display:block;min-height:2.6em;padding-top:8px;border-top:1px solid #0B1F4426;font-size:19px;line-height:1.3}#nba .n-tam b{font-weight:700;color:#A84600}#nba .n-st span{font-size:18px}#nba .n-st b{font-size:32px}}" +
+    "@media(min-width:1100px){#nba .n-ic{grid-template:'k d d' auto 'c d d' 1fr 'c s s' auto 'c n g' auto/minmax(0,1fr) auto auto;column-gap:30px;padding:28px 40px 48px}#nba h2{margin:0 0 18px;font-size:clamp(44px,3.95vw,52px)}#nba .tkn{--c:246px;margin:0 auto;align-self:center;justify-self:center}#nba .n-not b{min-width:2.05em;text-align:right}#nba .n-yz .n-ds{justify-self:center;margin:6px 0 4px;font-size:20px}#nba .n-git{justify-self:start;min-height:58px;padding:0 28px;font-size:21px}#nba .n-cam{--e:190px;--g:122px;--b:24px;align-self:stretch;align-content:center;border-radius:16px}#nba .n-st{height:50px}#nba .n-st b{font-size:36px}#nba .n-st span{font-size:20px}#nba .n-bn i{font-size:19px;top:6px}#nba .n-cam .n-bol{font-size:24px}#nba .n-kap{right:14px;top:8px}}" +
+    "@media print{#duy{display:none}}";
+  function tr(x) { return String(x).replace(".", ","); }
+  function kur() {
+    var st = d.createElement("style"); st.textContent = css; d.head.appendChild(st);
+    var D = d.createElement("div"); D.id = "duy"; D.innerHTML = '<div id="dy-r"><section id="nba" aria-label="Bölüm Netleri: istediğin bölüme hangi dersten kaç net gerek">' +
+      '<button type="button" class="n-kap" aria-label="Bu duyuruyu kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="n-ic"><h2></h2>' +
+      '<div class="n-cam"><p class="n-bol"></p><p class="n-dn"></p><p class="n-ust"></p><div class="n-bl">' + '<div class="n-st"><span></span><div class="n-bn" aria-hidden="true"><div></div></div><b></b></div>'.repeat(2) + '<i class="n-ib" aria-hidden="true"></i></div><p class="n-tam"></p></div>' +
+      '<div class="n-yz"><p class="n-ds">Çevir, AYT Matematik netini değiştir</p><p class="n-not"><b></b> net</p><p class="n-dar"></p><a class="n-git" href="yks-netleri.html">Bölümünü ara</a></div>' +
+      '<div class="tkn" role="slider" tabindex="0" aria-label="AYT Matematik neti" aria-valuemax="40"><i class="t-e"></i><svg viewBox="0 0 200 200" aria-hidden="true"></svg><i class="t-k"></i><i class="t-b"></i><b class="t-s" aria-hidden="true">Çevir</b><i class="t-i"></i></div>' +
+      '</div></section></div><div class="d-nk"></div>';
+    var q = function (s) { return D.querySelector(s); }, R = q("#dy-r"), N = q("#nba"), nk = q(".d-nk"), K = q(".tkn"), S = [].slice.call(D.querySelectorAll(".n-st")), b = 0, y = 0, nt = P[0][2], dur = false, tur = 0, t = 0, son = 0, uz = false, gor = true, x0 = null, y1, PX = 14, eski = "";
+    q("h2").textContent = window.TAI_KANCA || "İstediğin bölüme hangi dersten kaç net gerek?";
+    function bant() { // bölüm değişince cetveller yeniden basılır
+      PX = innerWidth >= 1100 ? 20 : innerWidth >= 760 ? 18 : 13;
+      q(".n-bol").textContent = "Örnek: " + P[b][0]; q(".n-dn").textContent = "Diploma notu " + tr(P[b][1]) + " olan aday için"; S.forEach(function (s, i) {
+        var o = P[b][i + 5], h = "", v = s.querySelector(".n-bn div"); for (var k = 0; k <= o[1]; k += 5) h += '<i style="left:' + k * PX + 'px">' + k + "</i>";
+        s.firstChild.textContent = o[0]; v.style.cssText = "--p:" + PX + "px;width:" + (o[1] * PX + 2) + "px"; v.innerHTML = h; }); eski = "";
+      // düğmenin eteği: net arttıkça saat yönünde döner, okunan sayı üstteki işaretin altına gelir; puana yetmeyen netler sönük
+      var e = "", z = ""; for (var n = 0; n <= 40; n++) { var a = (20 - n) * 6.75, w = n < P[b][4][0] ? .3 : 1; e += '<path d="M100 9v' + (n % 5 ? 6 : 11) + '" transform="rotate(' + a + ' 100 100)" opacity="' + (n % 5 ? w * .6 : w) + (n % 5 ? '"/>' : '" stroke-width="2.4"/>'); if (n % 10 === 0) z += '<text x="100" y="38" opacity="' + (w < 1 ? .45 : 1) + '" transform="rotate(' + a + ' 100 100)">' + n + "</text>"; }
+      q(".tkn svg").innerHTML = '<g stroke="#fff" stroke-width="1.5">' + e + "</g>" + z; K.setAttribute("aria-valuemin", P[b][4][0]); yaz();
+    }
+    function durak(n) { return P[b][4].reduce(function (y, x) { return Math.abs(x - n) < Math.abs(y - n) ? x : y; }); }
+    function yaz() { // cetvel ve düğme akıcı döner; yazılan netler yalnız hesaplanmış duraklarınki
+      var p = P[b], N = p[4], a = 0, n = durak(nt), j = N.indexOf(n), j0 = N.indexOf(p[2]), F = 0; while (a < N.length - 2 && N[a + 1] <= nt) a++; var f = (nt - N[a]) / (N[a + 1] - N[a]);
+      S.forEach(function (s, i) { var o = p[i + 5][2]; s.querySelector(".n-bn div").style.transform = "translateX(" + (-(o[a] + (o[a + 1] - o[a]) * f) * PX).toFixed(2) + "px)"; F += o[j] - o[j0]; });
+      K.style.setProperty("--a", ((nt - 20) * 6.75).toFixed(2) + "deg"); if (eski === j) return; eski = j;
+      S.forEach(function (s, i) { s.lastChild.textContent = tr(p[i + 5][2][j]); }); q(".n-not b").textContent = tr(n);
+      q(".n-ust").textContent = j === j0 ? "2026’da giren bir adayın netleri" : "Kalan derslerde gereken net";
+      q(".n-dar").innerHTML = j === j0 ? "Bu adayın<b>kendi neti</b>" : "Kalan derslerden<b>" + tr(Math.abs(F)) + (F > 0 ? " net fazla" : " net az") + "</b>";
+      q(".n-tam").innerHTML = j === j0 ? "Bu aday AYT Matematikte " + tr(n) + " net yaptı. Düğmeyi çevirince kalan derslerde gereken net değişir." : "AYT Matematikte " + tr(p[2]) + " yerine " + tr(n) + " net yaparsan kalan derslerde toplam <b>" + tr(Math.abs(F)) + (F > 0 ? " net fazla</b> yapman gerekir." : " net az</b> yapman yeter.");
+      K.setAttribute("aria-valuenow", n); K.setAttribute("aria-valuetext", tr(n) + " net. " + q(".n-tam").textContent);
+    }
+    function dizi() { return [].slice.call(R.children); }
+    // hangi afiş önde; öbürü klavyeye ve okuyucuya kapalı
+    function git(n) {
+      var L = dizi(); if (!L.length) { D.hidden = true; return; } y = (n + L.length) % L.length; R.style.transform = "translateX(" + -100 * y + "%)"; t = 0;
+      L.forEach(function (e, i) { e.inert = i !== y; }); nk.style.display = L.length < 2 ? "none" : ""; nk.classList.toggle("a", L[y].id === "afis");
+      nk.innerHTML = ""; L.forEach(function (e, i) { var o = d.createElement("button"); o.type = "button"; o.className = i === y ? "on" : ""; o.setAttribute("aria-label", e.id === "afis" ? "OYSS kitapçıklarını göster" : "Bölüm Netleri'ni göster"); if (i === y) o.setAttribute("aria-current", "true"); o.onclick = function () { kes(); git(i); }; nk.appendChild(o); });
+    }
+    // kendi kendine akar: düğme adayın netinden başlayıp döner, OYSS afişine geçer, sonra sıradaki bölümle döner; üç turdan sonra ya da kullanınca durur. Sayfa kaydırmak, fareyle üstünde durmak yalnız bekletir
+    function kay(n) { R.style.pointerEvents = "none"; setTimeout(function () { R.style.pointerEvents = ""; }, 800); git(n); }
+    function sira() { tur++; b = (b + 1) % P.length; nt = P[b][tur >= 3 ? 3 : 2]; bant(); if (tur >= 3) kes(); }
+    function akis(z) {
+      if (dur) return; requestAnimationFrame(akis); var g = Math.min(60, z - son); son = z; if (uz || !gor || D.hidden) return; t += g;
+      if (dizi()[y] === N) { var p = Math.max(0, Math.min(1, (t - 1900) / 3600)); p = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p); p = P[b][2] + (P[b][3] - P[b][2]) * p; if (nt !== p) { nt = p; yaz(); } if (t > 8300) { if (dizi().length > 1) kay(y + 1); else { t = 0; sira(); } } }
+      else if (t > 6500) { sira(); kay(y + 1); }
+    }
+    function kes() { dur = true; }
+    function ayar(n) { nt = Math.max(P[b][4][0], Math.min(40, n)); yaz(); }
+    var ds = 0; function otur() { var h = durak(nt), m = ++ds; (function f() { if (m !== ds) return; nt += (h - nt) * .3; if (Math.abs(h - nt) < .05) nt = h; yaz(); if (nt !== h) requestAnimationFrame(f); })(); }
+    // çevirme: fareyle daire çizerek, parmakla sağa sola; dikey hareket sayfayı kaydırır
+    K.addEventListener("pointerdown", function (e) {
+      if (e.button) return; var r = K.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, ac = function (o) { return Math.atan2(o.clientY - cy, o.clientX - cx) * 180 / Math.PI; }, dk = e.pointerType !== "mouse", b0 = dk ? e.clientX : ac(e), ilk = 0, by = nt; ds++;
+      var g = function (o) { if (o.pointerId !== e.pointerId) return; if (dk) { if (!ilk && Math.abs(o.clientX - b0) < 5) return; if (!ilk) { ilk = 1; b0 = o.clientX; } kes(); ayar(by + (o.clientX - b0) / 5); return; } var f = ac(o) - b0; b0 = ac(o); if (f > 180) f -= 360; if (f < -180) f += 360; kes(); by = Math.max(P[b][4][0], Math.min(40, by + f / 6.75)); ayar(by); };
+      var s = function (o) { if (o.pointerId !== e.pointerId) return; removeEventListener("pointermove", g); removeEventListener("pointerup", s); removeEventListener("pointercancel", s); if (dur) otur(); };
+      addEventListener("pointermove", g); addEventListener("pointerup", s); addEventListener("pointercancel", s);
+    });
+    K.addEventListener("keydown", function (e) { var f = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5, Home: -40, End: 40 }[e.key]; if (!f) return; e.preventDefault(); kes(); ds++; var N = P[b][4]; ayar(N[Math.max(0, Math.min(N.length - 1, N.indexOf(durak(nt)) + f))]); });
+    D.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) kes(); });
+    D.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse") uz = true; }); D.addEventListener("pointerleave", function () { uz = false; });
+    R.addEventListener("touchstart", function (e) { uz = true; x0 = K.contains(e.target) ? null : e.touches[0].clientX; y1 = e.touches[0].clientY; }, { passive: true });
+    R.addEventListener("touchcancel", function () { uz = false; }); R.addEventListener("touchend", function (e) { uz = false; if (x0 === null) return; var o = e.changedTouches[0], f = o.clientX - x0; if (Math.abs(f) > 45 && Math.abs(f) > Math.abs(o.clientY - y1) * 1.4) { var n = y + (f < 0 ? 1 : -1); if (n >= 0 && n < dizi().length) { kes(); git(n); } } });
+    q(".n-kap").addEventListener("click", function () { try { localStorage.setItem(KAYIT, [localStorage.getItem(KAYIT) || "", AD].join(",")); } catch (e) {} N.remove(); git(0); });
+    new MutationObserver(function () { git(Math.min(y, dizi().length - 1)); }).observe(R, { childList: true });
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { gor = e[e.length - 1].intersectionRatio > .4; }, { threshold: [0, .4, .5] }).observe(D);
+    var g0 = innerWidth; addEventListener("resize", function () { if (innerWidth !== g0) { g0 = innerWidth; bant(); } });
+    // sınıf seçilince alan kalkar; OYSS afişi o sınıfın araçlarının altına kendi taşınır
+    window.TAI_DUY = { yer: R, goster: function (n) { D.hidden = !!n || !dizi().length; } };
+    d.body.insertBefore(D, d.body.firstChild); bant(); TAI_DUY.goster(window.TAI_SINIF || ""); git(0); requestAnimationFrame(function (z) { son = z; akis(z); });
+  }
+  if (d.body) kur(); else { var o = new MutationObserver(function () { if (d.body) { o.disconnect(); kur(); } }); o.observe(d.documentElement, { childList: true }); }
+})();
 /* TaiFA duyuru afişi (2026-12-24). Yalnız ana sayfa, üst bandın altında. Okutmaz, gösterir: gerçek kitapçık kapakları deste gibi döner, sınıf düğmesi doğrudan o sınıfın kitapçıklarını açar. */
 (function () {
   "use strict";
@@ -597,7 +702,8 @@
       var y = d.querySelector(".secim"); kendi = n !== "8" && S.indexOf(n) >= 0 ? n : ""; k.hidden = !!n && (!kendi || !y); k.classList.toggle("a-kendi", !!kendi);
       sn.hidden = alt.hidden = !!kendi; aci.hidden = !kendi; h.textContent = (kendi ? kendi + ". sınıf " : "") + BAS;
       if (kendi) { aci.href = "/oyss.html?yazili=2#" + kendi; while (S[sira[0]] !== kendi) sira.push(sira.shift()); y = d.querySelector(".hf") || y; if (y && y.nextElementSibling !== k) y.after(k); }
-      else if (d.body.firstChild !== k) d.body.insertBefore(k, d.body.firstChild);
+      else { var yr = window.TAI_DUY && TAI_DUY.yer || d.body; if (yr !== d.body ? k.parentNode !== yr : yr.firstChild !== k) yr.insertBefore(k, yr === d.body ? yr.firstChild : null); }
+      if (window.TAI_DUY) TAI_DUY.goster(n);
       diz();
     };
     TAI_AFIS(window.TAI_SINIF || "");
