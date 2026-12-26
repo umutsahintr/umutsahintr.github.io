@@ -1,5 +1,5 @@
 /* Telefonda sağ kenarda duran ince şerit (2026-12-24, kullanıcının tarifi): her araç ana sayfadaki kartının renginde bir sekme; basınca yalnız o sekme genişler, simgesi ve adı çıkar; bir daha basınca sayfaya gidilir.
-   TaiCubuk([{ad, adres, simge, simdi, renk}]) kurar ya da yeniler; renk = karne|puan|tercih|ozel|konu|yazili|plan|kaynak|ev. TaiCubuk([]) kaldırır. */
+   TaiCubuk([{ad, adres, simge, simdi, renk}]) kurar ya da yeniler; renk = karne|puan|net|tercih|ozel|konu|yazili|plan|kaynak|ev. TaiCubuk([]) kaldırır. */
 (function () {
   if (window.TaiCubuk) return;
   // renkler ana sayfadaki kartların (.r-*) aynısı: --z zemin, --c alt kenar, --i simge
@@ -10,6 +10,7 @@
     "#tcubuk .t-karne{--z:#FFF0E2;--c:#FFC48D;--i:#B84D00;--a:#FF7A00}html[data-tema=koyu] #tcubuk .t-karne{--a:#FFA24A;--z:#28487C;--c:#4A72B4;--i:#FFA24A}" +
     "#tcubuk .t-puan{--z:#EAF1FF;--c:#C3D5FA;--i:#1E4FB0}html[data-tema=koyu] #tcubuk .t-puan{--z:#1B335F;--c:#35568F;--i:#A9C6FF}" +
     "#tcubuk .t-tercih{--z:#E8F6ED;--c:#BBE2C8;--i:#1B6B3A}html[data-tema=koyu] #tcubuk .t-tercih{--z:#173B34;--c:#2F6653;--i:#9FE0B8}" +
+    "#tcubuk .t-net{--z:#FDEBE7;--c:#F3C1B6;--i:#A93A22}html[data-tema=koyu] #tcubuk .t-net{--z:#4A2C30;--c:#80504C;--i:#FFB8A8}" +
     "#tcubuk .t-ozel{--z:#F2EDFD;--c:#D7C8F6;--i:#6236B0}html[data-tema=koyu] #tcubuk .t-ozel{--z:#2D2C5E;--c:#544F97;--i:#CDB9FF}" +
     "#tcubuk .t-konu{--z:#E3F5F7;--c:#AFDDE4;--i:#0B6570}html[data-tema=koyu] #tcubuk .t-konu{--z:#143E50;--c:#2B6A7E;--i:#93DCE8}" +
     "#tcubuk .t-yazili{--z:#FDECF2;--c:#F4C5D6;--i:#A3245A}html[data-tema=koyu] #tcubuk .t-yazili{--z:#402A4B;--c:#75496F;--i:#FFB5CF}" +
@@ -124,6 +125,7 @@
       ["/karnemi-analiz-et.html?sinav=yks", "Karnemi Analiz Et"],
       ["/yks-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07 (TYT, SAY, EA, SÖZ, DİL)
       ["/yks-puan.html", "Puan ve Sıra"],  // 2026-12-06: Karnemi Analiz Et içinden ayrı modül yapıldı
+      ["/yks-netleri.html", "Bölüm Netleri"],  // 2026-12-26 (kullanıcı): 2026'da kaç net hangi bölümü kazandı
       ["/yks-tercih.html", "Tercih Robotu"],  // 2026-12-12
       ["/ucretsiz-kaynaklar.html#12", "Ücretsiz MEB Kaynakları"] ] }  // 2026-12-10: 12. sınıf kaynakları
   ];
@@ -364,7 +366,7 @@
     };
     var evBag = function (n, c) { var a = e("a", c); a.href = "/#sinif-" + n; a.appendChild(e("span", "", (cocuk(n) ? cocuk(n) + " · " : "") + ad(n) + " sayfası")); a.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>'); return a; };
     // telefon ve tablet: sağ kenardaki ince renkli şerit (TaiCubuk, dosyanın başında). Ana sayfada yok, araçlar zaten orada
-    var RENK = [["Karnemi", "karne", "M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"], ["Konu", "konu", "M4 5h16v14H4zM4 10h16M10 5v14"], ["Puan", "puan", "M4 19V11M10 19V5M16 19v-6M21 19H3"], ["Tercih", "tercih", "M9 6h11M9 12h11M9 18h11M4 6l1 1 1.6-2M4 12l1 1 1.6-2M4 18l1 1 1.6-2"], ["Özel", "ozel", "M3 20h18M5 20V9l7-5 7 5v11M10 20v-5h4v5"], ["Yazılı", "yazili", "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"], ["Ücretsiz", "kaynak", "M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"], ["MEB", "plan", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"]];
+    var RENK = [["Karnemi", "karne", "M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"], ["Konu", "konu", "M4 5h16v14H4zM4 10h16M10 5v14"], ["Puan", "puan", "M4 19V11M10 19V5M16 19v-6M21 19H3"], ["Tercih", "tercih", "M9 6h11M9 12h11M9 18h11M4 6l1 1 1.6-2M4 12l1 1 1.6-2M4 18l1 1 1.6-2"], ["Bölüm", "net", "M12 6a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 13V9M4 5l1.4 1.4M20 5l-1.4 1.4M12 2v1"], ["Özel", "ozel", "M3 20h18M5 20V9l7-5 7 5v11M10 20v-5h4v5"], ["Yazılı", "yazili", "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"], ["Ücretsiz", "kaynak", "M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"], ["MEB", "plan", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"]];
     var cubukCiz = function (n) { if (yol === "/" || !n) { window.TaiCubuk([]); return; } var p0 = sayfaninki();
       window.TaiCubuk([{ ad: ad(n) + " sayfası", adres: "/#sinif-" + n, simge: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", renk: "ev" }].concat(araclar(n).map(function (m) { var r = RENK.filter(function (x) { return m[1].indexOf(x[0]) === 0; })[0] || RENK[7];
         return { ad: m[1], adres: m[0], simge: r[2], renk: r[1], simdi: m[0].split(/[?#]/)[0] === yol && (!p0 || p0 === n) }; }))); };
