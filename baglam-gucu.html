@@ -36,7 +36,7 @@
   --d-font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
   --b-font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+@media (min-width:1100px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#12141b; --card:#1a1d27; --ink:#eef0f6; --muted:#9aa2b5;
   --line:#2a2e3b; --brand:#8aa0ff; --brand-soft:#20263a;
   --odak:#f09a52; --odak-soft:#2a2016;
@@ -173,7 +173,8 @@ section:not([hidden])>.card{animation:fadeUp .28s ease-out both}
 .opt .k{width:27px;height:27px;border-radius:8px;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.88rem;flex:none}
 .opt[aria-pressed="true"] .k{background:var(--brand);color:#fff;border-color:var(--brand)}
 .opt.correct{border-color:var(--good);background:var(--oku-soft)} .opt.wrong{border-color:var(--bad);background:#fbeceb}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .opt.wrong{background:#2a1715}}
+@media(max-width:1099.98px){#themeBtn{display:none!important}}
+@media(min-width:1100px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .opt.wrong{background:#2a1715}}
 :root[data-theme="dark"] .opt.wrong{background:#2a1715}
 .progress{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
 .progress i{display:block;height:100%;transition:width .25s}

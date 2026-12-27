@@ -138,7 +138,7 @@
   if (yol === "/") html.classList.add("umut-ana");
   var DESTEK = html.hasAttribute("data-tema-destek"), tema = "acik";
   try { tema = localStorage.getItem("taiTema") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "acik"); } catch (e) {}
-  if (DESTEK && tema === "koyu") html.setAttribute("data-tema", "koyu");
+  if (DESTEK && tema === "koyu" && window.matchMedia(GENIS).matches) html.setAttribute("data-tema", "koyu"); // koyu görünüm yalnız PC'de (kullanıcı, 2026-12-27)
 
   var T = "#FF7A00", M = "#0D47A1", K = "#1F2937";
   // 2026-12-23 (kullanıcı, görselle onayladı): telefon ve tablette tek sıralık bant: logo, sınıf, Menü, hesap. Eski üç sıralık şerit ve açılır listeler kalktı.
@@ -380,13 +380,12 @@
       if (!n && !ana) dug("Sınıfını seç", sinifPen);
       HERKES.concat(n ? [] : [NETLER]).forEach(function (m) { var a = e("a", "", m[2] ? "" : m[1]); if (m[2]) { var y = e("span", "tb-acik"); y.appendChild(e("span", "", m[1])); y.appendChild(e("small", "", m[2])); a.appendChild(y); } a.href = m[0]; if (yol === m[0]) a.setAttribute("aria-current", "page"); a.addEventListener("click", function () { p.kapat(); }); ek.appendChild(a); });
       if (!hd.classList.contains("girildi")) dug("Üye ol / Giriş yap", function () { hd.click(); });
-      if (DESTEK) dug(html.getAttribute("data-tema") === "koyu" ? "Açık görünüm" : "Koyu görünüm", function () { document.getElementById("tai-tema").click(); });
       p.appendChild(ek); p.goster();
     };
     sd.addEventListener("click", function () { if (yol === "/") { if (window.TAI_MSU_KAPA) window.TAI_MSU_KAPA(); kaldir(); window.scrollTo(0, 0); } else sinifPen(); }); md.addEventListener("click", menuPen);
     if (window.matchMedia(GENIS).addEventListener) window.matchMedia(GENIS).addEventListener("change", function () { if (tp) tp.kapat(); });
     var telCiz = function (n) { cubukCiz(n); if (n) nav.setAttribute("data-sinif", n); else nav.removeAttribute("data-sinif"); sd.textContent = n ? ad(n) : "Sınıf seç"; sd.classList.toggle("var", !!n); sd.setAttribute("aria-label", n ? ad(n) + ", sınıfı değiştir" : "Sınıf seç"); if (yol === "/") window.TAI_EV(n); };
-    window.TAI_EV = function (n) { if (yol === "/") { sd.hidden = !n; evd.hidden = !n; if (n) { sd.innerHTML = EV; sd.classList.add("tb-eve"); sd.removeAttribute("aria-haspopup"); sd.setAttribute("aria-label", "Ana sayfa, bütün sınıflar"); } } };
+    window.TAI_EV = function (n) { if (yol === "/") { sd.hidden = !n; evd.hidden = !n; if (n) { sd.innerHTML = EV; sd.classList.add("tb-eve"); sd.removeAttribute("aria-haspopup"); sd.setAttribute("aria-label", "Ana sayfa, bütün sınıflar"); } if (!window.matchMedia(GENIS).matches) dar(); } };
     // bant hep açık sayfanın sınıfını söyler; sınıfı olmayan sayfada (ana sayfa, ortak sayfalar) son seçilen
     var aktif = function () { return sayfaninki() || oku().a; };
     // sayfaya varış (açılış, geri tuşu, sayfanın kendi sınıf düğmesi): açık sınıf kayda geçer. Başkasının karnesi açılırken geçmez.
@@ -430,9 +429,13 @@
       var k = html.getAttribute("data-tema") !== "koyu";
       if (k) html.setAttribute("data-tema", "koyu"); else html.removeAttribute("data-tema");
       li.src = bant.logo.src = k ? "/gorsel/logo-koyu.png" : "/gorsel/logo.png";
-      try { localStorage.setItem("taiTema", k ? "koyu" : "acik"); } catch (x) {}
+      tema = k ? "koyu" : "acik"; try { localStorage.setItem("taiTema", tema); } catch (x) {}
       etiket(); });
     nav.appendChild(td);
+    // pencere daralınca açık renge, genişleyince seçilen renge döner
+    window.matchMedia(GENIS).addEventListener("change", function (e) { var k = e.matches && tema === "koyu";
+      if (k) html.setAttribute("data-tema", "koyu"); else html.removeAttribute("data-tema");
+      li.src = bant.logo.src = k ? "/gorsel/logo-koyu.png" : "/gorsel/logo.png"; etiket(); });
   }
   nav.appendChild(hd);
   if (!document.querySelector("script[src='/hesap.js']")) { var hs = document.createElement("script"); hs.src = "/hesap.js"; hs.async = true; (document.head || html).appendChild(hs); }
