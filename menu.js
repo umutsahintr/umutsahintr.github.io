@@ -315,7 +315,8 @@
       if (yol === "/oyss.html") return n === "12" ? "/oyss.html?yazili=2#12" : yol + location.search + "#" + n;
       if (DIYEZ.indexOf(yol) >= 0) return yol + "#" + n;
       var es = { "8": ["/yks-", "/lgs-"], "12": ["/lgs-", "/yks-"] }[n];
-      return es && yol.indexOf(es[0]) === 0 ? es[1] + yol.slice(5) : "/#sinif-" + n;
+      var h = es && yol.indexOf(es[0]) === 0 ? es[1] + yol.slice(5) : ""; // 2026-12-27: karşılığı o sınıfın araçlarında yoksa (Bölüm Netleri'nin LGS'si) ana sayfa açılır
+      return h && araclar(n).some(function (m) { return m[0].split(/[?#]/)[0] === h; }) ? h : "/#sinif-" + n;
     };
     var genisMi = function () { return window.matchMedia(GENIS).matches; };
     var gec = function (n) {
