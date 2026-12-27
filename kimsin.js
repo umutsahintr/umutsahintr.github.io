@@ -3,7 +3,7 @@
    { v:1, r:"ogrenci"|"veli"|"ogretmen", o:[{ad, soyad, s:"5".."12"|"m"}], z }   (m = mezun)
    Cihazda bundan üretilenler: karneOgrenciler (karne sayfası), taifaSinif (üst bant), karneMezun.
    Eski üye: öğrenciler kayıtlı denemelerin adlarından hazır gelir; hiçbir deneme silinmez. İki türlü yazılmış ad sorularak birleştirilir (adTasi).
-   İl ve ilçe (2026-12-27, isteğe bağlı): "taifaYer" {il, ilce, z}; "Geç" denince "taifaYerSor". İkisi de yalnız cihazda durur, taifaKim'e yazılmaz. Liste /ilce26.js.
+   İl (2026-12-27, isteğe bağlı): "taifaYer" {il, z}; "Geç" denince "taifaYerSor". İkisi de yalnız cihazda durur, taifaKim'e yazılmaz. Liste /ilce26.js.
    Öğretmen: başvuru ogretmenbasvuru/<uid>, onayı site sahibi verir (kutum.html); sınıf taslağı onaya kadar yalnız cihazda (taifaSinifTaslak). */
 (function () {
   "use strict";
@@ -188,12 +188,11 @@
   function dugme(yazi, f, ik) { return el("button", { sinif: "kd" + (ik ? " ik" : ""), onclick: f }, [yazi]); }
   function rozet(s) { return el("span", { sinif: "rz", metin: sinifAdi(s) }); }
 
-  // ---------- il ve ilçe (isteğe bağlı) ----------
+  // ---------- il (isteğe bağlı) ----------
   function yerOku() { try { var y = JSON.parse(localStorage.getItem("taifaYer")); return y && y.il ? y : null; } catch (e) { return null; } }
-  function yerYaz(il, ilce) { try { localStorage.setItem("taifaYer", JSON.stringify({ il: il, ilce: ilce || "", z: Date.now() })); localStorage.removeItem("taifaYerSor"); } catch (e) {} }
+  function yerYaz(il) { try { localStorage.setItem("taifaYer", JSON.stringify({ il: il, z: Date.now() })); localStorage.removeItem("taifaYerSor"); } catch (e) {} }
   function yerGec() { try { localStorage.setItem("taifaYerSor", String(Date.now())); } catch (e) {} }
   function yerSorulacak() { try { return !localStorage.getItem("taifaYer") && !localStorage.getItem("taifaYerSor"); } catch (e) { return false; } }
-  function yerAdi(y) { return y.il + (y.ilce ? ", " + y.ilce : ""); }
   function betik(src) { return new Promise(function (coz, ret) { var s = el("script", { src: src }); s.onload = coz; s.onerror = function () { s.remove(); ret(new Error(src)); }; document.head.appendChild(s); }); }
   var yerSoz = null, yerKart = null;
   function yerYukle() {
@@ -205,50 +204,44 @@
     }).catch(function (e) { yerSoz = null; throw e; });
     return yerSoz;
   }
-  // iki alan: önce il, seçilince o ilin ilçeleri. degisince(seçim) her seçimde çağrılır; bagla() ekrana konduktan sonra.
+  // tek alan: il (2026-12-27, kullanıcı: ilçe sorulmaz). degisince(seçim) her seçimde çağrılır; bagla() ekrana konduktan sonra.
   function yerAlan(Y, degisince) {
     var I = window.ILCE26, bas = ["İstanbul", "Ankara", "İzmir"].filter(function (x) { return I[x]; });
     var op = function (v, t) { return el("option", { value: v }, [t || v]); };
-    var il = el("select", { id: "kim-il" }), ilce = el("select", { id: "kim-ilce" }), cizgi = op("", "──────"); cizgi.disabled = true;
+    var il = el("select", { id: "kim-il" }), cizgi = op("", "──────"); cizgi.disabled = true;
     if (!Y.il) il.appendChild(op("", "İl seç"));
     bas.map(function (x) { return op(x); }).concat(cizgi, Object.keys(I).filter(function (x) { return bas.indexOf(x) < 0; }).map(function (x) { return op(x); })).forEach(function (o) { il.appendChild(o); });
-    var ikinci = el("div", { sinif: "ya" }, [el("label", { "for": "kim-ilce" }, ["İlçe ", el("small", { metin: "(istersen)" })]), ilce]);
-    var bosAd = function () { ilce.options[0].textContent = Y.ilce ? "İlçeyi boş bırak" : "İlçe seç"; };
-    var doldur = function () { ikinci.hidden = !Y.il; ilce.replaceChildren.apply(ilce, [op("", "İlçe seç")].concat(Y.il ? (I[Y.il] || "").split("|").filter(Boolean).map(function (x) { return op(x); }) : [])); ilce.value = Y.ilce; if (!ilce.value) { Y.ilce = ""; ilce.value = ""; } bosAd(); };
-    il.value = Y.il; doldur();
-    il.addEventListener("change", function () { if (!il.value) return; Y.il = il.value; Y.ilce = ""; if (!il.options[0].value) il.options[0].remove(); doldur(); degisince(Y); ikinci.scrollIntoView({ block: "nearest" }); });
-    ilce.addEventListener("change", function () { Y.ilce = ilce.value; bosAd(); degisince(Y); });
-    return { dugum: [el("div", { sinif: "ya" }, [el("label", { "for": "kim-il", metin: "İl" }), il]), ikinci], bagla: function () {
-      if (!window.TaiSecim) return; window.TaiSecim.bagla(il, { baslik: "İl seç", ara: "İl ara" }); window.TaiSecim.bagla(ilce, { baslik: "İlçe seç", ara: "İlçe ara" });
-    } };
+    il.value = Y.il;
+    il.addEventListener("change", function () { if (!il.value) return; Y.il = il.value; if (!il.options[0].value) il.options[0].remove(); degisince(Y); });
+    return { dugum: [el("div", { sinif: "ya" }, [el("label", { "for": "kim-il", metin: "İl" }), il])], bagla: function () { if (window.TaiSecim) window.TaiSecim.bagla(il, { baslik: "İl seç", ara: "İl ara" }); } };
   }
   var YER_BAS = "Hangi ilde yaşıyorsun?";
-  function yerSoz1() { return el("p", null, [el("b", { style: "color:var(--ki)", metin: "Zorunlu değil." }), " Seçimin hesabına yazılmaz. Yalnız hangi il ve ilçeden kaç üyenin girdiğini sayarız."]); }
-  function yerKaydetD(Y, f, ik) { var b = dugme("Kaydet", function () { yerYaz(Y.il, Y.ilce); f(); }, ik); b.disabled = !Y.il; return b; }
+  function yerSoz1() { return el("p", null, [el("b", { style: "color:var(--ki)", metin: "Zorunlu değil." }), " Seçimin hesabına yazılmaz. Yalnız hangi ilden kaç üyenin girdiğini sayarız."]); }
+  function yerKaydetD(Y, f, ik) { var b = dugme("Kaydet", function () { yerYaz(Y.il); f(); }, ik); b.disabled = !Y.il; return b; }
   // eski üye: bir kez, tek pencere
   function yerSor() {
-    var Y = { il: "", ilce: "" }, k = yerKaydetD(Y, kapat), gec = function () { yerGec(); kapat(); }, a = yerAlan(Y, function () { k.disabled = false; });
+    var Y = { il: "" }, k = yerKaydetD(Y, kapat), gec = function () { yerGec(); kapat(); }, a = yerAlan(Y, function () { k.disabled = false; });
     ekran([], [baslik("tai-merhaba.png", YER_BAS), yerSoz1()].concat(a.dugum), [el("div", { sinif: "yi" }, [dugme("Geç", gec, true), k])], gec).classList.add("kisa"); a.bagla();
   }
   // Hesabım'dan: gör, değiştir, kaldır
   function yerDuzenle(don) {
-    var var_ = yerOku(), Y = { il: var_ ? var_.il : "", ilce: var_ ? var_.ilce || "" : "" };
+    var var_ = yerOku(), Y = { il: var_ ? var_.il : "" };
     yerYukle().then(function () { if (!perde) return;
-      if (Y.il && !window.ILCE26[Y.il]) Y.il = Y.ilce = "";
+      if (Y.il && !window.ILCE26[Y.il]) Y.il = "";
       var k = yerKaydetD(Y, don), a = yerAlan(Y, function () { k.disabled = false; });
       ekran([geri(don), bos()], [el("h2", { metin: YER_BAS }), yerSoz1()].concat(a.dugum), [el("div", { sinif: "yi" }, [var_ ? dugme("Kaldır", function () { try { localStorage.removeItem("taifaYer"); } catch (e) {} yerGec(); don(); }, true) : null, k])], don); a.bagla();
     }, function () { if (perde) ekran([geri(don), bos()], [el("h2", { metin: "İl listesi açılamadı" }), el("p", { metin: "İnternetini kontrol edip yeniden dene." })], [dugme("Yeniden dene", function () { yerDuzenle(don); })], don); });
   }
   function yerSatir(don) {
     var y = yerOku();
-    return el("div", { sinif: "kart" }, [el("div", { sinif: "ks" }, [el("span", { sinif: "yd" }, [el("b", { metin: "İl ve ilçe" }), el("span", { metin: y ? yerAdi(y) : "Seçilmedi" })]), el("span", null, [el("button", { sinif: "kl", "aria-label": "İl ve ilçe: " + (y ? "değiştir" : "seç"), onclick: function () { yerDuzenle(don); } }, [y ? "Değiştir" : "Seç"])])])]);
+    return el("div", { sinif: "kart" }, [el("div", { sinif: "ks" }, [el("span", { sinif: "yd" }, [el("b", { metin: "Yaşadığın il" }), el("span", { metin: y ? y.il : "Seçilmedi" })]), el("span", null, [el("button", { sinif: "kl", "aria-label": "Yaşadığın il: " + (y ? "değiştir" : "seç"), onclick: function () { yerDuzenle(don); } }, [y ? "Değiştir" : "Seç"])])])]);
   }
   // yeni üye: bitiş ekranının içinde kart; ayrı ekran yok. Liste gelmezse kart hiç çıkmaz.
   function yerKutu() {
     var yer = el("div", { sinif: "kart", hidden: "" }); if (!yerSorulacak()) return yer;
     yerYukle().then(function () { if (!yer.isConnected) return;
-      var Y = { il: "", ilce: "" }, D1 = { Y: Y, gordu: false }, bitti = function () { yerKart = null; };
-      var k = yerKaydetD(Y, function () { bitti(); var p = el("p", { role: "status", tabindex: "-1", style: "margin:0;outline:0" }, [el("b", { style: "color:var(--ki)", metin: yerAdi(Y) }), " kaydedildi."]); yer.replaceChildren(p); p.focus({ preventScroll: true }); }, true);
+      var Y = { il: "" }, D1 = { Y: Y, gordu: false }, bitti = function () { yerKart = null; };
+      var k = yerKaydetD(Y, function () { bitti(); var p = el("p", { role: "status", tabindex: "-1", style: "margin:0;outline:0" }, [el("b", { style: "color:var(--ki)", metin: Y.il }), " kaydedildi."]); yer.replaceChildren(p); p.focus({ preventScroll: true }); }, true);
       var a = yerAlan(Y, function () { k.disabled = false; });
       [el("h3", { sinif: "yb", metin: YER_BAS }), yerSoz1()].concat(a.dugum, el("div", { sinif: "yi" }, [dugme("Geç", function () { bitti(); yerGec(); yer.remove(); var b = perde && perde.querySelector(".kd"); if (b) b.focus({ preventScroll: true }); }, true), k])).forEach(function (x) { yer.appendChild(x); });
       yer.hidden = false; a.bagla(); yerKart = D1;
@@ -443,7 +436,7 @@
   function sayfaUygun() {
     return !/^\/(kvkk|gizlilik|kutum|sinifim)(\.html)?$/.test(location.pathname) && !acikAnaliz() && !/^#s=/.test(location.hash) && !/[?&](kod|ogretmen)=/.test(location.search);
   }
-  // bilgisi olan üyeye il ve ilçe bir kez sorulur; başka bir pencere açıksa ya da liste gelmezse o açılışta geçilir, kayıt yazılmaz
+  // bilgisi olan üyeye il bir kez sorulur; başka bir pencere açıksa ya da liste gelmezse o açılışta geçilir, kayıt yazılmaz
   async function yerBak() {
     if (!yerSorulacak() || !sayfaUygun()) return;
     try { await yerYukle(); } catch (e) { return; }

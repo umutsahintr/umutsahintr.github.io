@@ -982,7 +982,7 @@
         var z = ["s" + Math.floor((Date.now() / 3600000 + 3) % 24 / 3) + "g" + (/^([5-9]|1[0-2])$/.test(sinif) ? sinif : "0"),
           "c" + (!dokun ? "p" : dar < 600 ? "t" : "b"), "k" + (once === gun ? 0 : geri ? 2 : 1), "u" + (localStorage.getItem("taifaUid") ? 1 : 0)];
         artir("ziyaret/" + gun + "_" + sayfa + "_" + kaynak, { gun: gun, sayfa: sayfa, kaynak: kaynak, z: z.join(".") }, ["n"].concat(z));
-        var ot = js("taifaYer"); if (ot.il && localStorage.getItem("taifaUid")) yer("uye", ot.il, ot.ilce);   // üyenin isterse seçtiği il, ilçe (kimsin.js); yalnız cihazda durur, hesaba gitmez
+        var ot = js("taifaYer"); if (ot.il && localStorage.getItem("taifaUid")) yer("uye", ot.il);   // üyenin isterse seçtiği il; ilçe sayılmaz (kimsin.js); yalnız cihazda durur, hesaba gitmez
       })();
 
       // Kullanım: sayfaların kendi koduna dokunmadan, düğmesinden anlaşılır. Oturumda iş başına bir kez.
