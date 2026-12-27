@@ -49,6 +49,11 @@ select.sp-alt{pointer-events:none}`;
   var KL = false; // son hareket klavyeyle miydi: odak çerçevesi yalnız klavyede görünür
   addEventListener('keydown', function(){ KL = true; }, true); addEventListener('pointerdown', function(){ KL = false; }, true);
   addEventListener('focusout', function(e){ if (e.target.classList) e.target.classList.remove('sp-fare'); }, true);
+  var geriBek = false, ger = null, kapatF = null, acikF = null;
+  addEventListener('popstate', function(e){
+    if (geriBek) { e.stopImmediatePropagation(); geriBek = false; if (ger) ger(); return; }
+    if (acikF && acikF()) { e.stopImmediatePropagation(); kapatF(true); }
+  }, true);
   function kur(){
   var OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>', TIK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5L19.5 7"/></svg>', X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
   var d = document.createElement('dialog'); d.className = 'sp'; d.setAttribute('aria-labelledby', 'sp-b');
@@ -57,14 +62,14 @@ select.sp-alt{pointer-events:none}`;
     + '<div class="sp-s" hidden></div><div class="sp-l" id="sp-l" role="listbox" aria-labelledby="sp-b" tabindex="0"></div><div class="sp-f" role="group" aria-label="Harfe git"></div>';
   document.body.appendChild(d);
   var bas = d.querySelector('h2'), ara = d.querySelector('.sp-a'), q = ara.querySelector('input'), sil = ara.querySelector('button'), sut = d.querySelector('.sp-s'), l = d.querySelector('.sp-l'), hf = d.querySelector('.sp-f');
-  var S = null, B = null, O = [], et = -1, geriBek = false, vv = window.visualViewport;
+  var S = null, B = null, O = [], et = -1, vv = window.visualViewport;
   var tel = function(){ return innerWidth < 768; };
 
   function sade(s){ return s.toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/î/g,'i').replace(/û/g,'u'); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   var AY = new WeakMap(), no = 0, V = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
   function adBul(s){ // pencerenin başlığı: listenin sayfadaki adı
-    var e = s.id && document.querySelector('label[for="' + s.id + '"]'), k = s.closest('label'), t = s.getAttribute('aria-label') || (e && e.textContent) || '';
+    var e = s.id && s.getRootNode().querySelector('label[for="' + s.id + '"]'), k = s.closest('label'), t = s.getAttribute('aria-label') || (e && e.textContent) || '';
     if (!t && k) { k = k.cloneNode(true); k.querySelectorAll('select,button,input').forEach(function(x){ x.remove(); }); t = k.textContent; }
     return t.replace(/\s+/g, ' ').trim() || 'Seç';
   }
@@ -82,7 +87,7 @@ select.sp-alt{pointer-events:none}`;
   // Kendiliğinden bağlama (öbür sayfalar): liste sayfada olduğu gibi durur, üstüne saydam düğme oturur ve bu pencereyi açar
   function ort(s){
     if (AY.has(s) || s.classList.contains('sp-k') || s.multiple || s.size > 1 || s.hasAttribute('data-yalin') || !s.parentNode) return;
-    var b = document.createElement('button'), p = s.parentNode, et = s.id && document.querySelector('label[for="' + s.id + '"]'), ad = adBul(s);
+    var b = document.createElement('button'), p = s.parentNode, et = s.id && s.getRootNode().querySelector('label[for="' + s.id + '"]'), ad = adBul(s);
     AY.set(s, {baslik:ad, ara:'Ara'}); b.type = 'button'; b.className = 'sp-ort'; b.id = (s.id || 'sp' + (++no)) + '-ac'; b.setAttribute('aria-haspopup', 'dialog');
     if (getComputedStyle(p).position === 'static') p.style.position = 'relative';
     s.classList.add('sp-alt'); s.tabIndex = -1; s.setAttribute('aria-hidden', 'true'); s.insertAdjacentElement('afterend', b); if (et) et.htmlFor = b.id;
@@ -92,14 +97,14 @@ select.sp-alt{pointer-events:none}`;
     s.focus = function(o){ b.focus(o); }; s.addEventListener('focus', function(){ b.focus(); }); s.addEventListener('change', yazd);
     new MutationObserver(function(){ yerles(); yazd(); }).observe(s, {childList:true, attributes:true, attributeFilter:['disabled', 'hidden', 'style']});
     if (window.ResizeObserver) { var r = new ResizeObserver(yerles); r.observe(s); r.observe(p); }
-    b.addEventListener('pointerenter', yerles); b.addEventListener('click', function(e){ e.preventDefault(); ac(s, b); }); yerles(); yazd();
+    b.addEventListener('pointerenter', yerles); b.addEventListener('click', function(e){ e.preventDefault(); ac(s, b); }); yerles(); yazd(); if (s.getRootNode().activeElement === s) b.focus({preventScroll:true});
   }
 
   function topla(){
     var A = AY.get(S), ust = -1; O = [];
     [].forEach.call(S.options, function(o){
       if (o.disabled) { ust = O.length; return; } // çizgi: üstündekiler (büyük üç il) harf başlığı almaz
-      if (!o.value && !S.value && /(seç|ekle)(…|\.\.\.)?$|^Yükleniyor/i.test(o.textContent.trim())) return; // "İl seç…" bir seçenek değildir
+      if (o.selected && (!o.value || o.value === '__') && /(seç|ekle)( —|…|\.\.\.)?$|^Taşı$|^Yükleniyor/i.test(o.textContent.trim())) return; // "İl seç…" bir seçenek değildir
       var g = o.parentNode.tagName === 'OPTGROUP' ? o.parentNode.label : '', x = {v:o.value, ad:o.textContent.trim(), not:'', sag:'', il:'', g:g}; if (A.satir) A.satir(x, o);
       x.s = ' ' + sade([x.ad, x.not, x.il].join(' ')).replace(/[^a-z0-9]+/g, ' '); O.push(x);
     });
@@ -149,10 +154,10 @@ select.sp-alt{pointer-events:none}`;
   }
   function kapat(gecmisten){
     if (!d.open) return; d.close(); document.documentElement.style.overflow = ''; if (B) { B.classList.toggle('sp-fare', !KL); B.focus({preventScroll:true}); }
-    if (!gecmisten && history.state && history.state.secim) { geriBek = true; history.back(); setTimeout(function(){ geriBek = false; }, 400); }
+    if (!gecmisten && history.state && history.state.secim) { geriBek = true; history.back(); setTimeout(function(){ if (!geriBek) return; geriBek = false; if (ger) ger(); }, 400); }
   }
-  function sec(i){ var s = S, v = O[i].v; kapat(); if (s.value !== v) { s.value = v; s.dispatchEvent(new Event('change', {bubbles:true})); } }
-  addEventListener('popstate', function(){ if (geriBek) { geriBek = false; return; } kapat(true); });
+  function sec(i){ var s = S, v = O[i].v; kapat(); if (s.value === v) return; s.value = v; ger = function(){ ger = null; s.dispatchEvent(new Event('change', {bubbles:true})); }; if (!geriBek) ger(); }
+  kapatF = kapat; acikF = function(){ return d.open; };
   d.addEventListener('cancel', function(e){ e.preventDefault(); kapat(); }); d.addEventListener('close', function(){ document.documentElement.style.overflow = ''; });
   q.addEventListener('input', diz); l.addEventListener('scroll', harf, {passive:true});
   d.addEventListener('click', function(e){
@@ -174,11 +179,15 @@ select.sp-alt{pointer-events:none}`;
   addEventListener('resize', yer); if (vv) { vv.addEventListener('resize', yer); vv.addEventListener('scroll', yer); }
     window.TaiSecim.bagla = bagla;
     // sonradan çizilen listeler de bağlanır
-    var tara = function(){ document.querySelectorAll('select:not(.sp-k):not(.sp-alt)').forEach(ort); };
+    var tara = function(kok){ (kok && kok.querySelectorAll ? kok : document).querySelectorAll('select:not(.sp-k):not(.sp-alt)').forEach(ort); };
+    window.TaiSecim.izle = function(kok){ // gölge kök: sayfanın dışında çizilen ekran
+      var c = st.textContent.split('\n').filter(function(l){ return /^\.sp-ort|^select\.sp-alt/.test(l); }).join(''), koy = function(){ if (kok.querySelector('style[data-sp]')) return; var e = document.createElement('style'); e.dataset.sp = 1; e.textContent = c; kok.appendChild(e); };
+      var bak = function(){ koy(); tara(kok); }; bak(); new MutationObserver(bak).observe(kok, {childList:true, subtree:true});
+    };
     window.TaiSecim.tara = tara;
-    if (!document.documentElement.hasAttribute('data-secim-elle')) { tara(); new MutationObserver(tara).observe(document.body, {childList:true, subtree:true}); }
+    if (!document.documentElement.hasAttribute('data-secim-elle')) { tara(); new MutationObserver(function(){ tara(); }).observe(document.body, {childList:true, subtree:true}); }
   }
-  window.TaiSecim = {bagla:function(s, A){ kur1(); window.TaiSecim.bagla(s, A); }};
+  window.TaiSecim = {bagla:function(s, A){ kur1(); window.TaiSecim.bagla(s, A); }, izle:function(k){ kur1(); window.TaiSecim.izle(k); }};
   var k = false, kur1 = function(){ if (!k) { k = true; kur(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur1); else kur1();
 })();
