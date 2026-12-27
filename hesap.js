@@ -121,6 +121,7 @@
         if (!onay) { hazirlaniyor = false; await U.signOut(auth); return; }   // hiçbir şey yazılmadı
         var simdi = Date.now();
         await F.setDoc(ref, { olusturma: (v && v.olusturma) || simdi, sonGiris: simdi, onay: { surum: ONAY_SURUM, tarih: simdi, veli: onay.veli } });
+        if (!v) SAY.olay("uye-ol");
       } else {
         await F.setDoc(ref, { olusturma: v.olusturma || Date.now(), sonGiris: Date.now(), onay: v.onay });
       }
@@ -923,34 +924,77 @@
     }
   }
 
-  /* 2026-12-18: ziyaret sayacı (menu.js her sayfaya hesap.js'i ekler). Kimliksiz: yalnız "gün + sayfa + nereden geldi (beş sınıf)" belgesi 1 artar
-     (firestore.rules "ziyaret"). Ad, IP, çerez, cihaz bilgisi yok. Sayılmaz: yerel deneme, otomatik tarayıcı, "izleme" kapalıysa,
-     site sahibinin kendi cihazı (taifaSahip), aynı oturumda aynı sayfanın ikinci açılışı. Okuyan yalnız site sahibi (kutum.html). */
-  (function () {
+  /* 2026-12-18: ziyaret sayacı (menu.js her sayfaya hesap.js'i ekler). Kimliksiz: yalnız "gün + sayfa + nereden geldi" belgesinin sayıları 1 artar (firestore.rules "ziyaret").
+     2026-12-27 (kullanıcı): aynı yazmada 3 saatlik dilim + seçili sınıf, cihaz türü, ilk kez / geri gelen, üye mi; ayrıca "olay" (iş) ve "yer" (il, ilçe) sayıları.
+     Ad, IP, çerez, kesin saat yok. Sayılmaz: yerel deneme, otomatik tarayıcı, "izleme" kapalıysa, site sahibinin kendi cihazı (taifaSahip), aynı oturumda aynı sayfanın ikinci açılışı. Okuyan yalnız site sahibi (kutum.html). */
+  var SAY = (function () {
+    var bos = { olay: function () {} };
     try {
-      if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || navigator.webdriver || navigator.doNotTrack === "1") return;
-      if (localStorage.getItem("taifaSahip") === "1") return;
+      if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || navigator.webdriver || navigator.doNotTrack === "1") return bos;
+      if (localStorage.getItem("taifaSahip") === "1") return bos;
+      var gunu = function () { return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" }); };
+      var kok = "projects/" + AYAR.projectId + "/databases/(default)/documents";
+      // alan: yazılan sözler; sayi: 1 artan sayılar
+      var artir = function (yol, alan, sayi) {
+        if (localStorage.getItem("taifaSahip") === "1") return;
+        var f = {}; Object.keys(alan).forEach(function (a) { f[a] = { stringValue: alan[a] }; });
+        fetch("https://firestore.googleapis.com/v1/" + kok + ":commit?key=" + AYAR.apiKey, {
+          method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ writes: [{ update: { name: kok + "/" + yol, fields: f }, updateMask: { fieldPaths: Object.keys(alan) },
+            updateTransforms: sayi.map(function (a) { return { fieldPath: a, increment: { integerValue: "1" } }; }) }] })
+        }).catch(function () {});
+      };
+      var js = function (a) { try { return JSON.parse(localStorage.getItem(a)) || {}; } catch (e) { return {}; } };
+      var olay = function (ad) {
+        try { if (sessionStorage.getItem("taifaO:" + ad)) return; sessionStorage.setItem("taifaO:" + ad, "1"); var g = gunu(); artir("olay/" + g + "_" + ad, { gun: g, ad: ad }, ["n"]); } catch (e) {}
+      };
+      // yer: cihaz başına günde bir; üyenin yazdığı, LGS sayfasında seçilenden önce gelir
+      var yer = function (kim, il, ilce) {
+        var g = gunu(); if (!il || localStorage.getItem("taifaYerGun") === g) return; localStorage.setItem("taifaYerGun", g);
+        ilce = ilce || "-"; artir("yer/" + g + "_" + kim + "_" + il + "_" + ilce, { gun: g, kim: kim, il: il, ilce: ilce }, ["n"]);
+      };
+
       var yol = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/^\/|\/$/g, "");
       // 2026-12-22 (kullanıcı: "ne varsa sayacak"): liste yok, hesap.js'i yükleyen her sayfa sayılır (yeni sayfalar da). Biçim firestore.rules ziyaretSayfa ile aynı.
-      if (yol !== "" && !/^[a-z0-9-]{1,40}$/.test(yol)) return;
-      var sayfa = yol === "" ? "index" : yol;
-      var anahtar = "taifaZ:" + sayfa;
-      if (sessionStorage.getItem(anahtar)) return;
-      sessionStorage.setItem(anahtar, "1");
-      var kaynak = "dogrudan", ref = document.referrer;
-      if (ref) {
-        var h = ""; try { h = new URL(ref).hostname.toLowerCase(); } catch (e) {}
-        kaynak = h === location.hostname ? "site" : /(^|\.)google\./.test(h) ? "google" : /(^|\.)instagram\.com$/.test(h) ? "instagram" : h ? "diger" : "dogrudan";
-      }
-      var gun = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
-      var kok = "projects/" + AYAR.projectId + "/databases/(default)/documents";
-      var s = function (v) { return { stringValue: v }; };
-      fetch("https://firestore.googleapis.com/v1/" + kok + ":commit?key=" + AYAR.apiKey, {
-        method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ writes: [{ update: { name: kok + "/ziyaret/" + gun + "_" + sayfa + "_" + kaynak, fields: { gun: s(gun), sayfa: s(sayfa), kaynak: s(kaynak) } },
-          updateMask: { fieldPaths: ["gun", "sayfa", "kaynak"] }, updateTransforms: [{ fieldPath: "n", increment: { integerValue: "1" } }] }] })
-      }).catch(function () {});
-    } catch (e) {}
+      if (yol === "" || /^[a-z0-9-]{1,40}$/.test(yol)) (function () {
+        var sayfa = yol === "" ? "index" : yol, anahtar = "taifaZ:" + sayfa;
+        if (sessionStorage.getItem(anahtar)) return;
+        sessionStorage.setItem(anahtar, "1");
+        var kaynak = "dogrudan", ref = document.referrer;
+        if (ref) {
+          var h = ""; try { h = new URL(ref).hostname.toLowerCase(); } catch (e) {}
+          kaynak = h === location.hostname ? "site" : /(^|\.)google\./.test(h) ? "google" : /(^|\.)instagram\.com$/.test(h) ? "instagram" : /whatsapp/.test(h) ? "whatsapp" : h ? "diger" : "dogrudan";
+        }
+        if (kaynak !== "site" && /[?&]k=wp(&|$)/.test(location.search)) kaynak = "whatsapp";   // paylaşılan bağlantının işareti
+        var gun = gunu(), once = localStorage.getItem("taifaGelis"), geri = !!once;
+        // sayım yeni açıldığında siteyi önceden kullanan cihaz "ilk kez" sayılmasın
+        if (!once) for (var i = 0; i < localStorage.length; i++) if (/^(karne|taifa(Sinif|Kim|Uid|Kutu))/.test(localStorage.key(i))) geri = true;
+        localStorage.setItem("taifaGelis", gun);
+        var sinif = String(js("taifaSinif").a || ""), dar = Math.min(screen.width, screen.height), dokun = !!(window.matchMedia && matchMedia("(pointer:coarse)").matches);
+        var z = ["s" + Math.floor((Date.now() / 3600000 + 3) % 24 / 3) + "g" + (/^([5-9]|1[0-2])$/.test(sinif) ? sinif : "0"),
+          "c" + (!dokun ? "p" : dar < 600 ? "t" : "b"), "k" + (once === gun ? 0 : geri ? 2 : 1), "u" + (localStorage.getItem("taifaUid") ? 1 : 0)];
+        artir("ziyaret/" + gun + "_" + sayfa + "_" + kaynak, { gun: gun, sayfa: sayfa, kaynak: kaynak, z: z.join(".") }, ["n"].concat(z));
+        var kim = js("taifaKim"); if (kim.il) yer("uye", kim.il, kim.ilce);
+      })();
+
+      // Kullanım: sayfaların kendi koduna dokunmadan, düğmesinden anlaşılır. Oturumda iş başına bir kez.
+      var TIK = [["[data-ck=pdf],[data-ck=xls],[data-ck=wa],[data-pp]", "plan-cikti"], ["#dvb", "devlet-dip"], ["#h-yap,.islem #yaz", "tercih-liste"]];
+      document.addEventListener("click", function (e) { var t = e.target; if (!t || !t.closest) return; TIK.forEach(function (x) { if (t.closest(x[0])) olay(x[1]); }); }, true);
+      var secili = null;
+      document.addEventListener("change", function (e) {
+        var t = e.target, id = t && t.id; if (!t) return;
+        if (id === "dosya" && t.files && t.files.length) olay("karne-sec");
+        else if (yol === "yks-netleri" && (id === "kb" || id === "ku") && t.value) olay("bolum-sec");
+        else if (/^(lgs|yks)-puan$/.test(yol) && t.tagName === "INPUT" && t.value !== "") olay("puan-hesap");
+        if (/^[ls]-il(ce)?$/.test(id || "") && /^lgs-/.test(yol)) {
+          var o = id.charAt(0), al = function (x) { var s = document.getElementById(o + x); return s && s.value !== "" ? s.options[s.selectedIndex].text.trim() : ""; };
+          var il = al("-il"), ilce = id.slice(-2) === "ce" ? al("-ilce") : "";
+          if (!secili || secili[0] !== il || !secili[1]) secili = il ? [il, ilce] : null;   // ilin ilk seçilen ilçesi
+        }
+      }, true);
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && secili) { try { yer("lgs", secili[0], secili[1]); } catch (e) {} secili = null; } });
+      return { olay: olay };
+    } catch (e) { return bos; }
   })();
 
   window.Hesap = {
