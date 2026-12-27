@@ -751,9 +751,17 @@
         cb(L, s.docChanges().map(function (c) { return { tur: c.type, v: c.doc.data(), eski: c.oldIndex }; }));
       }, function () { cb(null, []); });
     },
+    // 2026-12-27: araç kullanımı ve yakınlık sayıları (firestore.rules "olay", "yer": yalnız yönetici okur); ziyaret gibi canlı, hata olursa cb(null)
+    olay: function (cb) { return kutuDinle("olay", cb); },
+    yer: function (cb) { return kutuDinle("yer", cb); },
     // gelen kutusu açılınca: bakış saati şimdi olur, rozet yalnız bekleyen karneyi sayar
     bakildi: function () { lsYaz("taifaKutuBakis", String(Date.now())); if (kutuSon) kutuGoster(kutuSay(kutuSon)); }
   };
+
+  async function kutuDinle(ad, cb) {
+    if (!(await yoneticiMi())) throw new Error("yetki");
+    return F.onSnapshot(F.collection(db, ad), function (s) { var L = []; s.forEach(function (d) { L.push(d.data()); }); cb(L); }, function () { cb(null); });
+  }
 
   // ---------- geri bildirim (2026-12-23, kullanıcı: "üye olanlara bu hakkı verelim") ----------
   // Yalnız üye yazar (firestore.rules "geribildirim"): belge adı uid_gün_no, günde en çok 5. Yönetici okur ve siler (kutum.html); üye yalnız kendininkini siler (hesap silinince).
