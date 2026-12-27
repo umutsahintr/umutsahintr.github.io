@@ -264,7 +264,7 @@
   nav.setAttribute("aria-label", "Menü");
   // solda logo (ana sayfaya götürür); "Ana Sayfa" düğmesi de kalır
   var logo = document.createElement("a"); logo.className = "umut-logo"; logo.href = "/"; logo.setAttribute("aria-label", "TaiFA ana sayfa");
-  var li = document.createElement("img"); li.src = DESTEK && tema === "koyu" ? "/gorsel/logo-koyu.png" : "/gorsel/logo.png"; li.alt = "TaiFA"; li.width = 103; li.height = 34; logo.appendChild(li); nav.appendChild(logo);
+  var li = document.createElement("img"); li.src = html.getAttribute("data-tema") === "koyu" ? "/gorsel/logo-koyu.png" : "/gorsel/logo.png"; li.alt = "TaiFA"; li.width = 103; li.height = 34; logo.appendChild(li); nav.appendChild(logo);
   // 2026-12-23 (kullanıcı, görselle onayladı) PC üst bandı: sol menünün yerine iki satır, üstte sabit. Üst satır: logo, seçilen sınıf, herkese açık araçlar, hesap.
   // Alt satır: yalnız seçilen sınıfın araçları. Seçim "taifaSinif" = { l: ["8","10"], a: "8" }, yalnız bu cihazda. Sayfalar kilitlenmez: başka sınıfın sayfası da açılır.
   // Telefon ve tablet bandı (#umut-modul-nav) aynı seçimi kullanır. Taslak: belgeler/arayuz_onerisi/ust_bant_2026-12-23/
