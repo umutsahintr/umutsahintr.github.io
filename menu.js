@@ -144,7 +144,7 @@
   // 2026-12-23 (kullanıcı, görselle onayladı): telefon ve tablette tek sıralık bant: logo, sınıf, Menü, hesap. Eski üç sıralık şerit ve açılır listeler kalktı.
   // Sınıf ve Menü alttan açılan pencerelerdir (dialog.tb-p). Önceki: _eski/2026-12-23_telefon_bandi_oncesi/
   var NV = "#umut-modul-nav", YZ = "'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif", DAR = "@media not all and " + GENIS;
-  var css =
+  var css = "summary{-webkit-user-select:none;user-select:none}" + // hızlı iki kez basınca açılan yazı seçili kalmasın (kullanıcı, 2026-12-27)
     // sayfa, menü yüksekliği kadar aşağıdan başlar (sayfanın kendi yükseklik ayarı menüyü etkilemez)
     "html{padding-top:var(--umut-nav-h,60px)!important;scroll-padding-top:calc(var(--umut-nav-h,0px) + var(--tai-bas-h,0px))}" +
     NV + "{--tb-y:var(--yuzey,#fff);--tb-i:var(--yazi,#0B1F44);--tb-c:var(--cizgi,#DCE3EE);--tb-k:transparent;--tb-v:#0B1F44;--tb-vy:#fff;" +

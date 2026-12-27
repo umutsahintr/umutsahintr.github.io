@@ -679,13 +679,17 @@
       if (d.id === kul.uid) return; var x = d.data() || {};
       uyeler.push({ o: +x.olusturma || 0, s: +x.sonGiris || 0 });
     });
-    try {
-      var t = await kul.getIdToken();
-      var c = await (await fetch(KUTU_URL, { method: "POST", body: JSON.stringify({ islem: "ozet", t: t }) })).json();
-      if (c && c.ok && Array.isArray(c.liste)) { karne = c.liste; sahip = c.sahip === true; } /* sahip: analizi başlatma düğmesi yalnız site sahibinde */ else karneHata = (c && c.hata) || "cevap yok";
-    } catch (e) { karneHata = "ulaşılamadı"; }
+    // karne kutusu ilk seferde cevap vermezse iki kez daha sorulur (telefonda bağlantı o an kopuk olabiliyor; kullanıcı, 2026-12-27)
+    for (var dn = 0; dn < 3 && !karne; dn++) {
+      if (dn) await new Promise(function (y) { setTimeout(y, dn * 1500); });
+      try {
+        var ks = new AbortController(), sa = setTimeout(function () { ks.abort(); }, 15000), c;
+        try { c = await (await fetch(KUTU_URL, { method: "POST", body: JSON.stringify({ islem: "ozet", t: await kul.getIdToken() }), signal: ks.signal })).json(); } finally { clearTimeout(sa); }
+        if (c && c.ok && Array.isArray(c.liste)) { karne = c.liste; sahip = c.sahip === true; karneHata = ""; } /* sahip: analizi başlatma düğmesi yalnız site sahibinde */ else karneHata = (c && c.hata) || "cevap yok";
+      } catch (e) { karneHata = "bağlantı yok"; }
+    }
     var r = { u: kul.uid, z: Date.now(), uyeler: uyeler, karne: karne, karneHata: karneHata, sahip: sahip, geriZ: geriZ, basZ: basZ };
-    try { sessionStorage.setItem(ok, JSON.stringify(r)); } catch (e) {}
+    if (karne) try { sessionStorage.setItem(ok, JSON.stringify(r)); } catch (e) {}   // yarım cevap saklanmaz
     return r;
   }
   function kutuBakis() { var v = +lsOku("taifaKutuBakis"); return v > 0 ? v : Date.now() - 86400000; } // ilk kez: son 24 saat
