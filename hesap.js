@@ -179,7 +179,7 @@
   async function ilkEsitleme(u) {
     var bulut = await bulutuOku(u.uid);
     if (lsOku("taifaUid") !== u.uid) {
-      if (lsOku("taifaUid")) ["taifaKim", "taifaKimUyg", "taifaKimSonra", "taifaSinifTaslak", "karneOgrenciler", "karneTakmaAd", "karneMezun", "karnePano", "karneIslenen", "taifaSinifIslenen", "taifaSinif", "taifaBolumNet", "taifaOgretmenKart"].forEach(lsSil);   // önceki hesabın öğrenci adları yeni hesaba geçmesin
+      if (lsOku("taifaUid")) ["taifaKim", "taifaKimUyg", "taifaKimSonra", "taifaSinifTaslak", "karneOgrenciler", "karneTakmaAd", "karneMezun", "karnePano", "karneIslenen", "taifaSinifIslenen", "taifaSinif", "taifaBolumNet", "taifaOgretmenKart", "taifaYer", "taifaYerSor"].forEach(lsSil);   // önceki hesabın öğrenci adları yeni hesaba geçmesin
       // bu cihaz bu hesapla ilk kez eşitleniyor: cihazdakileri habersiz yükleme
       // yalnız deneme karnesi varsa sorulur (ortak bilgisayarda başkasının karnesi hesaba geçmesin); ayar ve kodlar sorulmadan eklenir
       // (2026-12-08, kullanıcı: "plan/ayar kayıtları" sorusu kafa karıştırıyordu)
@@ -364,7 +364,7 @@
 
   // ---------- cihazdaki kayıtları sil (çıkışta) ----------
   function yereliTemizle() {
-    IZINLI.concat([DENEME, "taifaIz", "taifaZaman", "taifaUid", "taifaKimUyg", "taifaKimSonra", "taifaSinifTaslak", "karneOgrenciler", "karneTakmaAd", "karneMezun", "karnePano", "karneIslenen", "taifaSinifIslenen", "taifaSinif", "taifaBolumNet", "taifaOgretmenKart"]).forEach(lsSil);
+    IZINLI.concat([DENEME, "taifaIz", "taifaZaman", "taifaUid", "taifaKimUyg", "taifaKimSonra", "taifaSinifTaslak", "karneOgrenciler", "karneTakmaAd", "karneMezun", "karnePano", "karneIslenen", "taifaSinifIslenen", "taifaSinif", "taifaBolumNet", "taifaOgretmenKart", "taifaYer", "taifaYerSor"]).forEach(lsSil);
     // rehber öğretmen: öğrenci başına tutulan plan ve işaretler ("ogrt|…") ile sekmede açık öğrenci
     try { Object.keys(localStorage).forEach(function (k) { if (k.slice(0, 5) === "ogrt|") lsSil(k); }); } catch (e) {}
     try { sessionStorage.removeItem("taifaOgretmenAc"); sessionStorage.removeItem("taifaSinifDon"); } catch (e) {}
@@ -982,7 +982,7 @@
         var z = ["s" + Math.floor((Date.now() / 3600000 + 3) % 24 / 3) + "g" + (/^([5-9]|1[0-2])$/.test(sinif) ? sinif : "0"),
           "c" + (!dokun ? "p" : dar < 600 ? "t" : "b"), "k" + (once === gun ? 0 : geri ? 2 : 1), "u" + (localStorage.getItem("taifaUid") ? 1 : 0)];
         artir("ziyaret/" + gun + "_" + sayfa + "_" + kaynak, { gun: gun, sayfa: sayfa, kaynak: kaynak, z: z.join(".") }, ["n"].concat(z));
-        var kim = js("taifaKim"); if (kim.il) yer("uye", kim.il, kim.ilce);
+        var ot = js("taifaYer"); if (ot.il && localStorage.getItem("taifaUid")) yer("uye", ot.il, ot.ilce);   // üyenin isterse seçtiği il, ilçe (kimsin.js); yalnız cihazda durur, hesaba gitmez
       })();
 
       // Kullanım: sayfaların kendi koduna dokunmadan, düğmesinden anlaşılır. Oturumda iş başına bir kez.

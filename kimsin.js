@@ -3,6 +3,7 @@
    { v:1, r:"ogrenci"|"veli"|"ogretmen", o:[{ad, soyad, s:"5".."12"|"m"}], z }   (m = mezun)
    Cihazda bundan üretilenler: karneOgrenciler (karne sayfası), taifaSinif (üst bant), karneMezun.
    Eski üye: öğrenciler kayıtlı denemelerin adlarından hazır gelir; hiçbir deneme silinmez. İki türlü yazılmış ad sorularak birleştirilir (adTasi).
+   İl ve ilçe (2026-12-27, isteğe bağlı): "taifaYer" {il, ilce, z}; "Geç" denince "taifaYerSor". İkisi de yalnız cihazda durur, taifaKim'e yazılmaz. Liste /ilce26.js.
    Öğretmen: başvuru ogretmenbasvuru/<uid>, onayı site sahibi verir (kutum.html); sınıf taslağı onaya kadar yalnız cihazda (taifaSinifTaslak). */
 (function () {
   "use strict";
@@ -143,7 +144,9 @@
     "#kim .sy{display:flex;align-items:center;gap:18px;margin:0 0 14px}#kim .sy button{width:48px;height:48px;border:1px solid var(--kc);border-radius:12px;background:var(--ky);color:var(--ki);font-size:22px;font-weight:700}#kim .sy button:disabled{opacity:.4}#kim .sy b{min-width:28px;text-align:center;font-size:26px}" +
     "#kim .nt{padding:12px 14px;border-radius:14px;background:var(--kv);color:var(--ki)}#kim .ht{margin:0 0 10px;color:#B42318;font-weight:600}html[data-tema=koyu] #kim .ht{color:#FFB4AB}#kim .ht:empty{display:none}" +
     "#kim button:focus-visible,#kim a:focus-visible,#kim input:focus-visible,#kim select:focus-visible,#kim textarea:focus-visible{outline:3px solid #FF7A00;outline-offset:2px}" +
-    "@media(max-width:560px){#kim{padding:0;align-items:stretch}#kim .kk{max-width:none;border:0;border-radius:0}#kim .ko{padding:10px 18px 18px}#kim .ka{padding:12px 18px 18px}}";
+    "#kim .kk{outline:0}#kim .sp-fare:focus-visible{outline:0}#kim .ku:empty{display:none}#kim .ku:empty~.kb{margin-top:8px}#kim .yb{margin:0 0 8px;font:700 21px/1.2 'Bricolage Grotesque','Onest',system-ui,sans-serif;color:var(--ki)}#kim .ya{margin:0 0 14px}#kim .yi{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}#kim .yi .kd{margin:0}#kim .kart .ks>.yd{min-width:0;flex:1 1 180px}#kim .yd b,#kim .yd span{display:block;overflow-wrap:anywhere}#kim .yd span{color:var(--ki2)}" +
+    "#kim .sp-b{width:100%;min-height:52px;margin-top:6px;padding:10px 14px;border:1px solid var(--kc);border-radius:12px;background:var(--ky);color:var(--ki);font-size:18px;font-weight:600}#kim .kart .sp-b{background:var(--kz)}#kim .sp-b:hover{border-color:#FF7A00}" +
+    "@media(max-width:560px){#kim{padding:0;align-items:stretch}#kim .kk{max-width:none;border:0;border-radius:0}#kim .ko{padding:10px 18px 18px}#kim .ka{padding:12px 18px 18px}#kim .kk.kisa{align-self:center;width:auto;flex:1;margin:0 12px;max-height:calc(100% - 24px);border:1px solid var(--kc);border-radius:24px}}";
 
   function el(t, o, c) {
     var e = document.createElement(t); if (t === "button") e.type = "button";
@@ -157,14 +160,14 @@
       if (!document.getElementById("kim-stil")) { var s = el("style", { id: "kim-stil" }); s.textContent = CSS; document.head.appendChild(s); }
       once = document.activeElement; perde = el("div", { id: "kim" }); document.body.appendChild(perde); document.documentElement.style.overflow = "hidden"; document.addEventListener("keydown", tus);
     }
-    kacis = kac || null;
+    kacis = kac || null; yerKart = null;
     var kutu = el("div", { sinif: "kk", role: "dialog", "aria-modal": "true", tabindex: "-1" }, [el("div", { sinif: "ko" }, [el("div", { sinif: "ku" }, ust)].concat(orta)), el("div", { sinif: "ka" }, alt || [])]);
     var h = kutu.querySelector("h2"); if (h) { h.id = "kim-bas"; kutu.setAttribute("aria-labelledby", "kim-bas"); }
     perde.replaceChildren(kutu); try { kutu.focus({ preventScroll: true }); } catch (e) {}
     return kutu;
   }
   function kapat() {
-    if (!perde) return; perde.remove(); perde = null; document.documentElement.style.overflow = ""; document.removeEventListener("keydown", tus);
+    if (!perde) return; yerBirak(); perde.remove(); perde = null; document.documentElement.style.overflow = ""; document.removeEventListener("keydown", tus);
     if (once && once.focus) try { once.focus({ preventScroll: true }); } catch (e) {}
     if (degisti && /^\/karnemi-analiz-et(\.html)?$/.test(location.pathname)) location.reload();   // karne sayfası öğrencileri açılışta okur
     degisti = false;
@@ -184,6 +187,76 @@
   function baslik(resim, yazi) { return el("div", { sinif: "kb" }, [el("img", { src: "/gorsel/" + resim, alt: "", width: "80", height: "79" }), el("h2", { metin: yazi })]); }
   function dugme(yazi, f, ik) { return el("button", { sinif: "kd" + (ik ? " ik" : ""), onclick: f }, [yazi]); }
   function rozet(s) { return el("span", { sinif: "rz", metin: sinifAdi(s) }); }
+
+  // ---------- il ve ilçe (isteğe bağlı) ----------
+  function yerOku() { try { var y = JSON.parse(localStorage.getItem("taifaYer")); return y && y.il ? y : null; } catch (e) { return null; } }
+  function yerYaz(il, ilce) { try { localStorage.setItem("taifaYer", JSON.stringify({ il: il, ilce: ilce || "", z: Date.now() })); localStorage.removeItem("taifaYerSor"); } catch (e) {} }
+  function yerGec() { try { localStorage.setItem("taifaYerSor", String(Date.now())); } catch (e) {} }
+  function yerSorulacak() { try { return !localStorage.getItem("taifaYer") && !localStorage.getItem("taifaYerSor"); } catch (e) { return false; } }
+  function yerAdi(y) { return y.il + (y.ilce ? ", " + y.ilce : ""); }
+  function betik(src) { return new Promise(function (coz, ret) { var s = el("script", { src: src }); s.onload = coz; s.onerror = function () { s.remove(); ret(new Error(src)); }; document.head.appendChild(s); }); }
+  var yerSoz = null, yerKart = null;
+  function yerYukle() {
+    if (!yerSoz) yerSoz = (window.ILCE26 ? Promise.resolve() : betik("/ilce26.js")).then(function () {
+      if (!window.ILCE26) throw new Error("ilce26");
+      if (window.TaiSecim || document.querySelector('script[src*="secim.js"]')) return;
+      document.documentElement.setAttribute("data-secim-elle", "");   // seçim penceresi olmayan sayfada sayfanın kendi listelerine dokunmasın
+      return betik("/secim.js").catch(function () {});                // gelmezse tarayıcının kendi listesi açılır
+    }).catch(function (e) { yerSoz = null; throw e; });
+    return yerSoz;
+  }
+  // iki alan: önce il, seçilince o ilin ilçeleri. degisince(seçim) her seçimde çağrılır; bagla() ekrana konduktan sonra.
+  function yerAlan(Y, degisince) {
+    var I = window.ILCE26, bas = ["İstanbul", "Ankara", "İzmir"].filter(function (x) { return I[x]; });
+    var op = function (v, t) { return el("option", { value: v }, [t || v]); };
+    var il = el("select", { id: "kim-il" }), ilce = el("select", { id: "kim-ilce" }), cizgi = op("", "──────"); cizgi.disabled = true;
+    if (!Y.il) il.appendChild(op("", "İl seç"));
+    bas.map(function (x) { return op(x); }).concat(cizgi, Object.keys(I).filter(function (x) { return bas.indexOf(x) < 0; }).map(function (x) { return op(x); })).forEach(function (o) { il.appendChild(o); });
+    var ikinci = el("div", { sinif: "ya" }, [el("label", { "for": "kim-ilce" }, ["İlçe ", el("small", { metin: "(istersen)" })]), ilce]);
+    var bosAd = function () { ilce.options[0].textContent = Y.ilce ? "İlçeyi boş bırak" : "İlçe seç"; };
+    var doldur = function () { ikinci.hidden = !Y.il; ilce.replaceChildren.apply(ilce, [op("", "İlçe seç")].concat(Y.il ? (I[Y.il] || "").split("|").filter(Boolean).map(function (x) { return op(x); }) : [])); ilce.value = Y.ilce; if (!ilce.value) { Y.ilce = ""; ilce.value = ""; } bosAd(); };
+    il.value = Y.il; doldur();
+    il.addEventListener("change", function () { if (!il.value) return; Y.il = il.value; Y.ilce = ""; if (!il.options[0].value) il.options[0].remove(); doldur(); degisince(Y); ikinci.scrollIntoView({ block: "nearest" }); });
+    ilce.addEventListener("change", function () { Y.ilce = ilce.value; bosAd(); degisince(Y); });
+    return { dugum: [el("div", { sinif: "ya" }, [el("label", { "for": "kim-il", metin: "İl" }), il]), ikinci], bagla: function () {
+      if (!window.TaiSecim) return; window.TaiSecim.bagla(il, { baslik: "İl seç", ara: "İl ara" }); window.TaiSecim.bagla(ilce, { baslik: "İlçe seç", ara: "İlçe ara" });
+    } };
+  }
+  var YER_BAS = "Hangi ilde yaşıyorsun?";
+  function yerSoz1() { return el("p", null, [el("b", { style: "color:var(--ki)", metin: "Zorunlu değil." }), " Seçimin hesabına yazılmaz. Yalnız hangi il ve ilçeden kaç üyenin girdiğini sayarız."]); }
+  function yerKaydetD(Y, f, ik) { var b = dugme("Kaydet", function () { yerYaz(Y.il, Y.ilce); f(); }, ik); b.disabled = !Y.il; return b; }
+  // eski üye: bir kez, tek pencere
+  function yerSor() {
+    var Y = { il: "", ilce: "" }, k = yerKaydetD(Y, kapat), gec = function () { yerGec(); kapat(); }, a = yerAlan(Y, function () { k.disabled = false; });
+    ekran([], [baslik("tai-merhaba.png", YER_BAS), yerSoz1()].concat(a.dugum), [el("div", { sinif: "yi" }, [dugme("Geç", gec, true), k])], gec).classList.add("kisa"); a.bagla();
+  }
+  // Hesabım'dan: gör, değiştir, kaldır
+  function yerDuzenle(don) {
+    var var_ = yerOku(), Y = { il: var_ ? var_.il : "", ilce: var_ ? var_.ilce || "" : "" };
+    yerYukle().then(function () { if (!perde) return;
+      if (Y.il && !window.ILCE26[Y.il]) Y.il = Y.ilce = "";
+      var k = yerKaydetD(Y, don), a = yerAlan(Y, function () { k.disabled = false; });
+      ekran([geri(don), bos()], [el("h2", { metin: YER_BAS }), yerSoz1()].concat(a.dugum), [el("div", { sinif: "yi" }, [var_ ? dugme("Kaldır", function () { try { localStorage.removeItem("taifaYer"); } catch (e) {} yerGec(); don(); }, true) : null, k])], don); a.bagla();
+    }, function () { if (perde) ekran([geri(don), bos()], [el("h2", { metin: "İl listesi açılamadı" }), el("p", { metin: "İnternetini kontrol edip yeniden dene." })], [dugme("Yeniden dene", function () { yerDuzenle(don); })], don); });
+  }
+  function yerSatir(don) {
+    var y = yerOku();
+    return el("div", { sinif: "kart" }, [el("div", { sinif: "ks" }, [el("span", { sinif: "yd" }, [el("b", { metin: "İl ve ilçe" }), el("span", { metin: y ? yerAdi(y) : "Seçilmedi" })]), el("span", null, [el("button", { sinif: "kl", "aria-label": "İl ve ilçe: " + (y ? "değiştir" : "seç"), onclick: function () { yerDuzenle(don); } }, [y ? "Değiştir" : "Seç"])])])]);
+  }
+  // yeni üye: bitiş ekranının içinde kart; ayrı ekran yok. Liste gelmezse kart hiç çıkmaz.
+  function yerKutu() {
+    var yer = el("div", { sinif: "kart", hidden: "" }); if (!yerSorulacak()) return yer;
+    yerYukle().then(function () { if (!yer.isConnected) return;
+      var Y = { il: "", ilce: "" }, D1 = { Y: Y, gordu: false }, bitti = function () { yerKart = null; };
+      var k = yerKaydetD(Y, function () { bitti(); var p = el("p", { role: "status", tabindex: "-1", style: "margin:0;outline:0" }, [el("b", { style: "color:var(--ki)", metin: yerAdi(Y) }), " kaydedildi."]); yer.replaceChildren(p); p.focus({ preventScroll: true }); }, true);
+      var a = yerAlan(Y, function () { k.disabled = false; });
+      [el("h3", { sinif: "yb", metin: YER_BAS }), yerSoz1()].concat(a.dugum, el("div", { sinif: "yi" }, [dugme("Geç", function () { bitti(); yerGec(); yer.remove(); var b = perde && perde.querySelector(".kd"); if (b) b.focus({ preventScroll: true }); }, true), k])).forEach(function (x) { yer.appendChild(x); });
+      yer.hidden = false; a.bagla(); yerKart = D1;
+      if (window.IntersectionObserver) new IntersectionObserver(function (l) { if (l.some(function (x) { return x.isIntersecting; })) D1.gordu = true; }, { threshold: .5 }).observe(yer);
+    }, function () {});
+    return yer;
+  }
+  function yerBirak() { if (yerKart && yerKart.gordu && !yerKart.Y.il) yerGec(); yerKart = null; }   // kartı görüp dokunmadan geçti: "Geç" sayılır, yeniden sorulmaz
 
   // ---------- 1. kimin için ----------
   function kimIcin(hesaptan) {
@@ -207,7 +280,8 @@
     var i = el("input", { type: "text", maxlength: "40", autocomplete: "off" }); i.value = o[k] || ""; i.addEventListener("input", function () { o[k] = i.value; });
     return el("label", null, [etiket, kucuk ? el("small", { metin: " " + kucuk }) : null, i]);
   }
-  function ogrForm(r, L, don) {
+  function ogrForm(r, L, don, hesaptan) {
+    if (!hesaptan && yerSorulacak()) yerYukle().catch(function () {});   // bitiş ekranında beklenmesin
     var veli = r === "veli"; if (!L.length) L.push({ ad: "", soyad: "", s: "", e: "" });
     var coklu = veli || L.length > 1, acik = L.findIndex(function (o) { return !o.ad || !o.s; }); if (acik < 0) acik = coklu ? -1 : 0;
     var hata = el("p", { sinif: "ht", role: "alert" }), uyari = "";
@@ -222,6 +296,7 @@
         });
         orta.push(el("button", { sinif: "ek", onclick: function () { L.push({ ad: "", soyad: "", s: "", e: "" }); acik = L.length - 1; ciz(true); } }, [veli ? "+ Başka çocuk ekle" : "+ Başka öğrenci ekle"]));
       }
+      if (hesaptan) orta.push(el("div", { style: "margin-top:16px" }, [yerSatir(function () { ciz(); })]));
       var k = ekran([geri(don), bos()], orta, [hata, dugme("Kaydet", bitir)], don);
       if (odak) { var g = k.querySelector("input"); if (g) { g.focus(); g.scrollIntoView({ block: "nearest" }); } }
     };
@@ -239,7 +314,7 @@
       if (cift.length && uyari !== im) { uyari = im; hata.textContent = tamAd(cift[0]) + " iki kez yazılı. Aynı öğrenciyse yeniden Kaydet'e bas, karneleri birleşsin. Değilse adını düzelt."; return; }
       l.forEach(function (o) { if (o.e) adTasi(o.e, tamAd(o)); });
       l = l.filter(function (o) { return cift.indexOf(o) < 0; });
-      degisti = true; kaydet(r, l); bitince(r, l);
+      degisti = true; kaydet(r, l); bitince(r, l, hesaptan);
     };
     ciz(!L[0].ad);
   }
@@ -275,9 +350,9 @@
   function listedenCikar(ad) { var l = js("karneOgrenciler", null); if (Array.isArray(l)) yaz("karneOgrenciler", l.filter(function (o) { return NA(tamAd(o)) !== NA(ad); })); }
 
   // ---------- 8. bitince ----------
-  function bitince(r, L) {
+  function bitince(r, L, hesaptan) {
     var by = {}, G = js("karneGecmis", {}); kayitlar().l.forEach(function (x) { by[x.na] = x; });
-    var ac = function (o) { // en son deneme eklenen kaydı aç
+    var ac = function (o) { yerBirak(); // en son deneme eklenen kaydı aç
       var n = NA(tamAd(o)), key = "", z = -1; Object.keys(G).forEach(function (k) { if (k.split("|").slice(1).join("|") !== n || !Array.isArray(G[k])) return; G[k].forEach(function (e) { if (e.s && e.s.length && (e.z || 0) > z) { z = e.z || 0; key = k; } }); });
       try { if (key) sessionStorage.setItem("karneAcikAnaliz", key); else sessionStorage.removeItem("karneAcikAnaliz"); } catch (e) {}
       degisti = false; if (location.pathname + location.search === adres(o.s)) location.reload(); else location.href = adres(o.s); };
@@ -286,31 +361,31 @@
       .concat(L.map(function (o) { var v = by[NA(tamAd(o))], ad = o.ad.split(" ")[0];
         return el("div", { sinif: "kart" }, [el("div", { sinif: "ks" }, [el("b", { metin: tamAd(o) }), el("span", null, [rozet(o.s)])]),
           el("div", { style: "margin-top:12px" }, [dugme(ben ? (v ? "Analizimi aç" : "İlk karnemi yükle") : v ? nin(ad) + " analizini aç" : nin(ad) + " ilk karnesini yükle", function () { ac(o); })])]); }))
-      .concat([el("p", { style: "margin:4px 0 0", metin: "Bu bilgileri Hesabım'dan istediğin zaman değiştirebilirsin." })]), [], kapat);
+      .concat([hesaptan ? null : yerKutu(), el("p", { style: "margin:4px 0 0", metin: "Bu bilgileri Hesabım'dan istediğin zaman değiştirebilirsin." })]), [], kapat);
   }
 
   // ---------- 4-5. öğretmen ----------
-  function ogretmenBak(don) {
+  function ogretmenBak(don, hesaptan) {
     ekran([geri(don), bos()], [el("h2", { metin: "Bakılıyor…" })], [], don);
     Promise.all([D.ogretmenMi(), D.basvuruOku().catch(function () { return null; })]).then(function (a) { if (!perde) return;
-      if (a[0]) return onayli(); if (a[1]) return a[1].durum === "red" ? red() : bekliyor(); ogretmenForm(don); });
+      if (a[0]) return onayli(); if (a[1]) return a[1].durum === "red" ? red() : bekliyor(); ogretmenForm(don, hesaptan); });
   }
   function onayli() {
     if (!js("taifaKim", null)) kaydet("ogretmen", ogrenciler());
-    ekran([bos(), el("button", { sinif: "kl", onclick: kapat }, ["Kapat"])], [baslik("tai-basarabilirsin.png", "Öğretmen hesabın açık"), el("p", { metin: "Sınıflarını ve öğrencilerini sınıf ekranından yönetirsin." })], [el("a", { sinif: "kd", href: "/sinifim.html" }, ["Sınıf ekranımı aç"])], kapat);
+    ekran([bos(), el("button", { sinif: "kl", onclick: kapat }, ["Kapat"])], [baslik("tai-basarabilirsin.png", "Öğretmen hesabın açık"), el("p", { metin: "Sınıflarını ve öğrencilerini sınıf ekranından yönetirsin." }), yerSatir(onayli)], [el("a", { sinif: "kd", href: "/sinifim.html" }, ["Sınıf ekranımı aç"])], kapat);
   }
   function taslak() { var t = js("taifaSinifTaslak", null); return t && Array.isArray(t.l) ? t.l : []; }
   function bekliyor(yeni) {
     ekran([bos(), el("button", { sinif: "kl", onclick: kapat }, ["Kapat"])], [baslik("tai-yanindayim.png", yeni ? "Başvurunu aldık" : "Başvurun inceleniyor"), el("p", { metin: "Öğrenci bilgilerini korumak için öğretmen hesaplarını tek tek onaylıyoruz." })]
       .concat(taslak().map(function (s) { return el("div", { sinif: "kart" }, [el("div", { sinif: "ks" }, [el("b", { metin: s.ad }), el("span", null, [el("span", { sinif: "rz", metin: s.ogr.length ? s.ogr.length + " öğrenci" : "Öğrenci yok" })])])]); }))
-      .concat([el("p", { sinif: "nt", metin: "Onaylanınca Hesabım'da \"Sınıf ekranım\" açılır. " + (taslak().length ? "O zamana kadar öğrenci listen yalnız bu cihazda durur; çıkış yaparsan silinir. İlk açılışı bu cihazdan yap." : "") })]),
+      .concat([el("p", { sinif: "nt", metin: "Onaylanınca Hesabım'da \"Sınıf ekranım\" açılır. " + (taslak().length ? "O zamana kadar öğrenci listen yalnız bu cihazda durur; çıkış yaparsan silinir. İlk açılışı bu cihazdan yap." : "") }), yeni ? yerKutu() : yerSatir(function () { bekliyor(); })]),
       [dugme("Siteyi gez", kapat), dugme("Başvurumu geri çek", function () { var b = this; b.disabled = true; D.basvuruSil().then(function () { D.sil("taifaSinifTaslak"); var K = js("taifaKim", null); if (K && K.r === "ogretmen") D.sil("taifaKim"); kimIcin(true); }, function () { b.disabled = false; b.textContent = "Olmadı, yeniden dene"; }); }, true)], kapat);
   }
   function red() {
     ekran([bos(), el("button", { sinif: "kl", onclick: kapat }, ["Kapat"])], [baslik("tai-yanindayim.png", "Başvurun onaylanmadı"), el("p", null, ["Bir yanlışlık olduğunu düşünüyorsan ", el("a", { href: "mailto:taifamember@gmail.com", style: "color:inherit" }, ["taifamember@gmail.com"]), " adresine yaz. Bilgilerini düzeltip yeniden de başvurabilirsin."])],
       [dugme("Yeniden başvur", function () { var b = this; b.disabled = true; D.basvuruSil().then(function () { ogretmenForm(function () { kimIcin(true); }); }, function () { b.disabled = false; b.textContent = "Olmadı, yeniden dene"; }); }), dugme("Siteyi öğrenci ya da veli olarak kullan", function () { kimIcin(true); }, true)], kapat);
   }
-  function ogretmenForm(don) {
+  function ogretmenForm(don, hesaptan) {
     var B = { ad: D.ad() || "", kurum: "" }, L = taslak().map(function (s) { return { ad: s.ad, d: s.d, m: s.ogr.join("\n") }; }); if (!L.length) L = [{ ad: "", d: "8", m: "" }];
     var acik = 0, hata = el("p", { sinif: "ht", role: "alert" }), adlar = function (m) { var v = {}; return m.split(/[\n;]+/).map(function (x) { return duzAd(x.replace(/^\s*\d+[\s.)-]*/, "").replace(/\t+/g, " ")).slice(0, 80); }).filter(function (x) { var n = NA(x); if (!n || v[n]) return false; v[n] = 1; return true; }); };
     var ciz = function () {
@@ -323,7 +398,7 @@
           var m = el("textarea", { placeholder: "Her öğrenciyi ayrı satıra yaz ya da listeni buraya yapıştır." }), n = el("small", { metin: "" }); m.value = s.m; var say = function () { s.m = m.value; var k = adlar(s.m).length; n.textContent = k ? " " + k + " öğrenci" : " (sonra da ekleyebilirsin)"; }; m.addEventListener("input", say); say();
           var a = adKutu(s, "ad", "Sınıfın adı"); a.querySelector("input").placeholder = "8-A";
           return el("div", { sinif: "kart" }, [el("div", { sinif: "iki" }, [a, el("label", null, ["Düzeyi", d])]), el("label", null, ["Öğrenciler", n, m])]);
-        })), [hata, dugme("Başvur", function () { gonder(this); })], don);
+        })).concat(hesaptan ? [yerSatir(function () { ciz(); })] : []), [hata, dugme("Başvur", function () { gonder(this); })], don);
     };
     var gonder = function (b) {
       var der = function (y, i) { if (i != null) acik = i; ciz(); hata.textContent = y; };
@@ -363,18 +438,28 @@
   function sorulurMu() {
     if (js("taifaKim", null)) return false;
     var t = +D.oku("taifaKimSonra") || 0; if (Date.now() - t < 7 * 86400000) return false;   // "Şimdi değil" → bir hafta sorma
+    return sayfaUygun();
+  }
+  function sayfaUygun() {
     return !/^\/(kvkk|gizlilik|kutum|sinifim)(\.html)?$/.test(location.pathname) && !acikAnaliz() && !/^#s=/.test(location.hash) && !/[?&](kod|ogretmen)=/.test(location.search);
+  }
+  // bilgisi olan üyeye il ve ilçe bir kez sorulur; başka bir pencere açıksa ya da liste gelmezse o açılışta geçilir, kayıt yazılmaz
+  async function yerBak() {
+    if (!yerSorulacak() || !sayfaUygun()) return;
+    try { await yerYukle(); } catch (e) { return; }
+    if (!yerSorulacak() || !sayfaUygun() || perde || document.getElementById("th-perde") || document.querySelector("dialog[open]")) return;
+    yerSor();
   }
   window.TaiKim = {
     kur: function (d) { D = d; },
     // girişten sonra: bilgi varsa bu cihaza uygula, yoksa sor
     bak: async function () {
-      var K = js("taifaKim", null); if (K) { if (D.oku("taifaKimUyg") !== String(K.z || 1)) uygula(K, false); return; }
-      if (!sorulurMu() || await D.ogretmenMi()) return;
+      var K = js("taifaKim", null); if (K) { if (D.oku("taifaKimUyg") !== String(K.z || 1)) uygula(K, false); return yerBak(); }
+      if (!sorulurMu()) return; if (await D.ogretmenMi()) return yerBak();
       if (document.getElementById("th-perde") || perde) return;
       if (kayitlar().l.length) eskiBasla(); else kimIcin(false);
     },
-    ac: function () { var K = js("taifaKim", null); if (K && K.r === "ogretmen") return ogretmenBak(function () { kimIcin(true); }); if (K && K.o && K.o.length) return ogrForm(K.r, ogrenciler(), function () { kimIcin(true); }); if (kayitlar().l.length) return eskiBasla(); kimIcin(true); },
+    ac: function () { var K = js("taifaKim", null); if (K && K.r === "ogretmen") return ogretmenBak(function () { kimIcin(true); }, true); if (K && K.o && K.o.length) return ogrForm(K.r, ogrenciler(), function () { kimIcin(true); }, true); if (kayitlar().l.length) return eskiBasla(); kimIcin(true); },
     ogretmen: function () { ogretmenBak(kapat); },   // sınıf ekranındaki "Öğretmen başvurusu"
     taslakKur: taslakKur, _adTasi: adTasi, _ayniMi: ayniMi, _nin: nin
   };
