@@ -114,6 +114,41 @@ details.ko.bu .rz,html[data-tema=koyu] details.ko.bu .rz{background:#0B1F44;colo
 /* 4. Kısa kutularda sayı ile başlık arası */
 .du.pl .s2 p{text-wrap:pretty}
 </style>
+<style id="durum3">
+/* Üç durum rengi (kullanıcı, 2026-12-28): İşlendi mavi, İşleniyor yeşil, İşlenecek açık gri (kırmızı "geç kaldım" sanıldı); çok açık tonlar, bütün ekranlarda aynı (belgeler/arayuz_onerisi/mufredat_renk_2026-12-28/) */
+html{--ds1:#D9E5F9;--ds2:#DAF0E1;--ds3:#E8EAF0;--dsy:#0B1F44;--dsy2:#3C4A64;--dse:#ffffffb8}
+html[data-tema=koyu]{--ds1:#2C4C85;--ds2:#1D4C3A;--ds3:#3A4661;--dsy:#F1F4FA;--dsy2:#D3DBE9;--dse:#ffffff26}
+html:is(*,#a#a) .dr>.s1{background:var(--ds1);color:var(--dsy);box-shadow:none}
+html:is(*,#a#a) .dr>.s2{background:var(--ds2);color:var(--dsy);box-shadow:none}
+html:is(*,#a#a) .dr>.s3{background:var(--ds3);color:var(--dsy);box-shadow:none}
+html:is(*,#a#a) .du.pl>.s1{background:var(--ds1);color:var(--dsy);box-shadow:none}
+html:is(*,#a#a) .du.pl>.s2{background:var(--ds2);color:var(--dsy);box-shadow:none}
+html:is(*,#a#a) .du.pl>.s3{background:var(--ds3);color:var(--dsy);box-shadow:none}
+html:is(*,#a#a) .dr>.s2 .ks{background:none;color:var(--dsy)}
+html:is(*,#a#a) .dr>.s2 dt{color:var(--dsy2)}
+html:is(*,#a#a) details.ko.gecti .rz{background:var(--ds1);color:var(--dsy);box-shadow:none}
+html:is(*,#a#a) details.ko.bu{border-color:var(--ds2)}
+html:is(*,#a#a) details.ko.bu>summary{background:var(--ds2);color:var(--dsy)}
+html:is(*,#a#a) details.ko.bu>summary .ac-ok{border-color:var(--dsy)}
+html:is(*,#a#a) details.ko.bu .rz{background:var(--dse);color:var(--dsy);box-shadow:none}
+html:is(*,#a#a) details.ko.sirada .rz{background:var(--ds3);color:var(--dsy);box-shadow:none}
+/* etiketler beyaz: üç renge dördüncüsü eklenmez */
+@media(max-width:1099px){html:is(*,#a#a) :is(.dr,.du.pl)>:is(.s1,.s2,.s3) .brm{background:var(--dse);color:var(--dsy)}
+html:is(*,#a#a) :is(.dr,.du.pl)>:is(.s1,.s2,.s3) .brm:has(b){background:none;padding-inline:0}}
+html:is(*,#a#a) .du.pl .brm{background:none;color:var(--dsy);padding-inline:0}
+@layer mob{@media(max-width:700px){
+html:is(*,#a#a) :is(.dr,.du.pl)>:is(.s1,.s2,.s3) .brm{background:var(--dse)!important;color:var(--dsy)!important}
+html:is(*,#a#a) :is(.dr,.du.pl)>:is(.s1,.s2,.s3) .brm:has(b){background:none!important;padding-inline:0!important}
+html:is(*,#a#a) .dr>.s1{background:var(--ds1)!important;color:var(--dsy)!important;box-shadow:none!important}
+html:is(*,#a#a) .dr>.s2{background:var(--ds2)!important;color:var(--dsy)!important;box-shadow:none!important}
+html:is(*,#a#a) .dr>.s3{background:var(--ds3)!important;color:var(--dsy)!important;box-shadow:none!important}
+html:is(*,#a#a) .du.pl>.s1{background:var(--ds1)!important;color:var(--dsy)!important;box-shadow:none!important}
+html:is(*,#a#a) .du.pl>.s2{background:var(--ds2)!important;color:var(--dsy)!important;box-shadow:none!important}
+html:is(*,#a#a) .du.pl>.s3{background:var(--ds3)!important;color:var(--dsy)!important;box-shadow:none!important}
+html:is(*,#a#a) .dr>.s2 .ks{background:none!important;color:var(--dsy)!important}
+html:is(*,#a#a) .dr>.s2 dt{color:var(--dsy2)!important}
+}}
+</style>
 </head>
 <body>
 <script src="/menu.js"></script>
