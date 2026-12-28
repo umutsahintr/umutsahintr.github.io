@@ -185,6 +185,42 @@
     // PC'de araç satırının başında sınıfın kendi sayfasına dönüş
     "#ust-bant .ub-ic .ub-ev{gap:7px;margin-right:9px;color:var(--ub-i)!important;font-weight:600}#ust-bant .ub-ic .ub-ev svg{width:18px;height:18px;flex:none}#ust-bant .ub-ic .ub-ev[aria-current]{font-weight:700}.tb-p .tb-l svg{flex:none;width:20px;height:20px;margin-right:-2px}.tb-p .tb-l svg+span{flex:1}#ust-bant .ub-ic .ub-ev::after{content:'';width:1px;height:20px;margin:0 -10px 0 6px;background:var(--ub-c)}@media(min-width:1100px) and (max-width:1339px){#ust-bant .ub-ic .ub-ev span{display:none}#ust-bant .ub-ic .ub-ev{margin-right:6px}}" +
     NV + " .tb-s[hidden]{display:none!important}" + NV + " .tb-eve{display:inline-flex;align-items:center;gap:7px}" + NV + " .tb-eve::after{display:none!important}@media print{" + NV + ",#ust-bant,dialog.tb-p{display:none!important}html{padding-top:0!important}}";
+  // 2026-12-28: telefonda (en çok 700 px) Menü ve sınıf penceresi yeni görünümde (belgeler/arayuz_onerisi/mobil_menu_2026-12-28). Tablet ve PC yukarıdaki kurallarla kalır.
+  // Kurallar sayfaların kendi "mob" katmanına girer: karne sayfasının "body *" kuralları pencereyi bozmasın diye.
+  var TEL = "(max-width:700px)", TP = "dialog.tb-p:not(#_)", tk = function (s, d) { return s.split("|").map(function (x) { return TP + x; }).join(",") + "{" + d.split(";").join("!important;") + "!important}"; };
+  css += "@layer mob{@media screen and " + TEL + "{" +
+    tk("", "--p-z:#fff;--p-y:#EEF3FB;--p-i:#0B1F44;--p-i2:#43516B;--p-3:#5E6B82;--p-s:#D6E2F6;--p-ana:#FFCF9C;color-scheme:light;padding:0 16px calc(20px + env(safe-area-inset-bottom,0px));scroll-padding:76px 0 20px;background:var(--p-z);color:var(--p-i);font-family:" + YZ + ";font-size:18px;font-weight:400;line-height:24px;letter-spacing:0") +
+    tk(".tb-ss", "font-family:'Source Sans 3','Segoe UI',sans-serif") +
+    TP + "::backdrop{background:rgba(11,31,68,.45)!important}" +
+    tk(" *", "font-family:inherit;font-weight:inherit;letter-spacing:0;box-shadow:none") +
+    // başlık ve kapatma düğmesi uzun menüde de yerinde durur
+    tk(" .tb-bas", "position:sticky;top:0;z-index:1;margin:0 -16px;padding:14px 16px 10px 20px;background:var(--p-z)") +
+    tk(" h2", "font-size:26px;line-height:32px;font-weight:500;color:var(--p-i)") +
+    tk(" .tb-x", "position:relative;width:48px;height:48px;border:0;border-radius:24px;background:var(--p-y);font-size:0") +
+    tk(" .tb-x::before| .tb-x::after", "content:'';position:absolute;left:15px;top:23px;width:18px;height:2px;border-radius:1px;background:var(--p-i);transform:rotate(45deg)") + tk(" .tb-x::after", "transform:rotate(-45deg)") +
+    tk(" h3", "margin:18px 4px 8px;font-size:18px;line-height:24px;font-weight:500;color:var(--p-i)") +
+    tk(" .tb-l", "padding:6px;border:0;border-radius:22px;background:var(--p-y)") +
+    tk(" .tb-l>*", "width:100%;min-height:50px;margin:0;padding:8px 14px 8px 12px;border:0;border-radius:16px;font-size:18px;line-height:24px;font-weight:400;color:var(--p-i)") +
+    tk(" .tb-l>*::after", "width:8px;height:8px;border:solid var(--p-3);border-width:1.6px 1.6px 0 0") +
+    tk(" .tb-l>:active", "background:var(--p-s)") +
+    tk(" .tb-l svg", "width:22px;height:22px;stroke-width:1.6") +
+    tk(" .tb-acik small", "margin-top:0;font-size:16px;line-height:21px;color:var(--p-i2)") +
+    // açık sayfa ve seçili sınıf: dolgu + söz
+    tk(" .tb-l>[aria-current]", "background:var(--p-s);font-weight:500") +
+    tk(" .tb-l>[aria-current]::after", "content:'Buradasın';width:auto;height:auto;border:0;transform:none;font-size:16px;line-height:24px;font-weight:400;color:var(--p-i)") + tk(" .tb-l>[aria-current=true]::after", "content:'Seçili'") +
+    tk(" .tb-k", "position:relative;min-height:56px;border:0;border-radius:18px;background:var(--p-y);color:var(--p-i);font-size:20px;line-height:24px;font-weight:400") +
+    tk(" .tb-iki .tb-k", "min-height:80px") +
+    tk(" .tb-k b", "font-size:26px;line-height:30px;font-weight:500") + tk(" .tb-k small", "margin-top:0;font-size:16px;line-height:21px;font-weight:400;color:var(--p-i2)") +
+    tk(" .tb-k[aria-pressed=true]", "background:var(--p-s);color:var(--p-i);font-weight:500") + tk(" .tb-k[aria-pressed=true] small", "color:var(--p-i)") +
+    // seçili sınıfın köşesinde onay işareti
+    tk(" .tb-k[aria-pressed=true]::before", "content:'';position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:11px;background:var(--p-ana)") +
+    tk(" .tb-k[aria-pressed=true]::after", "content:'';position:absolute;top:13px;right:16px;width:5px;height:9px;border:solid var(--p-i);border-width:0 2px 2px 0;transform:rotate(45deg)") +
+    tk(" .tb-cok", "min-height:52px;margin-top:10px;padding:0 4px;font-size:18px;line-height:24px") +
+    tk(" .tb-cok input", "appearance:none;-webkit-appearance:none;position:relative;flex:none;width:28px;height:28px;border:0;border-radius:9px;background:#C3CEE0") + tk(" .tb-cok input:checked", "background:var(--p-ana)") +
+    tk(" .tb-cok input:checked::after", "content:'';position:absolute;left:10px;top:5px;width:7px;height:13px;border:solid var(--p-i);border-width:0 2px 2px 0;transform:rotate(45deg)") +
+    tk(" .tb-not", "margin:0 4px 4px;font-size:17px;line-height:24px;color:var(--p-i2)") +
+    tk(" .tb-tm| .tb-kl", "min-height:54px;margin-top:10px;border:0;border-radius:27px;font-size:19px;line-height:24px;font-weight:500;color:var(--p-i)") + tk(" .tb-tm", "background:var(--p-ana)") + tk(" .tb-kl", "background:var(--p-y)") +
+    "}}";
   if (yol === "/lgs-puan.html") css += "@media(min-width:701px){.sonuc{top:calc(var(--umut-nav-h,0px) + var(--tai-bas-h,0px) + 12px)!important}}";
   // 2026-12-23: PC üst bandı (yapısı aşağıda, #ust-bant)
   css += "#ust-bant{display:none}@media " + GENIS + "{#umut-modul-nav{display:none!important}html[data-tema=koyu]{--zemin:#0F2140!important;--bg:#0F2140!important}" +
@@ -341,6 +377,15 @@
     // ---------- telefon ve tablet: tek sıralık bant (#umut-modul-nav) ve alttan açılan iki pencere ----------
     var sd = e("button", "tb-d tb-s"), md = e("button", "tb-d", "Menü"), tp = null;
     [sd, md].forEach(function (b) { b.setAttribute("aria-haspopup", "dialog"); nav.appendChild(b); });
+    // Pencerenin yazı tipi (Source Sans 3): yalnız telefonda, sayfada yoksa bir kez istenir. Pencere hangi yazıyla açıldıysa kapanana kadar öyle kalır, sıçramaz.
+    var yzHazir = false, yzIste = function () {
+      if (yzHazir || !document.fonts || !document.fonts.load || !window.matchMedia(TEL).matches) return;
+      var bak = function () { Promise.all(["400", "500"].map(function (k) { return document.fonts.load(k + " 18px 'Source Sans 3'", "Aığş"); })).then(function (r) { yzHazir = r[0].length > 0 && r[1].length > 0; }, function () {}); };
+      if (document.querySelector("link[href*='Source+Sans+3']")) { bak(); return; }
+      var l = e("link"); l.rel = "stylesheet"; l.onload = bak; l.href = "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500&display=swap"; document.head.appendChild(l);
+    };
+    if (document.readyState === "complete") yzIste(); else window.addEventListener("load", yzIste);
+    if (window.matchMedia(TEL).addEventListener) window.matchMedia(TEL).addEventListener("change", yzIste);
     var pencere = function (ad, donus) {
       var p = e("dialog", "tb-p"), bs = e("div", "tb-bas"), h = e("h2", "", ad), x = e("button", "tb-x", "×"); h.id = "tb-ad"; h.tabIndex = -1; p.setAttribute("aria-labelledby", "tb-ad"); x.setAttribute("aria-label", "Kapat");
       bs.appendChild(h); bs.appendChild(x); p.appendChild(bs); x.addEventListener("click", function () { p.kapat(); });
@@ -348,7 +393,7 @@
       // kapanış aynı anda biter (tarayıcının "close" olayı geç gelebiliyor): menüden açılan üyelik penceresi bunun üstüne binmesin
       var acik = true; p.kapat = function () { if (!acik) return; acik = false; if (p.open && p.close) p.close(); p.remove(); tp = null; html.style.overflow = ""; donus.focus({ preventScroll: true }); };
       p.addEventListener("cancel", function (o) { o.preventDefault(); p.kapat(); }); p.addEventListener("close", p.kapat);
-      p.goster = function () { document.body.appendChild(p); html.style.overflow = "hidden"; tp = p; if (p.showModal) p.showModal(); else p.setAttribute("open", ""); h.focus({ preventScroll: true }); };
+      p.goster = function () { if (yzHazir) p.classList.add("tb-ss"); document.body.appendChild(p); html.style.overflow = "hidden"; tp = p; if (p.showModal) p.showModal(); else p.setAttribute("open", ""); h.focus({ preventScroll: true }); };
       return p;
     };
     var sinifPen = function () {
