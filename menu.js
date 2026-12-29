@@ -121,7 +121,7 @@
       ["/lgs-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07
       ["/lgs-puan.html", "Puan ve Yüzdelik"],
       ["/lgs-tercih.html", "Tercih Robotu"],  // 2026-12-12 (kullanıcı)
-      ["/lgs-liseni-bul.html", "Liseni Bul Oyunu"],  // 2026-12-29 (kullanıcı): lise seçme oyunu, tam ekran; bandı sayfanın kendi stili gizler
+      ["/lgs-liseni-bul.html", "Liseni Bul"],  // 2026-12-29 (kullanıcı): lise seçme oyunu, tam ekran; bandı sayfanın kendi stili gizler
       ["/ozel-yabanci-liseler.html", "Özel Yabancı Liseler"],  // 2026-12-12 (kullanıcı)
       ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"] ] },  // 2026-12-10: 8. sınıf kaynakları
     { ad: "YKS", kim: "12. sınıf ve mezun", sinif: ["Lise", [9, 10, 11]], alt: [
@@ -610,13 +610,15 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hazir); else hazir();
 })();
 /* DUYURU-BAS */
-/* Ana sayfanın en üstündeki duyuru alanı (2026-12-26): Bölüm Netleri ve OYSS afişi aynı yerde sırayla akar; parmakla ya da noktalarla geçilir. Netler 2026 verisinden (ornek_ders.js). Düğmenin (.tkn) biçimi index.html'de, YKS kartıyla ortak. */
+/* Ana sayfanın en üstündeki duyuru alanı (2026-12-26): Liseni Bul, Bölüm Netleri ve OYSS afişi aynı yerde sırayla akar (PC ve tablet görünümü index.html "duyuru" stilinde); parmakla ya da noktalarla geçilir. Netler 2026 verisinden (ornek_ders.js). Düğmenin (.tkn) biçimi index.html'de, YKS kartıyla ortak. */
 (function () {
   "use strict";
-  var d = document, KAYIT = "taifaAfisKapali", AD = "bolumnet1", oku = ""; // çarpı yalnız o ziyarette kapatır, her yeni girişte geri gelir (kullanıcı, 2026-12-29)
+  var d = document, KAYIT = "taifaAfisKapali", AD = "bolumnet1", AL = "lisebul1", oku = ""; // çarpı yalnız o ziyarette kapatır, her yeni girişte geri gelir (kullanıcı, 2026-12-29)
   if (!/^\/(index\.html)?$/.test(location.pathname)) return;
   try { oku = sessionStorage.getItem(KAYIT) || ""; } catch (e) {}
-  if (oku.split(",").indexOf(AD) >= 0) return;
+  oku = oku.split(","); var nKap = oku.indexOf(AD) >= 0, lKap = oku.indexOf(AL) >= 0;
+  // Liseni Bul haritasındaki üç lise: ad, 2026 taban puanı, ilin haritadaki yeri (%); puanlar lgs26.js'ten, yıl değişince yenilenir
+  var LS = [["Kabataş Erkek Lisesi", "500,00", 17, 18.2], ["Ankara Fen Lisesi", "494,42", 36.5, 36.4], ["İzmir Fen Lisesi", "492,18", 6.4, 55.4]];
   // 2026'da bölüme giren bir aday AYT Matematik netini değiştirirse kalan derslerde gereken net (ornek_ders.js üretir)
   // [bölüm, adayın diploma notu, adayın neti, düğmenin kendi kendine döndüğü net, durak netleri, satırlar: ad, soru sayısı, her durakta gereken net]
   var P = [["Marmara Hukuk",89.6,24.75,34,[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,24.75,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40],["TYT",120,[119.25,117.25,115,113,111,109,106.75,104.5,102,99.75,97.5,95,92.75,91.5,90,88.5,87.5,85.75,84.5,83.5,82.5,81.25,80.25,79.5,79.5,78.5,77.75,77,76.25,75.5,74.5,73.5,72.5,71.5,70.5,69.75,69.25,68.5,67.5,66.5]],["Edebiyat ve Sosyal",40,[40,40,40,40,40,40,40,40,40,40,40,40,40,39.75,39.25,39,38.5,38.25,38,37.5,36.75,36.25,35.75,35.25,35.25,34.5,33.75,33,32.25,31.5,31,30.5,29.75,29.25,28.5,27.75,27,26.25,25.75,25]]],
@@ -643,18 +645,20 @@
     "@media(max-width:359px){#nba .tkn{--c:146px}#nba .n-not b{font-size:42px}#nba .n-git{padding:0 12px;font-size:17px}#nba .n-cam .n-bol{font-size:17.5px}#nba .n-yz .n-ds{font-size:16px;letter-spacing:-.01em}}" +
     "@media(min-width:760px){#nba .n-ic{grid-template:'k k d' auto 's s d' auto 'n g d' auto 'c c c' auto/auto 1fr auto;column-gap:34px;padding:26px 32px 48px}#nba h2{margin:0;font-size:40px;padding:0}#nba .n-yz .n-ds{margin-top:8px;font-size:19px}#nba .n-yz .n-not{align-self:center}#nba .n-not b{display:inline-block;font-size:58px}#nba .n-dar{display:none}#nba .n-git{align-self:center;margin:0;min-height:56px;padding:0 26px;font-size:20px}#nba .tkn{--c:212px;margin:-6px 26px 14px 0}#nba .n-cam{--e:180px;--g:110px;--b:20px;display:grid;grid-template-columns:1fr auto;gap:0 20px;margin:0;padding:12px var(--b);border-width:5px;border-radius:14px}#nba .n-cam .n-bol{font-size:22px}#nba .n-cam .n-ust,#nba .n-cam .n-dn{font-size:clamp(17px,1.4vw,18px);white-space:nowrap}#nba .n-cam .n-ust{text-align:right}#nba .n-bol,#nba .n-bl,#nba .n-tam{grid-column:1/-1}#nba .n-ib{bottom:0}#nba .n-cam .n-tam{display:block;min-height:2.6em;padding-top:8px;border-top:1px solid #0B1F4426;font-size:19px;line-height:1.3}#nba .n-tam b{font-weight:700;color:#A84600}#nba .n-st span{font-size:18px}#nba .n-st b{font-size:32px}}" +
     "@media(min-width:1100px){#nba .n-ic{grid-template:'k d d' auto 'c d d' 1fr 'c s s' auto 'c n g' auto/minmax(0,1fr) auto auto;column-gap:30px;padding:28px 40px 48px}#nba h2{margin:0 0 18px;font-size:clamp(44px,3.95vw,52px)}#nba .tkn{--c:246px;margin:0 auto;align-self:center;justify-self:center}#nba .n-not b{min-width:2.05em;text-align:right}#nba .n-yz .n-ds{justify-self:center;margin:6px 0 4px;font-size:20px}#nba .n-git{justify-self:start;min-height:58px;padding:0 28px;font-size:21px}#nba .n-cam{--e:190px;--g:122px;--b:24px;align-self:stretch;align-content:center;border-radius:16px}#nba .n-st{height:50px}#nba .n-st b{font-size:36px}#nba .n-st span{font-size:20px}#nba .n-bn i{font-size:19px;top:6px}#nba .n-cam .n-bol{font-size:24px}#nba .n-kap{right:14px;top:8px}}" +
+    "#lsb{position:relative;display:flex;color:#fff;font-family:'Source Sans 3','Segoe UI',sans-serif}#lsb .l-ic{position:relative;box-sizing:border-box;flex:1;min-height:314px;padding:44px 16px 18px}#lsb h2{position:relative;z-index:3;margin:0;font:500 27px/1.12 'Source Sans 3','Segoe UI',sans-serif;color:#fff;text-wrap:balance}#lsb h2 b{font-weight:500;color:#FFB366}#lsb .l-s{position:relative;z-index:3;margin:7px 0 0;font-size:16px;line-height:21px;color:#C9D6EE}#lsb .l-u{display:none}#lsb .l-hr{position:absolute;z-index:1;left:14px;top:128px;width:270px;aspect-ratio:1080/487;background:url(gorsel/duyuru-lise.webp) 0 0/100% 100% no-repeat}#lsb .l-n{position:absolute;left:calc(var(--x) + 13px);top:var(--y);transform:translateY(-50%);font-size:16px;line-height:1.2;white-space:nowrap;color:#fff;text-shadow:0 0 5px #0B1F44,0 0 2px #0B1F44}#lsb .l-n::before{content:'';position:absolute;left:-19px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#E30A17}#lsb .l-n b{margin-left:5px;font-size:18px;font-weight:500}#lsb .l-git{position:absolute;z-index:3;left:16px;bottom:18px;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:#FF9A3D;color:#0B1F44;font-size:18px;font-weight:500;text-decoration:none;white-space:nowrap}#lsb .l-ad{position:absolute;z-index:3;left:152px;bottom:18px;line-height:48px;font-size:16px;white-space:nowrap;color:#C9D6EE}#lsb .l-tai{position:absolute;z-index:2;right:4px;bottom:0;width:100px;aspect-ratio:436/565;background:url(gorsel/duyuru-lise-tai.webp) 0 0/100% 100% no-repeat}#lsb .l-kap{position:absolute;z-index:4;right:4px;top:0;width:44px;height:44px;padding:11px;border:0;background:none;color:#fff;cursor:pointer}#lsb .l-kap svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}#nba .n-ayt{display:none}@media(max-width:375px){#lsb .l-tai{width:84px}}" +
     "@media print{#duy{display:none}}";
   function tr(x) { return String(x).replace(".", ","); }
   function kur() {
     var st = d.createElement("style"); st.textContent = css; d.head.appendChild(st);
-    var D = d.createElement("div"); D.id = "duy"; D.innerHTML = '<p class="m-bas">Duyuru</p><div id="dy-r"><section id="nba" aria-label="Bölüm Netleri: YKS’de istediğin bölüme hangi dersten kaç net gerek">' +
+    var D = d.createElement("div"); D.id = "duy"; D.innerHTML = '<p class="m-bas">Duyuru</p><div id="dy-r"><section id="lsb" aria-label="Liseni Bul: LGS’de hangi lise kaç puanla alıyor"><button type="button" class="l-kap" aria-label="Bu duyuruyu kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="l-ic"><h2><b>LGS’de</b> hangi lise kaç puanla alıyor?</h2><p class="l-s">İlini seç, 2026’da en az kaç puanla girildiğini gör.<span class="l-u"> Beğendiklerini listene ekle, PDF olarak kaydet.</span></p>' +
+      '<div class="l-hr">' + LS.map(function (l) { return '<span class="l-n" style="--x:' + l[2] + '%;--y:' + l[3] + '%">' + l[0] + " <b>" + l[1] + "</b> puan</span>"; }).join("") + '</div><a class="l-git" href="lgs-liseni-bul.html">Haritayı aç</a><span class="l-ad">Liseni Bul</span><i class="l-tai" aria-hidden="true"></i></div></section><section id="nba" aria-label="Bölüm Netleri: YKS’de istediğin bölüme hangi dersten kaç net gerek">' +
       '<button type="button" class="n-kap" aria-label="Bu duyuruyu kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="n-ic"><h2></h2>' +
-      '<div class="n-cam"><p class="n-bol"></p><p class="n-dn"></p><p class="n-ust"></p><div class="n-bl">' + '<div class="n-st"><span></span><div class="n-bn" aria-hidden="true"><div></div></div><b></b></div>'.repeat(2) + '<i class="n-ib" aria-hidden="true"></i></div><p class="n-tam"></p></div><div class="m-or"></div>' +
+      '<div class="n-cam"><p class="n-bol"></p><p class="n-dn"></p><p class="n-ayt"><span>AYT Matematik</span><b></b></p><p class="n-ust"></p><div class="n-bl">' + '<div class="n-st"><span></span><div class="n-bn" aria-hidden="true"><div></div></div><b></b></div>'.repeat(2) + '<i class="n-ib" aria-hidden="true"></i></div><p class="n-tam"></p></div><div class="m-or"></div>' +
       '<div class="n-yz"><p class="n-ds">Çevir, AYT Matematik netini değiştir</p><p class="n-not"><b></b> net</p><p class="n-dar"></p><a class="n-git" href="yks-netleri.html">Bölümünü ara</a></div>' +
       '<div class="tkn" role="slider" tabindex="0" aria-label="AYT Matematik neti" aria-valuemax="40"><i class="t-e"></i><svg viewBox="0 0 200 200" aria-hidden="true"></svg><i class="t-k"></i><i class="t-b"></i><b class="t-s" aria-hidden="true">Çevir</b><i class="t-i"></i></div><i class="m-tai" aria-hidden="true"></i>' +
       '</div></section></div><div class="d-nk"></div>';
-    var q = function (s) { return D.querySelector(s); }, R = q("#dy-r"), N = q("#nba"), nk = q(".d-nk"), K = q(".tkn"), S = [].slice.call(D.querySelectorAll(".n-st")), b = 0, y = 0, nt = P[0][2], dur = false, tur = 0, t = 0, son = 0, uz = false, gor = true, x0 = null, y1, PX = 14, eski = "";
-    q("h2").innerHTML = "<b>YKS’de</b> istediğin bölüme hangi dersten kaç net gerek?";
+    var R = D.querySelector("#dy-r"), N = D.querySelector("#nba"), q = function (s) { return D.querySelector(s) || N.querySelector(s); }, nk = q(".d-nk"), K = q(".tkn"), S = [].slice.call(D.querySelectorAll(".n-st")), b = 0, y = 0, nt = P[0][2], dur = false, tur = 0, t = 0, son = 0, uz = false, gor = true, x0 = null, y1, PX = 14, eski = "";
+    q("#nba h2").innerHTML = "<b>YKS’de</b> istediğin bölüme hangi dersten kaç net gerek?";
     function bant() { // bölüm değişince cetveller yeniden basılır
       PX = innerWidth >= 1100 ? 20 : innerWidth >= 760 ? 18 : 13;
       q(".n-bol").textContent = "Örnek: " + P[b][0]; q(".n-dn").textContent = "Diploma notu " + tr(P[b][1]) + " olan aday için"; S.forEach(function (s, i) {
@@ -671,7 +675,7 @@
       var p = P[b], N = p[4], a = 0, n = durak(nt), j = N.indexOf(n), j0 = N.indexOf(p[2]), F = 0; while (a < N.length - 2 && N[a + 1] <= nt) a++; var f = (nt - N[a]) / (N[a + 1] - N[a]);
       S.forEach(function (s, i) { var o = p[i + 5][2]; s.querySelector(".n-bn div").style.transform = "translateX(" + (-(o[a] + (o[a + 1] - o[a]) * f) * PX).toFixed(2) + "px)"; F += o[j] - o[j0]; });
       K.style.setProperty("--a", ((nt - 20) * 6.75).toFixed(2) + "deg"); if (eski === j) return; eski = j;
-      S.forEach(function (s, i) { s.lastChild.textContent = tr(p[i + 5][2][j]); }); q(".n-not b").textContent = tr(n);
+      S.forEach(function (s, i) { s.lastChild.textContent = tr(p[i + 5][2][j]); }); q(".n-not b").textContent = q(".n-ayt b").textContent = tr(n);
       q(".n-ust").textContent = j === j0 ? "2026’da giren bir adayın netleri" : "Kalan derslerde gereken net";
       q(".n-dar").innerHTML = j === j0 ? "Bu adayın<b>kendi neti</b>" : "Kalan derslerden<b>" + tr(Math.abs(F)) + (F > 0 ? " net fazla" : " net az") + "</b>";
       q(".n-tam").innerHTML = j === j0 ? "Bu aday AYT Matematikte " + tr(n) + " net yaptı. Düğmeyi çevirince kalan derslerde gereken net değişir." : "AYT Matematikte " + tr(p[2]) + " yerine " + tr(n) + " net yaparsan kalan derslerde toplam <b>" + tr(Math.abs(F)) + (F > 0 ? " net fazla</b> yapman gerekir." : " net az</b> yapman yeter.");
@@ -682,15 +686,15 @@
     function git(n) {
       var L = dizi(); if (!L.length) { D.hidden = true; return; } y = (n + L.length) % L.length; R.style.transform = "translateX(" + -100 * y + "%)"; t = 0;
       L.forEach(function (e, i) { e.inert = i !== y; }); nk.style.display = L.length < 2 ? "none" : ""; nk.classList.toggle("a", L[y].id === "afis");
-      nk.innerHTML = ""; L.forEach(function (e, i) { var o = d.createElement("button"); o.type = "button"; o.className = i === y ? "on" : ""; o.setAttribute("aria-label", e.id === "afis" ? "OYSS kitapçıklarını göster" : "Bölüm Netleri'ni göster"); if (i === y) o.setAttribute("aria-current", "true"); o.onclick = function () { kes(); git(i); }; nk.appendChild(o); });
+      nk.innerHTML = ""; L.forEach(function (e, i) { var o = d.createElement("button"); o.type = "button"; o.className = i === y ? "on" : ""; o.setAttribute("aria-label", { afis: "OYSS kitapçıklarını göster", lsb: "Liseni Bul'u göster" }[e.id] || "Bölüm Netleri'ni göster"); if (i === y) o.setAttribute("aria-current", "true"); o.onclick = function () { kes(); git(i); }; nk.appendChild(o); });
     }
-    // kendi kendine akar: düğme adayın netinden başlayıp döner, OYSS afişine geçer, sonra sıradaki bölümle döner; üç turdan sonra ya da kullanınca durur. Sayfa kaydırmak, fareyle üstünde durmak yalnız bekletir
+    // kendi kendine akar: Liseni Bul, sonra düğme adayın netinden başlayıp döner, sonra OYSS afişi; her turda sıradaki bölüm; üç turdan sonra ya da kullanınca durur. Sayfa kaydırmak, fareyle üstünde durmak yalnız bekletir
     function kay(n) { R.style.pointerEvents = "none"; setTimeout(function () { R.style.pointerEvents = ""; }, 800); git(n); }
     function sira() { tur++; b = (b + 1) % P.length; nt = P[b][tur >= 3 ? 3 : 2]; bant(); if (tur >= 3) kes(); }
     function akis(z) {
       if (dur) return; requestAnimationFrame(akis); var g = Math.min(60, z - son); son = z; if (uz || !gor || D.hidden) return; t += g;
-      if (dizi()[y] === N) { var p = Math.max(0, Math.min(1, (t - 1900) / 3600)); p = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p); p = P[b][2] + (P[b][3] - P[b][2]) * p; if (nt !== p) { nt = p; yaz(); } if (t > 8300) { if (dizi().length > 1) kay(y + 1); else { t = 0; sira(); } } }
-      else if (t > 6500) { sira(); kay(y + 1); }
+      if (dizi()[y] === N) { var p = Math.max(0, Math.min(1, (t - 1900) / 3600)); p = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p); p = P[b][2] + (P[b][3] - P[b][2]) * p; if (nt !== p) { nt = p; yaz(); } if (t > 8300) { if (y < dizi().length - 1) kay(y + 1); else if (y) { sira(); kay(0); } else { t = 0; sira(); } } }
+      else if (t > 6500) { if (y === dizi().length - 1) sira(); kay(y + 1); }
     }
     function kes() { dur = true; }
     function ayar(n) { nt = Math.max(P[b][4][0], Math.min(40, n)); yaz(); }
@@ -707,7 +711,9 @@
     D.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse") uz = true; }); D.addEventListener("pointerleave", function () { uz = false; });
     R.addEventListener("touchstart", function (e) { uz = true; x0 = K.contains(e.target) ? null : e.touches[0].clientX; y1 = e.touches[0].clientY; }, { passive: true });
     R.addEventListener("touchcancel", function () { uz = false; }); R.addEventListener("touchend", function (e) { uz = false; if (x0 === null) return; var o = e.changedTouches[0], f = o.clientX - x0; if (Math.abs(f) > 45 && Math.abs(f) > Math.abs(o.clientY - y1) * 1.4) { var n = y + (f < 0 ? 1 : -1); if (n >= 0 && n < dizi().length) { kes(); git(n); } } });
-    q(".n-kap").addEventListener("click", function () { try { sessionStorage.setItem(KAYIT, [sessionStorage.getItem(KAYIT) || "", AD].join(",")); } catch (e) {} kes(); N.remove(); git(0); });
+    q(".n-kap").addEventListener("click", function () { try { sessionStorage.setItem(KAYIT, [sessionStorage.getItem(KAYIT) || "", AD].join(",")); } catch (e) {} kes(); N.remove(); git(Math.min(y, dizi().length - 1)); });
+    q(".l-kap").addEventListener("click", function () { try { sessionStorage.setItem(KAYIT, [sessionStorage.getItem(KAYIT) || "", AL].join(",")); } catch (e) {} kes(); q("#lsb").remove(); git(0); });
+    if (nKap) N.remove(); if (lKap) q("#lsb").remove();
     new MutationObserver(function () { git(Math.min(y, dizi().length - 1)); }).observe(R, { childList: true });
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { gor = e[e.length - 1].intersectionRatio > .4; }, { threshold: [0, .4, .5] }).observe(D);
     var g0 = innerWidth; addEventListener("resize", function () { if (innerWidth !== g0) { g0 = innerWidth; bant(); } });

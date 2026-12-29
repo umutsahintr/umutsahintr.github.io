@@ -2053,6 +2053,104 @@ html:is(*,#a#a) .snv-otl :is(p,.bs,dl>div){font-size:17px}
 html:is(*,#a#a) .snv-otl dd{font-weight:500}
 }
 </style>
+<style id="duyuru">
+/* PC ve tablette duyuru (belgeler/arayuz_onerisi/banner_lise_2026-12-29/uretim/duyuru.css): telefondaki lacivert dil. Üç duyuru aynı kalıpta: solda başlık ve düğme, sağda gösterdiği şey */
+@media(min-width:701px){
+html:is(*,#a#a#a) #duy{--ke:calc(max(0px,(100% - 1180px)/2) + 28px);--by:480px;margin:0 0 10px;border-radius:0 0 36px 36px;background:radial-gradient(ellipse 62% 105% at 74% 62%,#2E559E 0,#23468A 30%,#142E60 66%,#0B1F44 100%) #0B1F44;color:#fff;font-family:"Source Sans 3","Segoe UI",sans-serif}
+html:is(*,#a#a#a)[data-tema=koyu] #duy{background:radial-gradient(ellipse 62% 105% at 74% 62%,#3D69B8 0,#315899 32%,#24457F 66%,#1D3A6E 100%) #1D3A6E}
+html:is(*,#a#a#a) #duy :is(#nba,#afis,#lsb){background:none;color:#fff;font-family:"Source Sans 3","Segoe UI",sans-serif;padding:0}
+html:is(*,#a#a#a) #duy>.m-bas{display:block;position:absolute;z-index:4;left:var(--ke);top:10px;margin:0;font:400 17px/44px "Source Sans 3","Segoe UI",sans-serif;color:#C9D6EE}
+html:is(*,#a#a#a) #duy .d-nk,html:is(*,#a#a#a) #duy .d-nk.a{left:calc(var(--ke) + 48px);top:10px;bottom:auto;transform:none;color:#fff}
+html:is(*,#a#a#a) #duy .d-nk button{padding:0}
+html:is(*,#a#a#a) #duy .d-nk button::before{width:9px;height:9px;border:0;border-radius:5px;background:#8FA5CF}
+html:is(*,#a#a#a) #duy .d-nk button:first-child::before{margin-right:4px}html:is(*,#a#a#a) #duy .d-nk button:last-child::before{margin-left:4px}
+html:is(*,#a#a#a) #duy .d-nk .on::before{width:24px;background:#fff}
+html:is(*,#a#a#a) #duy .d-nk button:hover::before{background:#fff}
+html:is(*,#a#a#a) #duy :is(.n-kap,.l-kap,.a-kap){position:absolute;z-index:6;right:calc(max(0px,(100% - 1180px)/2) + 16px);top:10px;width:44px;height:44px;padding:10px;color:#fff}
+html:is(*,#a#a#a) #duy #afis .a-kap{right:16px;padding:0}
+html:is(*,#a#a#a) #duy :is(.n-kap,.l-kap,.a-kap) svg{width:24px;height:24px;stroke-width:1.8}
+html:is(*,#a#a#a) #duy :is(.n-ic,.l-ic,.a-ic){position:relative;width:100%;max-width:1180px;height:var(--by);min-height:0;margin:0 auto;padding:60px 28px 26px}
+html:is(*,#a#a#a) #duy h2{margin:0;padding:0;max-width:none;font:500 35px/1.14 "Source Sans 3","Segoe UI",sans-serif;color:#fff;letter-spacing:normal;text-wrap:balance}
+html:is(*,#a#a#a) #duy h2 b{font-size:1em;line-height:inherit;font-weight:500;color:#FFB366}
+html:is(*,#a#a#a) #duy :is(.n-git,.l-git),html:is(*,#a#a#a) #afis.a-kendi .a-ac{display:inline-flex;align-items:center;min-height:54px;margin:0;padding:0 28px;border-radius:27px;background:#FF9A3D;color:#0B1F44;font:500 20px/1 "Source Sans 3","Segoe UI",sans-serif}
+html:is(*,#a#a#a) #duy :is(.n-git,.l-git):hover,html:is(*,#a#a#a) #afis.a-kendi .a-ac:hover{background:#FFB366}
+html:is(*,#a#a#a) #duy :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* 1. Liseni Bul: oyunun kendi haritası */
+html:is(*,#a#a#a) #lsb .l-s{max-width:400px;margin:12px 0 0;font-size:19px;line-height:1.36}
+html:is(*,#a#a#a) #lsb .l-u{display:inline}
+html:is(*,#a#a#a) #lsb .l-git{position:absolute;z-index:4;left:28px;bottom:26px}
+html:is(*,#a#a#a) #lsb .l-ad{left:196px;bottom:26px;line-height:54px;font-size:19px}
+html:is(*,#a#a#a) #lsb .l-hr{left:176px;top:176px;width:450px;margin:0}
+html:is(*,#a#a#a) #lsb .l-n{font-size:17px}html:is(*,#a#a#a) #lsb .l-n b{font-size:21px}
+html:is(*,#a#a#a) #lsb .l-tai{right:14px;bottom:0;width:168px}
+/* 2. Bölüm Netleri: ışıklı daire burada çevrilen düğmedir */
+html:is(*,#a#a#a) #nba .n-ic{display:grid;grid-template:'k k' auto 'c d' auto 'c s' 1fr 'g s' auto/minmax(0,1fr) 224px;gap:0 44px;align-content:stretch}
+html:is(*,#a#a#a) #nba .n-cam{--b:0px;display:block;align-self:start;margin:9px 0 0;padding:0;border:0;border-radius:0;background:none;color:#C9D6EE}
+html:is(*,#a#a#a) #nba .n-cam::before,html:is(*,#a#a#a) #nba .n-cam::after,html:is(*,#a#a#a) #nba :is(.n-bn,.n-ib,.n-not,.n-dar){display:none}
+html:is(*,#a#a#a) #nba .n-cam .n-bol{font-size:22px;line-height:28px;font-weight:500;color:#fff}
+html:is(*,#a#a#a) #nba .n-cam :is(.n-dn,.n-ust){font-size:17px;line-height:22px;text-align:left;color:#C9D6EE}
+html:is(*,#a#a#a) #nba .n-cam .n-ust{margin-top:4px}
+html:is(*,#a#a#a) #nba .n-ayt,html:is(*,#a#a#a) #nba .n-st{display:flex;justify-content:space-between;align-items:baseline;height:auto;margin:0;border:0;font-size:19px;line-height:32px;color:#fff}
+html:is(*,#a#a#a) #nba .n-ayt{margin-top:4px;font-size:21px;line-height:36px;color:#FFB366}
+html:is(*,#a#a#a) #nba .n-bl{margin:0}
+html:is(*,#a#a#a) #nba .n-st span{font-size:19px;font-weight:400;line-height:32px}
+html:is(*,#a#a#a) #nba .n-cam :is(.n-ayt,.n-st) b{font:500 25px/32px "Source Sans 3","Segoe UI",sans-serif;color:inherit;font-variant-numeric:tabular-nums}
+html:is(*,#a#a#a) #nba .n-cam .n-ayt b{font-size:34px;line-height:36px}
+html:is(*,#a#a#a) #nba .n-cam .n-tam{display:block;min-height:0;height:46px;margin-top:4px;padding:0;border:0;font-size:17px;line-height:23px;color:#C9D6EE}
+html:is(*,#a#a#a) #nba .n-tam b{font-weight:500;color:#fff}
+html:is(*,#a#a#a) #nba .tkn{--c:224px;align-self:start;justify-self:center;margin:12px 0 0}
+html:is(*,#a#a#a) #nba .n-yz .n-ds{align-self:start;justify-self:center;max-width:210px;margin:10px 0 0;text-wrap:balance;font:400 18px/23px "Source Sans 3","Segoe UI",sans-serif;text-align:center;color:#C9D6EE}
+html:is(*,#a#a#a) #nba .n-git{align-self:end;justify-self:start}
+html:is(*,#a#a#a) #nba .tkn .t-e{border:0;background:#F0F4FD}html:is(*,#a#a#a) #nba .tkn .t-b{border:0;background:#DCE6F7}
+html:is(*,#a#a#a) #nba .tkn .t-k{background:repeating-conic-gradient(#B9C9E4 0 3deg,#F0F4FD 3deg 6deg)}
+html:is(*,#a#a#a) #nba .tkn svg g{stroke:#0B1F44}html:is(*,#a#a#a) #nba .tkn text{fill:#0B1F44;font:500 18.5px "Source Sans 3",sans-serif}
+html:is(*,#a#a#a) #nba .tkn .t-s{font:500 20px/1.1 "Source Sans 3",sans-serif;color:#0B1F44}html:is(*,#a#a#a) #nba .tkn .t-i{border-top-color:#FF9A3D}
+html:is(*,#a#a#a) #nba .tkn:focus-visible{outline-color:#fff}
+/* 3. OYSS kitapçıkları; 5–7 ve 9–11 ekranındaki kartı da aynı */
+html:is(*,#a#a#a) #dy-r>#afis>.a-ic{display:flex;flex-direction:column}
+html:is(*,#a#a#a) #dy-r>#afis h2{max-width:400px}
+html:is(*,#a#a#a) #dy-r>#afis p:not(.m-bas){order:1;margin:auto 0 12px;font:400 19px/26px "Source Sans 3","Segoe UI",sans-serif;color:#C9D6EE}
+html:is(*,#a#a#a) #dy-r>#afis .a-sin{order:2;max-width:440px;gap:6px;margin:0}
+html:is(*,#a#a#a) #dy-r>#afis .a-sin a{height:58px;border-radius:18px;background:rgba(255,255,255,.17);color:#fff;font:400 25px/1 "Source Sans 3","Segoe UI",sans-serif;transform:none}
+html:is(*,#a#a#a) #dy-r>#afis .a-sin a:is(.on,:hover){background:#FFB366;color:#0B1F44}
+html:is(*,#a#a#a) #afis .m-tai{--g:290px;display:block;position:absolute;z-index:1;right:28px;top:auto;bottom:0;width:var(--g);height:calc(var(--g)*.99);overflow:hidden;pointer-events:none;background:#FEE7D2;clip-path:circle(calc(var(--g)*.479) at 52% calc(var(--g)*.515))}
+html:is(*,#a#a#a) #afis .m-tai::before{content:"";position:absolute;inset:0;background:url(gorsel/tai-lgs.webp) 0 0/100% auto no-repeat;clip-path:polygon(41.5% 12.0%,44.1% 10.4%,46.4% 9.4%,49.0% 8.9%,54.6% 8.9%,58.3% 10.6%,57.2% 11.7%,64.6% 13.8%,71.1% 17.1%,77.5% 22.0%,82.2% 27.6%,85.3% 33.3%,86.8% 38.2%,91.2% 36.1%,92.7% 28.9%,100.0% 28.9%,100.0% 100.0%,17.6% 100.0%,17.6% 68.3%,14.2% 63.7%,13.8% 58.9%,11.5% 53.7%,10.4% 48.8%,10.1% 43.1%,11.4% 35.8%,14.3% 29.3%,18.5% 23.6%,24.0% 18.7%,30.4% 15.0%)}
+html:is(*,#a#a#a) #dy-r>#afis .a-des{z-index:2;left:auto;right:250px;top:150px;bottom:auto;width:140px;height:168px;margin:0}
+html:is(*,#a#a#a) #afis .a-des a{border-radius:9px}
+html:is(*,#a#a#a) #afis.a-kendi{margin-top:28px;border-radius:32px;background:radial-gradient(ellipse 62% 120% at 80% 62%,#2E559E 0,#23468A 30%,#142E60 66%,#0B1F44 100%) #0B1F44;color:#fff;font-family:"Source Sans 3","Segoe UI",sans-serif}
+html:is(*,#a#a#a)[data-tema=koyu] #afis.a-kendi{background:radial-gradient(ellipse 62% 120% at 80% 62%,#3D69B8 0,#315899 32%,#24457F 66%,#1D3A6E 100%) #1D3A6E}
+html:is(*,#a#a#a) #afis.a-kendi .a-ic{display:flex;flex-direction:column;align-items:flex-start;height:268px;min-height:0;padding:50px 32px 30px}
+html:is(*,#a#a#a) #afis.a-kendi .m-bas{display:block;position:absolute;left:32px;top:6px;margin:0;font:400 17px/44px "Source Sans 3","Segoe UI",sans-serif;color:#C9D6EE}
+html:is(*,#a#a#a) #afis.a-kendi h2{max-width:310px;letter-spacing:normal;text-wrap:balance;font:500 34px/1.14 "Source Sans 3","Segoe UI",sans-serif;color:#fff}
+html:is(*,#a#a#a) #afis.a-kendi .a-ac{margin-top:auto}
+html:is(*,#a#a#a) #afis.a-kendi .a-kap{color:#fff;right:8px;top:6px}html:is(*,#a#a#a) #afis.a-kendi .a-kap svg{width:24px;height:24px;stroke-width:1.8}
+html:is(*,#a#a#a) #afis.a-kendi .m-tai{--g:232px;right:40px}
+html:is(*,#a#a#a) #afis.a-kendi .a-des{left:auto;right:222px;top:88px;bottom:auto;width:112px;height:134px}
+html:is(*,#a#a#a) #afis.a-kendi.a-lise .m-tai{background:#F0F4FD}
+html:is(*,#a#a#a) #afis.a-kendi.a-lise .m-tai::before{background-image:url(gorsel/tai.png);clip-path:polygon(45.8% 5.9%,43.9% 8.1%,39.0% 11.7%,30.6% 14.6%,23.9% 18.7%,18.6% 23.6%,14.5% 29.3%,11.8% 35.8%,10.7% 43.1%,11.1% 48.8%,12.3% 53.7%,13.7% 56.9%,14.2% 59.3%,14.2% 63.7%,17.2% 67.5%,17.2% 100.0%,100.0% 100.0%,100.0% 5.9%)}
+}
+@media(min-width:1100px){
+html:is(*,#a#a#a) #duy{--by:346px}
+html:is(*,#a#a#a) #duy h2{font-size:40px}
+html:is(*,#a#a#a) #duy :is(#lsb,#nba) h2{max-width:430px}
+html:is(*,#a#a#a) #lsb .l-s{max-width:340px}
+html:is(*,#a#a#a) #lsb .l-hr{left:auto;top:54px;right:200px;width:min(560px,47%)}
+html:is(*,#a#a#a) #lsb .l-n{font-size:18px}html:is(*,#a#a#a) #lsb .l-n b{font-size:24px}
+html:is(*,#a#a#a) #lsb .l-tai{right:6px;width:200px}
+html:is(*,#a#a#a) #nba .n-ic{grid-template:'k c d' auto 'g c d' 1fr 'g c s' auto/400px minmax(0,380px) 224px;justify-content:space-between;gap:0 24px}
+html:is(*,#a#a#a) #nba .n-cam{margin:-4px 0 0}html:is(*,#a#a#a) #nba :is(.n-cam .n-ust,.n-ayt,.n-cam .n-tam){margin-top:7px}
+html:is(*,#a#a#a) #nba .n-cam .n-tam{height:69px}
+html:is(*,#a#a#a) #nba .tkn{--c:216px;margin:-22px 0 0}
+html:is(*,#a#a#a) #dy-r>#afis h2{max-width:560px}html:is(*,#a#a#a) #afis.a-kendi h2{max-width:520px;font-size:38px}
+html:is(*,#a#a#a) #dy-r>#afis .a-sin{max-width:min(600px,48vw);gap:8px}html:is(*,#a#a#a) #dy-r>#afis .a-sin a{height:64px;font-size:27px}
+html:is(*,#a#a#a) #dy-r>#afis .m-tai{--g:290px;right:34px}
+html:is(*,#a#a#a) #dy-r>#afis .a-des{right:314px;top:74px;width:172px;height:206px}
+}
+@media(min-width:701px) and (max-width:767px){
+html:is(*,#a#a#a) #lsb .l-hr{left:190px;width:420px}html:is(*,#a#a#a) #lsb .l-tai{width:150px}
+html:is(*,#a#a#a) #dy-r>#afis .a-sin{max-width:392px}html:is(*,#a#a#a) #dy-r>#afis .m-tai{--g:264px;right:16px}html:is(*,#a#a#a) #dy-r>#afis .a-des{right:226px}
+}
+</style>
 <style id="durum3">
 /* Üç durum rengi (kullanıcı, 2026-12-28): İşlendi mavi, İşleniyor yeşil, İşlenecek açık gri (kırmızı "geç kaldım" sanıldı); çok açık tonlar, bütün ekranlarda aynı (belgeler/arayuz_onerisi/mufredat_renk_2026-12-28/) */
 html{--ds1:#D9E5F9;--ds2:#DAF0E1;--ds3:#E8EAF0;--dsy:#0B1F44;--dsy2:#3C4A64;--dse:#ffffffb8}
@@ -2159,7 +2257,7 @@ html:is(*,#a#a#a) .kdr>div>span{text-wrap:pretty}}
   <div class="sinav" id="lgs">
     <button type="button" aria-expanded="false" aria-controls="lgs-araclar">
       <h2>LGS</h2>
-      <span class="ne"><b>8. sınıf.</b> Karnemi Analiz Et, Konu Dağılımı, Puan ve Yüzdelik, Tercih Robotu, Liseni Bul Oyunu, Yazılı Senaryoları, Özel Yabancı Liseler, Ücretsiz MEB Kaynakları</span>
+      <span class="ne"><b>8. sınıf.</b> Karnemi Analiz Et, Konu Dağılımı, Puan ve Yüzdelik, Tercih Robotu, Liseni Bul, Yazılı Senaryoları, Özel Yabancı Liseler, Ücretsiz MEB Kaynakları</span>
       <span class="ac-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       <span class="as-k" data-as="LGS"><span class="as-ad">LGS'ye kalan</span><span class="as-s"><span><b data-n="d">–</b><small>gün</small></span><span><b data-n="s">–</b><small>sa</small></span><span><b data-n="dk">–</b><small>dk</small></span><span><b data-n="sn">–</b><small>sn</small></span></span></span>
     </button>
@@ -2170,7 +2268,7 @@ html:is(*,#a#a#a) .kdr>div>span{text-wrap:pretty}}
       <a class="satir r-konu" href="lgs-konu-dagilimi.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg></span><b>Konu Dağılımı</b><span class="ac">2018–2026 LGS’de her konudan yıl yıl kaç soru çıktı.</span></a>
       <a class="satir r-puan" href="lgs-puan.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V11M10 19V5M16 19v-6M21 19H3"/></svg></span><b>Puan ve Yüzdelik</b><span class="ac">Doğru ve yanlışlarını gir; puanını, yüzdelik dilimini ve ilindeki liseleri gör.</span></a>
       <a class="satir r-tercih" href="lgs-tercih.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.6-2M4 12l1 1 1.6-2M4 18l1 1 1.6-2"/></svg></span><b>Tercih Robotu</b><span class="ac">Puanına uygun liseleri bul, 10 tercihlik listeni kur, sırala ve yazdır.</span></a>
-      <a class="satir r-oyun" href="lgs-liseni-bul.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21c4.2-4.6 6.5-8 6.5-11.2a6.5 6.5 0 0 0-13 0C5.5 13 7.8 16.4 12 21z"/><circle cx="12" cy="9.7" r="2.4"/></svg></span><b>Liseni Bul Oyunu</b><span class="ac">Haritadan ilini seç, liseleri 2026 taban puanıyla gör, beğendiklerini listene ekle.</span></a>
+      <a class="satir r-oyun" href="lgs-liseni-bul.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21c4.2-4.6 6.5-8 6.5-11.2a6.5 6.5 0 0 0-13 0C5.5 13 7.8 16.4 12 21z"/><circle cx="12" cy="9.7" r="2.4"/></svg></span><b>Liseni Bul</b><span class="ac">Haritadan ilini seç, liseleri 2026 taban puanıyla gör, beğendiklerini listene ekle.</span></a>
       <a class="satir r-ozel" href="ozel-yabanci-liseler.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M10 20v-5h4v5"/></svg></span><b>Özel Yabancı Liseler</b><span class="ac">Amerikan, Alman, Avusturya, Fransız ve İtalyan liselerinin kayıt puanları ve ücretleri.</span></a>
       <a class="satir dar-ek r-yazili" href="oyss.html?yazili=2#8"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></span><b>Yazılı Senaryoları</b><span class="ac">8. sınıf ortak yazılı sınavları için senaryolar.</span></a>
       <a class="satir r-kaynak" href="ucretsiz-kaynaklar.html#8"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></svg></span><b>Ücretsiz MEB Kaynakları</b><span class="ac">8. sınıf için ünite ünite kitaplar, testler, çıkmış sorular.</span></a>
