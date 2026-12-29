@@ -179,7 +179,7 @@
   async function ilkEsitleme(u) {
     var bulut = await bulutuOku(u.uid);
     if (lsOku("taifaUid") !== u.uid) {
-      if (lsOku("taifaUid")) ["taifaKim", "taifaKimUyg", "taifaKimSonra", "taifaSinifTaslak", "karneOgrenciler", "karneTakmaAd", "karneMezun", "karnePano", "karneIslenen", "taifaSinifIslenen", "taifaSinif", "taifaBolumNet", "taifaOgretmenKart", "taifaYer", "taifaYerSor"].forEach(lsSil);   // önceki hesabın öğrenci adları yeni hesaba geçmesin
+      if (lsOku("taifaUid")) ["taifaKim", "taifaKimUyg", "taifaKimSonra", "taifaSinifTaslak", "karneOgrenciler", "karneTakmaAd", "karneMezun", "karnePano", "karneIslenen", "taifaSinifIslenen", "taifaSinif", "taifaBolumNet", "taifaKule", "taifaOgretmenKart", "taifaYer", "taifaYerSor"].forEach(lsSil);   // önceki hesabın öğrenci adları yeni hesaba geçmesin
       // bu cihaz bu hesapla ilk kez eşitleniyor: cihazdakileri habersiz yükleme
       // yalnız deneme karnesi varsa sorulur (ortak bilgisayarda başkasının karnesi hesaba geçmesin); ayar ve kodlar sorulmadan eklenir
       // (2026-12-08, kullanıcı: "plan/ayar kayıtları" sorusu kafa karıştırıyordu)
@@ -364,7 +364,7 @@
 
   // ---------- cihazdaki kayıtları sil (çıkışta) ----------
   function yereliTemizle() {
-    IZINLI.concat([DENEME, "taifaIz", "taifaZaman", "taifaUid", "taifaKimUyg", "taifaKimSonra", "taifaSinifTaslak", "karneOgrenciler", "karneTakmaAd", "karneMezun", "karnePano", "karneIslenen", "taifaSinifIslenen", "taifaSinif", "taifaBolumNet", "taifaOgretmenKart", "taifaYer", "taifaYerSor"]).forEach(lsSil);
+    IZINLI.concat([DENEME, "taifaIz", "taifaZaman", "taifaUid", "taifaKimUyg", "taifaKimSonra", "taifaSinifTaslak", "karneOgrenciler", "karneTakmaAd", "karneMezun", "karnePano", "karneIslenen", "taifaSinifIslenen", "taifaSinif", "taifaBolumNet", "taifaKule", "taifaOgretmenKart", "taifaYer", "taifaYerSor"]).forEach(lsSil);
     // rehber öğretmen: öğrenci başına tutulan plan ve işaretler ("ogrt|…") ile sekmede açık öğrenci
     try { Object.keys(localStorage).forEach(function (k) { if (k.slice(0, 5) === "ogrt|") lsSil(k); }); } catch (e) {}
     try { sessionStorage.removeItem("taifaOgretmenAc"); sessionStorage.removeItem("taifaSinifDon"); } catch (e) {}
