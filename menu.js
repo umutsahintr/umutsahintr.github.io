@@ -121,7 +121,7 @@
       ["/lgs-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07
       ["/lgs-puan.html", "Puan ve Yüzdelik"],
       ["/lgs-tercih.html", "Tercih Robotu"],  // 2026-12-12 (kullanıcı)
-      ["/lgs-liseni-bul.html", "Liseni Bul Oyunu"],  // 2026-12-29 (kullanıcı): uzay oyunu, tam ekran; bandı sayfanın kendi stili gizler
+      ["/lgs-liseni-bul.html", "Liseni Bul Oyunu"],  // 2026-12-29 (kullanıcı): lise seçme oyunu, tam ekran; bandı sayfanın kendi stili gizler
       ["/ozel-yabanci-liseler.html", "Özel Yabancı Liseler"],  // 2026-12-12 (kullanıcı)
       ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"] ] },  // 2026-12-10: 8. sınıf kaynakları
     { ad: "YKS", kim: "12. sınıf ve mezun", sinif: ["Lise", [9, 10, 11]], alt: [
