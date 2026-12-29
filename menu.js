@@ -15,6 +15,7 @@
     "#tcubuk .t-konu{--z:#E3F5F7;--c:#AFDDE4;--i:#0B6570}html[data-tema=koyu] #tcubuk .t-konu{--z:#143E50;--c:#2B6A7E;--i:#93DCE8}" +
     "#tcubuk .t-yazili{--z:#FDECF2;--c:#F4C5D6;--i:#A3245A}html[data-tema=koyu] #tcubuk .t-yazili{--z:#402A4B;--c:#75496F;--i:#FFB5CF}" +
     "#tcubuk .t-plan{--z:#F1F6DF;--c:#D2DFA4;--i:#50680F}html[data-tema=koyu] #tcubuk .t-plan{--z:#33401F;--c:#5F7435;--i:#CFE58A}" +
+    "#tcubuk .t-oyun{--z:#E6E9FB;--c:#BEC5F0;--i:#38439B}html[data-tema=koyu] #tcubuk .t-oyun{--z:#23305F;--c:#4A5899;--i:#BFC8FF}" +
     "#tcubuk .t-kule{--z:#F6EFE6;--c:#E1CFB8;--i:#6B4A2E}html[data-tema=koyu] #tcubuk .t-kule{--z:#40362D;--c:#6F5E4B;--i:#E8CDA8}" +
     "#tcubuk .t-kaynak{--z:#FFF7DE;--c:#EBD998;--i:#7A5600}html[data-tema=koyu] #tcubuk .t-kaynak{--z:#473D1F;--c:#786526;--i:#F2D67E}" +
     "#tcubuk i{position:absolute;inset:0;z-index:1;touch-action:none}" + // parmağın bastığı yer
@@ -120,6 +121,7 @@
       ["/lgs-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07
       ["/lgs-puan.html", "Puan ve Yüzdelik"],
       ["/lgs-tercih.html", "Tercih Robotu"],  // 2026-12-12 (kullanıcı)
+      ["/lgs-liseni-bul.html", "Liseni Bul Oyunu"],  // 2026-12-29 (kullanıcı): uzay oyunu, tam ekran; bandı sayfanın kendi stili gizler
       ["/ozel-yabanci-liseler.html", "Özel Yabancı Liseler"],  // 2026-12-12 (kullanıcı)
       ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"] ] },  // 2026-12-10: 8. sınıf kaynakları
     { ad: "YKS", kim: "12. sınıf ve mezun", sinif: ["Lise", [9, 10, 11]], alt: [
@@ -256,7 +258,8 @@
     "@media (min-width:1100px) and (max-width:1365px){#ust-bant:has(#umut-kutu) #umut-hesap.girildi{width:42px;padding:0}#ust-bant:has(#umut-kutu) #umut-hesap.girildi .u-yazi{display:none}}" +
     "@media (min-width:1100px) and (max-width:1279px){#ust-bant .ub-ust{gap:10px;padding:0 14px}#ust-bant .ub-ic{gap:0;padding:0 6px}#ust-bant .ub-ic a{padding:0 8px;font-size:17px}#ust-bant .ub-ic .ub-ev{margin-right:2px}#ust-bant .ub-ic .ub-ev span{display:none}#ust-bant .ub-sinif{gap:4px}#ust-bant .ub-sinif>i{width:6px}#ust-bant .ub-d{min-width:36px;padding:0 9px}#ust-bant .ub-sag{gap:0}#ust-bant .ub-sag>a{padding:0 7px;font-size:17px}#ust-bant:has(#umut-kutu) .ub-sag>a{padding:0 4px;font-size:16px}#ust-bant:has(#umut-kutu) .ub-ust{gap:6px}#ust-bant:has(#umut-kutu) .ub-d{min-width:34px;padding:0 7px}#ust-bant:has(#umut-kutu) #tai-tema{width:34px}#ust-bant:has(#umut-kutu) #umut-hesap{margin:0}#ust-bant #umut-hesap:not(.girildi) .u-yazi{display:none}#ust-bant #umut-hesap:not(.girildi) .u-kisa{display:inline}}" +
     // 2026-12-29: 9 bağlantılı satır (YKS) dar ekrana sığsın
-    "@media (min-width:1100px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 12px}}@media (min-width:1100px) and (max-width:1439px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 11px}}@media (min-width:1100px) and (max-width:1365px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 8px;font-size:17px}}@media (min-width:1100px) and (max-width:1179px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 6px}}";
+    "@media (min-width:1100px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 12px}}@media (min-width:1100px) and (max-width:1439px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 11px}}@media (min-width:1100px) and (max-width:1365px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 8px;font-size:17px}}@media (min-width:1100px) and (max-width:1179px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 6px}}" +
+    "@media (min-width:1366px){#ust-bant .ub-ic:has(a[href*=liseni]):has(a:nth-of-type(9)) a{padding:0 8px}}@media (min-width:1100px) and (max-width:1179px){#ust-bant .ub-ic:has(a[href*=liseni]):has(a:nth-of-type(9)) a{padding:0 4px}}"; // LGS araç adları daha uzun, sekizi de sığsın
   var stil = document.createElement("style");
   stil.id = "umut-modul-nav-stil";
   stil.textContent = css;
@@ -347,7 +350,7 @@
       return HEPSI.indexOf(n) >= 0 ? n : "";
     };
     var araclar = function (n) {
-      if (n === "8") return MODULLER.filter(function (m) { return m.ad === "LGS"; })[0].alt.slice(0, 5).concat([["/oyss.html?yazili=2#8", "Yazılı Senaryoları"], ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"]]);
+      if (n === "8") return MODULLER.filter(function (m) { return m.ad === "LGS"; })[0].alt.slice(0, 6).concat([["/oyss.html?yazili=2#8", "Yazılı Senaryoları"], ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"]]);
       if (n === "12") { var y = MODULLER.filter(function (m) { return m.ad === "YKS"; })[0].alt.slice(); y.splice(y.length - 1, 0, ["/oyss.html?yazili=2#12", "Yazılı Senaryoları"]); return y; } // 12. sınıfın yalnız 2. yazılı dosyaları var
       return [0, 1, 3, 2].map(function (i) { return [SINIF_BAG[i][0] + n, SINIF_BAG[i][1]]; });
     };
@@ -429,7 +432,7 @@
     };
     var evBag = function (n, c) { var a = e("a", c); a.href = "/#sinif-" + n; a.appendChild(e("span", "", (cocuk(n) ? cocuk(n) + " · " : "") + ad(n) + " sayfası")); a.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>'); return a; };
     // telefon ve tablet: sağ kenardaki ince renkli şerit (TaiCubuk, dosyanın başında). Ana sayfada yok, araçlar zaten orada
-    var RENK = [["Karnemi", "karne", "M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"], ["Konu", "konu", "M4 5h16v14H4zM4 10h16M10 5v14"], ["Puan", "puan", "M4 19V11M10 19V5M16 19v-6M21 19H3"], ["Tercih", "tercih", "M9 6h11M9 12h11M9 18h11M4 6l1 1 1.6-2M4 12l1 1 1.6-2M4 18l1 1 1.6-2"], ["Bölüm", "net", "M12 6a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 13V9M4 5l1.4 1.4M20 5l-1.4 1.4M12 2v1"], ["Özel", "ozel", "M3 20h18M5 20V9l7-5 7 5v11M10 20v-5h4v5"], ["Yazılı", "yazili", "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"], ["Ücretsiz", "kaynak", "M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"], ["MEB", "plan", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"], ["Kat Kat", "kule", "M6 21V4h12v17M3 21h18M6 10h12M6 15h12"]];
+    var RENK = [["Karnemi", "karne", "M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"], ["Konu", "konu", "M4 5h16v14H4zM4 10h16M10 5v14"], ["Puan", "puan", "M4 19V11M10 19V5M16 19v-6M21 19H3"], ["Tercih", "tercih", "M9 6h11M9 12h11M9 18h11M4 6l1 1 1.6-2M4 12l1 1 1.6-2M4 18l1 1 1.6-2"], ["Bölüm", "net", "M12 6a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 13V9M4 5l1.4 1.4M20 5l-1.4 1.4M12 2v1"], ["Özel", "ozel", "M3 20h18M5 20V9l7-5 7 5v11M10 20v-5h4v5"], ["Yazılı", "yazili", "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"], ["Ücretsiz", "kaynak", "M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"], ["MEB", "plan", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"], ["Liseni", "oyun", "M12 2.5c2.6 1.8 4 4.4 4 7.5V16H8v-6c0-3.1 1.4-5.7 4-7.5zM8 12l-3.5 4v3L8 17.5M16 12l3.5 4v3L16 17.5M12 8v2.5M10.5 19v2.5M13.5 19v2.5"], ["Kat Kat", "kule", "M6 21V4h12v17M3 21h18M6 10h12M6 15h12"]];
     var cubukCiz = function (n) { if (yol === "/" || !n) { window.TaiCubuk([]); return; } var p0 = sayfaninki();
       window.TaiCubuk([{ ad: ad(n) + " sayfası", adres: "/#sinif-" + n, simge: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", renk: "ev" }].concat(araclar(n).map(function (m) { var r = RENK.filter(function (x) { return m[1].indexOf(x[0]) === 0; })[0] || RENK[7];
         return { ad: m[1], adres: m[0], simge: r[2], renk: r[1], simdi: m[0].split(/[?#]/)[0] === yol && (!p0 || p0 === n) }; }))); };

@@ -990,7 +990,7 @@
       })();
 
       // Kullanım: sayfaların kendi koduna dokunmadan, düğmesinden anlaşılır. Oturumda iş başına bir kez.
-      var TIK = [["[data-ck=pdf],[data-ck=xls],[data-ck=wa],[data-pp]", "plan-cikti"], ["#dvb", "devlet-dip"], ["#dene .msr [data-ad],#dene .msr [data-zy],#dene [data-ez],#dene [data-nd]", "net-dene"], [".sek [data-sek='1']", "sira-tablo"], ["#h-yap,.islem #yaz", "tercih-liste"]];
+      var TIK = [["[data-ck=pdf],[data-ck=xls],[data-ck=wa],[data-pp]", "plan-cikti"], ["#dvb", "devlet-dip"], ["html.oyun #getir,html.oyun #bilmem", "lise-oyunu"], ["#dene .msr [data-ad],#dene .msr [data-zy],#dene [data-ez],#dene [data-nd]", "net-dene"], [".sek [data-sek='1']", "sira-tablo"], ["#h-yap,.islem #yaz", "tercih-liste"]];
       document.addEventListener("click", function (e) { var t = e.target; if (!t || !t.closest) return; TIK.forEach(function (x) { if (t.closest(x[0])) olay(x[1]); }); }, true);
       var secili = null;
       document.addEventListener("change", function (e) {
