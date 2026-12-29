@@ -694,33 +694,61 @@
   }
   function kutuBakis() { var v = +lsOku("taifaKutuBakis"); return v > 0 ? v : Date.now() - 86400000; } // ilk kez: son 24 saat
   // rozetteki sayı: son bakıştan beri gelen üye + gelen karne + gelen geri bildirim + (sonucu henüz gitmemiş kodlu karne)
-  function kutuSay(r, b) {
+  // ne geldiği: [[sayı, ad], …], yalnız sıfır olmayanlar; senden iş bekleyen önce. Toplamı = rozetteki sayı (kullanıcı, 2026-12-29: "ne olduğunu anlamıyorum")
+  function kutuDokum(r, b) {
     b = b || kutuBakis();
-    var n = r.uyeler.filter(function (x) { return x.o > b; }).length;
-    (r.karne || []).forEach(function (k) { if (k.t > b || (k.k && !k.s)) n++; });
-    (r.geriZ || []).forEach(function (z) { if (z > b) n++; });
-    return n + (r.basZ || 0);
+    var bek = 0, kar = 0;
+    (r.karne || []).forEach(function (k) { if (!k.s && (k.k || k.t > b)) bek++; else if (k.t > b) kar++; });
+    return [[r.basZ || 0, "öğretmen başvurdu"], [bek, "karne bekliyor"], [(r.geriZ || []).filter(function (z) { return z > b; }).length, "geri bildirim geldi"],
+      [kar, "karne işlendi"], [r.uyeler.filter(function (x) { return x.o > b; }).length, "kişi üye oldu"]].filter(function (x) { return x[0] > 0; });
   }
-  // PC'de (≥1100 geniş) üst bantta "Gelen kutum N"; telefon ve tablette hesap düğmesinin köşesinde sayı (bağlantı Hesabım penceresinde)
-  var KUTU_CSS = "#umut-modul-nav #umut-kutu{display:none!important}" +
-    "#umut-kutu .u-sayi,#umut-hesap .u-kutu-sayi{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#FF7A00;color:#1A0E00;font:800 14px/1 'Onest',system-ui,sans-serif;box-sizing:border-box}" +
-    "#umut-hesap{position:relative}#umut-hesap .u-kutu-sayi{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 6px;border:2px solid var(--yuzey,#fff)}" +
-    "@media(min-width:1100px){#umut-hesap .u-kutu-sayi{display:none}#ust-bant #umut-kutu{gap:7px}#umut-kutu .u-sayi.sifir{background:var(--yuzey2,#E9EEF6);color:var(--yazi2,#43516B)}}";
-  function kutuGoster(n) {
+  function kutuTop(d) { return (d || []).reduce(function (t, x) { return t + x[0]; }, 0); }
+  function kutuSoz(d) { return (d || []).map(function (x) { return x[0] + " " + x[1]; }).join(", "); }
+  function kutuSay(r, b) { return kutuTop(kutuDokum(r, b)); }
+  // Ne geldiği ekranda yazar (kullanıcı, 2026-12-29: "evet yazsın orada. ne olduğunu anlamıyorum çünkü"; çizim belgeler/arayuz_onerisi/kutu_ne_geldi_2026-12-29/)
+  // PC (≥1100): tek tür gelince düğme iki satır olur ("Gelen kutum" / "1 yeni üye"); birkaç tür birden gelince düğmede toplam, bandın altındaki satırda (#umut-kutu-ser) hepsi.
+  // Telefon ve tablet: bandın altında dokunulan satır (aynı #umut-kutu). Yeni yoksa PC'de "Gelen kutum 0", telefonda satır yok.
+  var KUTU_CSS = "#umut-kutu,#umut-kutu-ser{--kn:#FFEBD6;--kh:#FFDFBD;--ks:#FFCF9C;--ky:#0B1F44}html[data-tema=koyu] #umut-kutu,html[data-tema=koyu] #umut-kutu-ser{--kn:#213A66;--kh:#2F4E82;--ks:#FFB366;--ky:#F1F4FA}html[data-tema=koyu] #ust-bant:not(.ub-ana) #umut-kutu-ser{--kn:#0B1730;--kh:#182B4D}html[data-tema=koyu] #umut-kutu.tek .u-ne{color:#FFC48A}" +
+    "#umut-kutu .u-bir,#umut-kutu-ser .u-bir{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#umut-kutu .u-bir b,#umut-kutu-ser .u-bir b{font-weight:500}" +
+    "#umut-kutu-ser .u-bir b,#umut-modul-nav #umut-kutu .u-bir b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--ks);color:#0B1F44;line-height:1}" +
+    // telefon ve tablet
+    "@media not all and (min-width:1100px){#umut-modul-nav:has(#umut-kutu.var:not([aria-current])){flex-wrap:wrap;row-gap:0;height:auto;padding-top:8px;padding-bottom:10px}#umut-modul-nav #umut-kutu:not(.var),#umut-modul-nav #umut-kutu[aria-current],#umut-kutu .u-sayi,#umut-kutu-ser{display:none}" +
+    "#umut-modul-nav #umut-kutu.var:not([aria-current]){order:9;flex:0 0 100%;display:flex;align-items:center;gap:12px;box-sizing:border-box;min-height:48px;margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--kn);color:var(--ky);font:400 18px/24px 'Source Sans 3','TaiFA Yedek','Segoe UI',sans-serif;letter-spacing:0;text-decoration:none}#umut-modul-nav #umut-kutu.var:active{background:var(--kh)}" +
+    "#umut-kutu .u-ad{flex:none;align-self:flex-start}#umut-kutu .u-ne{flex:1;display:flex;flex-wrap:wrap;gap:8px 16px;font-weight:500}#umut-kutu.tek .u-ad{align-self:center}#umut-modul-nav #umut-kutu:not(.tek) .u-bir b{min-width:33px}#umut-kutu.var::after{content:'';flex:none;width:8px;height:8px;margin-right:3px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}}" +
+    "@media(max-width:374px){#umut-modul-nav #umut-kutu.var:not([aria-current]){gap:10px;padding:12px;font-size:17px}}@media(max-width:359px){#umut-modul-nav #umut-kutu.var:not([aria-current]){gap:8px;font-size:16px}}" +
+    // PC
+    "@media(min-width:1100px){#umut-kutu .u-ne,#umut-kutu-ser{display:none}#ust-bant #umut-kutu{gap:7px}#umut-kutu .u-sayi{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:24px;padding:0 7px;border-radius:12px}" +
+    "#ust-bant .ub-sag>#umut-kutu.var{padding:0 10px}#ust-bant .ub-sag>#umut-kutu.var:not([aria-current]){background:var(--kn);color:var(--ky)}#ust-bant .ub-sag>#umut-kutu.var:not([aria-current]):hover{background:var(--kh)}" +
+    "#ust-bant .ub-sag>#umut-kutu.tek{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-width:134px;height:48px;padding:0 12px;font-size:16px;line-height:20px}#ust-bant #umut-kutu.tek .u-sayi{display:none}#umut-kutu.tek .u-ne{display:block;font-size:17px;line-height:21px;font-weight:500}#umut-kutu.tek .u-bir{gap:5px}" +
+    "#ust-bant.kutu-cok .ub-alt+#umut-kutu-ser{display:block;max-width:1360px;margin:0 auto;padding:0 24px 8px;color:var(--ky);font-size:17px;line-height:24px;text-align:right;text-decoration:none;white-space:nowrap}#ust-bant.kutu-cok:not(.ub-ana){background:linear-gradient(var(--ub-y) 60px,var(--ub-z) 60px)}" +
+    "#umut-kutu-ser .u-ic{display:inline-flex;align-items:center;gap:20px;height:40px;padding:0 16px;border-radius:14px;background:var(--kn);vertical-align:top}#umut-kutu-ser:hover .u-ic{background:var(--kh)}}" +
+    "@media(min-width:1100px) and (max-width:1179px){#ust-bant .ub-sag>#umut-kutu.tek{padding:0 7px}#umut-kutu.tek .u-ne{font-size:16px}}@media(min-width:1100px) and (max-width:1279px){#ust-bant .ub-sag>#umut-kutu.tek{min-width:125px}#ust-bant.kutu-cok .ub-alt+#umut-kutu-ser{padding:0 14px 8px}}" + // en uzun tür ("12 öğretmen başvurdu") de sığsın
+    // geniş ekranda site sahibinin düğmesiyle üst sıra 1360'a sığmıyordu (65 px taşma): 1366'daki ölçüler burada da geçerli
+    "@media(min-width:1440px){#ust-bant:has(#umut-kutu) .ub-ust{gap:12px}#ust-bant:has(#umut-kutu) .ub-sag{gap:2px}#ust-bant:has(#umut-kutu) .ub-sag>a{padding:0 6px;font-size:17px}#ust-bant:has(#umut-kutu) .ub-d{min-width:40px;padding-left:11px;padding-right:11px}#ust-bant:has(#umut-kutu) .ub-sinif{gap:5px}}";
+  function kutuGoster(d) {   // d: kutuDokum çıktısı; null = yönetici değil, düğme kalkar
+    var n = d == null ? null : kutuTop(d || []), soz = kutuSoz(d || []);
     var b = document.getElementById("umut-hesap"); if (!b) return;
     if (!document.getElementById("kutu-stil")) { var s = document.createElement("style"); s.id = "kutu-stil"; s.textContent = KUTU_CSS; (document.head || document.documentElement).appendChild(s); }
-    var a = document.getElementById("umut-kutu");
-    if (n == null) { if (a) a.remove(); var z = b.querySelector(".u-kutu-sayi"); if (z) z.remove(); return; }
+    var a = document.getElementById("umut-kutu"), ub = document.getElementById("ust-bant"), sr = document.getElementById("umut-kutu-ser");
+    if (n == null) { if (a) a.remove(); if (sr) sr.remove(); if (ub) ub.classList.remove("kutu-cok"); kutuBoy(); return; }
     if (!a) {
-      a = el("a", { id: "umut-kutu", href: "/kutum.html" }, [el("span", { metin: "Gelen kutum" }), el("span", { sinif: "u-sayi" })]);
+      a = el("a", { id: "umut-kutu", href: "/kutum.html" }, [el("span", { sinif: "u-ad", metin: "Gelen kutum" }), el("span", { sinif: "u-sayi" }), el("span", { sinif: "u-ne" })]);
       if (/\/kutum\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page");
       var t = document.getElementById("tai-tema"); b.parentNode.insertBefore(a, t && t.parentNode === b.parentNode ? t : b);
     }
+    if (!sr && ub) { sr = el("a", { id: "umut-kutu-ser", href: "/kutum.html" }); ub.appendChild(sr); }
+    var parca = function () { return (d || []).map(function (x) { return el("span", { sinif: "u-bir" }, [el("b", { metin: String(x[0]) }), el("span", { metin: x[1] })]); }); };
     var sy = a.querySelector(".u-sayi"); sy.textContent = String(n); sy.classList.toggle("sifir", !n);
-    a.setAttribute("aria-label", "Gelen kutum: " + (n ? n + " yeni" : "yeni yok"));
-    var r = b.querySelector(".u-kutu-sayi");
-    if (n) { if (!r) { r = el("span", { sinif: "u-kutu-sayi", "aria-hidden": "true" }); b.appendChild(r); } r.textContent = n > 99 ? "99+" : String(n); }
-    else if (r) r.remove();
+    a.classList.toggle("var", n > 0); a.classList.toggle("tek", (d || []).length === 1);
+    a.querySelector(".u-ne").replaceChildren.apply(a.querySelector(".u-ne"), parca());
+    a.setAttribute("aria-label", "Gelen kutum: " + (soz || "yeni yok"));
+    if (sr) { sr.replaceChildren(el("span", { sinif: "u-ic" }, [el("span", { metin: "Gelen kutunda" })].concat(parca()))); ub.classList.toggle("kutu-cok", (d || []).length > 1 && !a.hasAttribute("aria-current")); }
+    kutuBoy();
+  }
+  // bandın boyu değişince sayfa da o kadar aşağıdan başlar (menu.js olc ile aynı değişken)
+  function kutuBoy() {
+    var v = document.getElementById(window.matchMedia("(min-width:1100px)").matches ? "ust-bant" : "umut-modul-nav");
+    if (v && v.offsetHeight) document.documentElement.style.setProperty("--umut-nav-h", v.offsetHeight + "px");
   }
   var kutuSon = null, kutuSaat = null;
   function kutuYenile(taze) {
@@ -729,7 +757,7 @@
       if (!v) { kutuGoster(null); return null; }
       // sayfa açık durdukça 5 dakikada bir yeniden bakar (sekme arkadayken bakmaz)
       if (!kutuSaat) kutuSaat = setInterval(function () { if (document.visibilityState === "visible") kutuYenile(true); }, 300000);
-      return kutuOzet(taze).then(function (r) { kutuSon = r; kutuGoster(kutuSay(r)); return r; });
+      return kutuOzet(taze).then(function (r) { kutuSon = r; kutuGoster(kutuDokum(r)); return r; });
     }).catch(function () { return null; });
   }
   var KUTU = {
@@ -759,7 +787,7 @@
     olay: function (cb) { return kutuDinle("olay", cb); },
     yer: function (cb) { return kutuDinle("yer", cb); },
     // gelen kutusu açılınca: bakış saati şimdi olur, rozet yalnız bekleyen karneyi sayar
-    bakildi: function () { lsYaz("taifaKutuBakis", String(Date.now())); if (kutuSon) kutuGoster(kutuSay(kutuSon)); }
+    bakildi: function () { lsYaz("taifaKutuBakis", String(Date.now())); if (kutuSon) kutuGoster(kutuDokum(kutuSon)); }
   };
 
   async function kutuDinle(ad, cb) {
@@ -899,8 +927,7 @@
     ogretmenMi().then(function (v) { if (v && liste.isConnected) liste.insertBefore(satir("Sınıf ekranım", "Öğrencilerin ve denemeleri", "/sinifim.html"), liste.firstChild); });
     yoneticiMi().then(function (v) {
       if (!v || !liste.isConnected) return;
-      var n = kutuSon ? kutuSay(kutuSon) : 0;
-      liste.insertBefore(satir("Gelen kutum", n ? n + " yeni" : "", "/kutum.html"), liste.firstChild);
+      liste.insertBefore(satir("Gelen kutum", kutuSon ? kutuSoz(kutuDokum(kutuSon)) : "", "/kutum.html"), liste.firstChild);
     });
     var ad = String(d.ad || "").trim().split(/\s+/)[0];
     pencere([
