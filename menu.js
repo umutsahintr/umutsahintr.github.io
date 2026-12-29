@@ -613,9 +613,9 @@
 /* Ana sayfanın en üstündeki duyuru alanı (2026-12-26): Bölüm Netleri ve OYSS afişi aynı yerde sırayla akar; parmakla ya da noktalarla geçilir. Netler 2026 verisinden (ornek_ders.js). Düğmenin (.tkn) biçimi index.html'de, YKS kartıyla ortak. */
 (function () {
   "use strict";
-  var d = document, KAYIT = "taifaAfisKapali", AD = "bolumnet1", oku = "";
+  var d = document, KAYIT = "taifaAfisKapali", AD = "bolumnet1", oku = ""; // çarpı yalnız o ziyarette kapatır, her yeni girişte geri gelir (kullanıcı, 2026-12-29)
   if (!/^\/(index\.html)?$/.test(location.pathname)) return;
-  try { oku = localStorage.getItem(KAYIT) || ""; } catch (e) {}
+  try { oku = sessionStorage.getItem(KAYIT) || ""; } catch (e) {}
   if (oku.split(",").indexOf(AD) >= 0) return;
   // 2026'da bölüme giren bir aday AYT Matematik netini değiştirirse kalan derslerde gereken net (ornek_ders.js üretir)
   // [bölüm, adayın diploma notu, adayın neti, düğmenin kendi kendine döndüğü net, durak netleri, satırlar: ad, soru sayısı, her durakta gereken net]
@@ -626,7 +626,7 @@
     "#duy{position:relative;z-index:1;overflow:hidden;background:#0B1F44}#duy[hidden]{display:none}#duy *{box-sizing:border-box}#dy-r{display:flex;transition:transform .65s cubic-bezier(.3,.8,.3,1)}#dy-r>*{flex:0 0 100%;min-width:0}" +
     "#dy-r>#afis{display:flex;align-items:center;padding-bottom:26px}#dy-r>#afis>.a-ic{flex:1 1 auto;width:100%}#dy-r>#afis .a-kap{top:-6px}" +
     "#duy .d-nk{position:absolute;z-index:5;left:50%;bottom:0;display:flex;transform:translateX(-50%);color:#fff}#duy .d-nk.a{color:#0B1F44}#duy .d-nk button{width:44px;height:44px;padding:14px 0 0;border:0;background:none;color:inherit;cursor:pointer}#duy .d-nk button::before{content:'';display:block;width:12px;height:12px;margin:auto;border:2px solid;border-radius:6px;transition:width .3s}#duy .d-nk .on::before{width:32px;background:currentColor}" +
-    "#nba{position:relative;display:flex;background:#0B1F44;color:#fff;font-family:Onest,system-ui,sans-serif}html[data-tema=koyu] #nba{background:#122749}" +
+    ".m-bas,.m-or,.m-tai{display:none}#nba{position:relative;display:flex;background:#0B1F44;color:#fff;font-family:Onest,system-ui,sans-serif}html[data-tema=koyu] #nba{background:#122749}" +
     "#nba .n-ic{flex:1;display:grid;grid-template:'k k' auto 'c c' auto 's s' auto 'n d' 1fr 'f d' auto 'g d' 1fr/minmax(0,1fr) auto;align-content:center;width:100%;max-width:1180px;margin:0 auto;padding:13px 16px 35px}" +
     "#nba h2{grid-area:k;margin:0 0 14px;padding-right:30px;font:800 clamp(29px,8.4vw,34px)/1.03 " + B + ";letter-spacing:-.035em;color:#fff;text-wrap:balance}#nba h2 b{font-size:1.4em;line-height:0;letter-spacing:-.045em;color:#FF7A00}@media(max-width:759px){#nba h2{margin-bottom:9px;padding:5px 0 0}#nba h2 b{font-size:1.32em}}" +
     // ışıklı cam: üç dalga, tek ibre
@@ -647,11 +647,11 @@
   function tr(x) { return String(x).replace(".", ","); }
   function kur() {
     var st = d.createElement("style"); st.textContent = css; d.head.appendChild(st);
-    var D = d.createElement("div"); D.id = "duy"; D.innerHTML = '<div id="dy-r"><section id="nba" aria-label="Bölüm Netleri: YKS’de istediğin bölüme hangi dersten kaç net gerek">' +
+    var D = d.createElement("div"); D.id = "duy"; D.innerHTML = '<p class="m-bas">Duyuru</p><div id="dy-r"><section id="nba" aria-label="Bölüm Netleri: YKS’de istediğin bölüme hangi dersten kaç net gerek">' +
       '<button type="button" class="n-kap" aria-label="Bu duyuruyu kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="n-ic"><h2></h2>' +
-      '<div class="n-cam"><p class="n-bol"></p><p class="n-dn"></p><p class="n-ust"></p><div class="n-bl">' + '<div class="n-st"><span></span><div class="n-bn" aria-hidden="true"><div></div></div><b></b></div>'.repeat(2) + '<i class="n-ib" aria-hidden="true"></i></div><p class="n-tam"></p></div>' +
+      '<div class="n-cam"><p class="n-bol"></p><p class="n-dn"></p><p class="n-ust"></p><div class="n-bl">' + '<div class="n-st"><span></span><div class="n-bn" aria-hidden="true"><div></div></div><b></b></div>'.repeat(2) + '<i class="n-ib" aria-hidden="true"></i></div><p class="n-tam"></p></div><div class="m-or"></div>' +
       '<div class="n-yz"><p class="n-ds">Çevir, AYT Matematik netini değiştir</p><p class="n-not"><b></b> net</p><p class="n-dar"></p><a class="n-git" href="yks-netleri.html">Bölümünü ara</a></div>' +
-      '<div class="tkn" role="slider" tabindex="0" aria-label="AYT Matematik neti" aria-valuemax="40"><i class="t-e"></i><svg viewBox="0 0 200 200" aria-hidden="true"></svg><i class="t-k"></i><i class="t-b"></i><b class="t-s" aria-hidden="true">Çevir</b><i class="t-i"></i></div>' +
+      '<div class="tkn" role="slider" tabindex="0" aria-label="AYT Matematik neti" aria-valuemax="40"><i class="t-e"></i><svg viewBox="0 0 200 200" aria-hidden="true"></svg><i class="t-k"></i><i class="t-b"></i><b class="t-s" aria-hidden="true">Çevir</b><i class="t-i"></i></div><i class="m-tai" aria-hidden="true"></i>' +
       '</div></section></div><div class="d-nk"></div>';
     var q = function (s) { return D.querySelector(s); }, R = q("#dy-r"), N = q("#nba"), nk = q(".d-nk"), K = q(".tkn"), S = [].slice.call(D.querySelectorAll(".n-st")), b = 0, y = 0, nt = P[0][2], dur = false, tur = 0, t = 0, son = 0, uz = false, gor = true, x0 = null, y1, PX = 14, eski = "";
     q("h2").innerHTML = "<b>YKS’de</b> istediğin bölüme hangi dersten kaç net gerek?";
@@ -660,6 +660,8 @@
       q(".n-bol").textContent = "Örnek: " + P[b][0]; q(".n-dn").textContent = "Diploma notu " + tr(P[b][1]) + " olan aday için"; S.forEach(function (s, i) {
         var o = P[b][i + 5], h = "", v = s.querySelector(".n-bn div"); for (var k = 0; k <= o[1]; k += 5) h += '<i style="left:' + k * PX + 'px">' + k + "</i>";
         s.firstChild.textContent = o[0]; v.style.cssText = "--p:" + PX + "px;width:" + (o[1] * PX + 2) + "px"; v.innerHTML = h; }); eski = "";
+      // telefonda cetvel ve düğme yok: aynı adayın kendi netleri üç satırda (index.html #mob "telefonda duyuru")
+      var p = P[b], j = p[4].indexOf(p[2]); q(".m-or").innerHTML = "<p>Örnek: " + p[0] + "</p><p>2026’da giren aday, diploma notu " + tr(p[1]) + "</p><dl>" + [["TYT", p[5][2][j]], ["AYT Matematik", p[2]], [p[6][0], p[6][2][j]]].map(function (s) { return "<div><dt>" + s[0] + "</dt><dd><b>" + tr(s[1]) + "</b> net</dd></div>"; }).join("") + "</dl>";
       // düğmenin eteği: net arttıkça saat yönünde döner, okunan sayı üstteki işaretin altına gelir; puana yetmeyen netler sönük
       var e = "", z = ""; for (var n = 0; n <= 40; n++) { var a = (20 - n) * 6.75, w = n < P[b][4][0] ? .3 : 1; e += '<path d="M100 9v' + (n % 5 ? 6 : 11) + '" transform="rotate(' + a + ' 100 100)" opacity="' + (n % 5 ? w * .6 : w) + (n % 5 ? '"/>' : '" stroke-width="2.4"/>'); if (n % 10 === 0) z += '<text x="100" y="38" opacity="' + (w < 1 ? .45 : 1) + '" transform="rotate(' + a + ' 100 100)">' + n + "</text>"; }
       q(".tkn svg").innerHTML = '<g stroke="#fff" stroke-width="1.5">' + e + "</g>" + z; K.setAttribute("aria-valuemin", P[b][4][0]); yaz();
@@ -705,7 +707,7 @@
     D.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse") uz = true; }); D.addEventListener("pointerleave", function () { uz = false; });
     R.addEventListener("touchstart", function (e) { uz = true; x0 = K.contains(e.target) ? null : e.touches[0].clientX; y1 = e.touches[0].clientY; }, { passive: true });
     R.addEventListener("touchcancel", function () { uz = false; }); R.addEventListener("touchend", function (e) { uz = false; if (x0 === null) return; var o = e.changedTouches[0], f = o.clientX - x0; if (Math.abs(f) > 45 && Math.abs(f) > Math.abs(o.clientY - y1) * 1.4) { var n = y + (f < 0 ? 1 : -1); if (n >= 0 && n < dizi().length) { kes(); git(n); } } });
-    q(".n-kap").addEventListener("click", function () { try { localStorage.setItem(KAYIT, [localStorage.getItem(KAYIT) || "", AD].join(",")); } catch (e) {} kes(); N.remove(); git(0); });
+    q(".n-kap").addEventListener("click", function () { try { sessionStorage.setItem(KAYIT, [sessionStorage.getItem(KAYIT) || "", AD].join(",")); } catch (e) {} kes(); N.remove(); git(0); });
     new MutationObserver(function () { git(Math.min(y, dizi().length - 1)); }).observe(R, { childList: true });
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { gor = e[e.length - 1].intersectionRatio > .4; }, { threshold: [0, .4, .5] }).observe(D);
     var g0 = innerWidth; addEventListener("resize", function () { if (innerWidth !== g0) { g0 = innerWidth; bant(); } });
@@ -720,7 +722,7 @@
   "use strict";
   var d = document, S = ["5", "6", "7", "8", "9", "10", "11"], KAYIT = "taifaAfisKapali", AD = "kitapcik3", G = "(min-width:1100px)";
   if (!/^\/(index\.html)?$/.test(location.pathname)) return;
-  try { if ((localStorage.getItem(KAYIT) || "").split(",").indexOf(AD) >= 0) return; } catch (e) {}
+  try { if ((sessionStorage.getItem(KAYIT) || "").split(",").indexOf(AD) >= 0) return; } catch (e) {}
   if (Date.now() >= new Date(2027, 0, 13).getTime()) return; // son yazılı 12 Ocak 2027; yeni duyuruda bu tarih de değişir
   var css =
     "#afis{--z:#FF7A00;--y:#0B1F44;--k:#0B1F44;--ky:#fff;position:relative;z-index:1;overflow:hidden;background:var(--z);color:var(--y);font-family:'Bricolage Grotesque','Onest',system-ui,sans-serif}" +
@@ -750,6 +752,7 @@
     var st = el("style", "", d.head); st.textContent = css;
     var k = el("section"); k.id = "afis"; k.setAttribute("aria-label", "Duyuru");
     var ic = el("div", "a-ic", k), h = el("h2", "", ic), BAS; BAS = "OYSS 2.\u00a0yazılı örnek soru kitapçıkların hazır"; h.textContent = BAS;
+    el("p", "m-bas", ic).textContent = "Duyuru"; el("i", "m-tai", ic).setAttribute("aria-hidden", "true"); // yalnız telefonda görünür
     var des = el("div", "a-des", ic), sn = el("div", "a-sin", ic), K = [], B = [], sira = S.map(function (x, i) { return i; });
     S.forEach(function (n, i) {
       var u = "/oyss.html?yazili=2#" + n, c = el("a", "", des), b = el("a", "", sn);
@@ -759,7 +762,7 @@
     });
     var alt = el("p", "", ic), aci = el("a", "a-ac", ic); alt.textContent = "Sınıfına dokun, dersini seç."; aci.textContent = "Kitapçıkları aç";
     var kp = el("button", "a-kap", ic); kp.type = "button"; kp.setAttribute("aria-label", "Duyuruyu kapat"); kp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    kp.addEventListener("click", function () { try { localStorage.setItem(KAYIT, [localStorage.getItem(KAYIT) || "", AD].join(",")); } catch (e) {} clearInterval(saat); k.remove(); window.TAI_AFIS = null; });
+    kp.addEventListener("click", function () { try { sessionStorage.setItem(KAYIT, [sessionStorage.getItem(KAYIT) || "", AD].join(",")); } catch (e) {} clearInterval(saat); k.remove(); window.TAI_AFIS = null; });
     var dur = false, tur = 0, saat, kendi = "";
     // deste: 0 = öndeki; arkadakiler sağa doğru yelpaze gibi açılır
     function diz() { sira.forEach(function (x, y) { K[x].style.zIndex = 10 - y; K[x].style.transform = "translateX(" + (y ? -14 + y * 9 : -10) + "%) rotate(" + (-7 + y * 6.5) + "deg) scale(" + (1 - y * .035) + ")"; K[x].style.opacity = y > (kendi ? 0 : 4) ? 0 : 1; }); B.forEach(function (b, x) { b.classList.toggle("on", x === sira[0]); }); }
@@ -771,7 +774,7 @@
     // Seçim yoksa en üstte, bütün sınıflarla. 5–7 ve 9–11 seçilince araçların altında, yalnız o sınıfın kitapçığı. LGS, MSÜ ve YKS ekranında afiş yok (2026-12-24, kullanıcı şikâyeti + 3 hakem); 8. sınıfın kitapçığına üstteki 8 düğmesinden gidilir (2026-12-25).
     // Ana sayfa sınıfı her değiştirişinde çağırır (index.html "uygula")
     window.TAI_AFIS = function (n) {
-      var y = d.querySelector(".secim"); kendi = n !== "8" && S.indexOf(n) >= 0 ? n : ""; k.hidden = !!n && (!kendi || !y); k.classList.toggle("a-kendi", !!kendi);
+      var y = d.querySelector(".secim"); kendi = n !== "8" && S.indexOf(n) >= 0 ? n : ""; k.hidden = !!n && (!kendi || !y); k.classList.toggle("a-kendi", !!kendi); k.classList.toggle("a-lise", +kendi > 8); // telefonda lisede kravatlı, ortaokulda kazaklı Tai
       sn.hidden = alt.hidden = !!kendi; aci.hidden = !kendi; h.textContent = (kendi ? kendi + ". sınıf " : "") + BAS;
       if (kendi) { aci.href = "/oyss.html?yazili=2#" + kendi; while (S[sira[0]] !== kendi) sira.push(sira.shift()); y = d.querySelector(".hf") || y; if (y && y.nextElementSibling !== k) y.after(k); }
       else { var yr = window.TAI_DUY && TAI_DUY.yer || d.body; if (yr !== d.body ? k.parentNode !== yr : yr.firstChild !== k) yr.insertBefore(k, yr === d.body ? yr.firstChild : null); }
