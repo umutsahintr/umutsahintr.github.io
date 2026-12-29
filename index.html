@@ -101,6 +101,7 @@
   .ic>.r-konu{--z:#E3F5F7;--c:#AFDDE4;--i:#0B6570}html[data-tema=koyu] .ic>.r-konu{--z:#143E50;--c:#2B6A7E;--i:#93DCE8}
   .ic>.r-yazili{--z:#FDECF2;--c:#F4C5D6;--i:#A3245A}html[data-tema=koyu] .ic>.r-yazili{--z:#402A4B;--c:#75496F;--i:#FFB5CF}
   .ic>.r-plan{--z:#F1F6DF;--c:#D2DFA4;--i:#50680F}html[data-tema=koyu] .ic>.r-plan{--z:#33401F;--c:#5F7435;--i:#CFE58A}
+  .ic>.r-kule{--z:#F6EFE6;--c:#E1CFB8;--i:#6B4A2E}html[data-tema=koyu] .ic>.r-kule{--z:#40362D;--c:#6F5E4B;--i:#E8CDA8}
   .ic>.r-kaynak{--z:#FFF7DE;--c:#EBD998;--i:#7A5600}html[data-tema=koyu] .ic>.r-kaynak{--z:#473D1F;--c:#786526;--i:#F2D67E}
   .ic>a{background:var(--z);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 5px 0 var(--c);transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   html[data-tema=koyu] .ic>a{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 0 var(--c)}
@@ -1753,8 +1754,8 @@ html:is(*,#a#a) .ic>a{border-radius:20px;box-shadow:0 4px 0 var(--c)}
 html:is(*,#a#a)[data-tema=koyu] .ic>a{box-shadow:0 4px 0 var(--c)}
 html:is(*,#a#a) .ic>a:active{box-shadow:0 0 0 var(--c)}
 html:is(*,#a#a) .secim :is(#yks,#lgs,#msu) .ic{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 14px;padding:0 0 4px}
-html:is(*,#a#a) .secim #lgs .ic>a.satir,html:is(*,#a#a) .secim #yks .ic>a:is(.r-tercih,.r-yazili,.r-kaynak){grid-column:span 2}
-html:is(*,#a#a) .secim #msu .ic>a.satir,html:is(*,#a#a) .secim #yks .ic>a:is(.r-konu,.r-puan){grid-column:span 3}
+html:is(*,#a#a) .secim #lgs .ic>a.satir{grid-column:span 2}
+html:is(*,#a#a) .secim :is(#yks,#msu) .ic>a.satir{grid-column:span 3}
 html:is(*,#a#a) .secim .ic>a.karne{grid-column:1/-1}
 html:is(*,#a#a) a.karne{grid-template-columns:84px minmax(0,1fr);gap:20px;padding:16px 22px 16px 24px}
 html:is(*,#a#a) a.karne img{width:84px;height:84px}
@@ -2241,7 +2242,7 @@ window._tfk=function(p){var k=coz(p);if(typeof document==="undefined")return k;v
   <div class="sinav" id="yks">
     <button type="button" aria-expanded="false" aria-controls="yks-araclar">
       <h2>YKS</h2>
-      <span class="ne"><b>12. sınıf ve mezun.</b> Karnemi Analiz Et, Konu Dağılımı, Puan ve Sıra, Bölüm Netleri, Tercih Robotu, Yazılı Senaryoları, Ücretsiz MEB Kaynakları</span>
+      <span class="ne"><b>12. sınıf ve mezun.</b> Karnemi Analiz Et, Konu Dağılımı, Kat Kat Matematik, Puan ve Sıra, Bölüm Netleri, Tercih Robotu, Yazılı Senaryoları, Ücretsiz MEB Kaynakları</span>
       <span class="ac-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       <span class="as-k" data-as="YKS"><span class="as-ad">YKS'ye kalan</span><span class="as-s"><span><b data-n="d">–</b><small>gün</small></span><span><b data-n="s">–</b><small>sa</small></span><span><b data-n="dk">–</b><small>dk</small></span><span><b data-n="sn">–</b><small>sn</small></span></span></span>
     </button>
@@ -2250,6 +2251,7 @@ window._tfk=function(p){var k=coz(p);if(typeof document==="undefined")return k;v
     <div class="ic">
       <a class="karne r-karne" href="karnemi-analiz-et.html?sinav=yks"><img src="gorsel/tai-analiz.png" alt="" loading="lazy"><span><b>Karnemi Analiz Et</b><span class="ac">Deneme karneni yükle; eksik konuların, öncelikli konuların ve haftalık çalışma planın çıksın.</span><span class="ac kisa">Eksiklerin ve haftalık planın</span><span class="dugme">Karneni yükle</span></span></a>
       <a class="satir r-konu" href="yks-konu-dagilimi.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg></span><b>Konu Dağılımı</b><span class="ac">TYT ve AYT: 2018–2026 YKS’de her konudan yıl yıl kaç soru çıktı.</span></a>
+      <a class="satir r-kule" href="yks-kat-kat-matematik.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4h12v17M3 21h18M6 10h12M6 15h12"/></svg></span><b>Kat Kat Matematik</b><span class="ac">Matematiğe nereden başlayacağını gör, her katta çıkmış soruları çöz.</span></a>
       <div class="kdr"><div><b>Bölüm Netleri</b><span>İstediğin bölümü seç, hangi dersten kaç net gerektiğini gör. <i>Bir dersteki netini değiştirince kalan derslerde gereken net de değişir.</i></span></div><a href="yks-netleri.html">Bölümünü ara</a><div class="kdo"><p class="kdo-b">Örnek: Ege Üniversitesi Tıp</p><p class="kdo-a">2026’da son giren adayın netleri</p><div class="kdo-g"><strong>TYT</strong><dl><div><dt>Türkçe</dt><dd>36,25</dd></div><div><dt>Sosyal</dt><dd>14,25</dd></div><div><dt>Matematik</dt><dd>36,00</dd></div><div><dt>Fen</dt><dd>20,00</dd></div></dl></div><div class="kdo-g"><strong>AYT</strong><dl><div><dt>Matematik</dt><dd>36,75</dd></div><div><dt>Fizik</dt><dd>14,00</dd></div><div><dt>Kimya</dt><dd>13,00</dd></div><div><dt>Biyoloji</dt><dd>10,50</dd></div></dl></div></div></div>
       <a class="satir r-puan" href="yks-puan.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V11M10 19V5M16 19v-6M21 19H3"/></svg></span><b>Puan ve Sıra</b><span class="ac">Doğru, yanlış ve diploma notunu gir; puanını, sıranı ve yerleşebileceğin programları gör.</span></a>
       <a class="satir r-tercih" href="yks-tercih.html"><span class="sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.6-2M4 12l1 1 1.6-2M4 18l1 1 1.6-2"/></svg></span><b>Tercih Robotu</b><span class="ac">Sırana uygun programları bul, 24 tercihlik listeni kur, sırala ve yazdır.</span></a>
