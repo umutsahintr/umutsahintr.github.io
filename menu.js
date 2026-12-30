@@ -610,10 +610,10 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hazir); else hazir();
 })();
 /* DUYURU-BAS */
-/* Ana sayfanın en üstündeki duyuru alanı (2026-12-26): Liseni Bul, Bölüm Netleri ve OYSS afişi aynı yerde sırayla akar (PC ve tablet görünümü index.html "duyuru" stilinde); parmakla ya da noktalarla geçilir. Netler 2026 verisinden (ornek_ders.js). Düğmenin (.tkn) biçimi index.html'de, YKS kartıyla ortak. */
+/* Ana sayfanın en üstündeki duyuru alanı (2026-12-26): Kat Kat Matematik (biçimi index.html "duy-kule" stilinde), Liseni Bul, Bölüm Netleri ve OYSS afişi aynı yerde sırayla akar (PC ve tablet görünümü index.html "duyuru" stilinde); parmakla ya da noktalarla geçilir. Netler 2026 verisinden (ornek_ders.js). Düğmenin (.tkn) biçimi index.html'de, YKS kartıyla ortak. */
 (function () {
   "use strict";
-  var d = document, KAYIT = "taifaAfisKapali", AD = "bolumnet1", AL = "lisebul1", oku = ""; // çarpı yalnız o ziyarette kapatır, her yeni girişte geri gelir (kullanıcı, 2026-12-29)
+  var d = document, KAYIT = "taifaAfisKapali", AD = "bolumnet1", AL = "lisebul1", AK = "kule1", oku = ""; // çarpı yalnız o ziyarette kapatır, her yeni girişte geri gelir (kullanıcı, 2026-12-29)
   if (!/^\/(index\.html)?$/.test(location.pathname)) return;
   try { oku = sessionStorage.getItem(KAYIT) || ""; } catch (e) {}
   oku = oku.split(","); var nKap = oku.indexOf(AD) >= 0, lKap = oku.indexOf(AL) >= 0;
@@ -650,7 +650,7 @@
   function tr(x) { return String(x).replace(".", ","); }
   function kur() {
     var st = d.createElement("style"); st.textContent = css; d.head.appendChild(st);
-    var D = d.createElement("div"); D.id = "duy"; D.innerHTML = '<p class="m-bas">Duyuru</p><div id="dy-r"><section id="lsb" aria-label="Liseni Bul: LGS’de hangi lise kaç puanla alıyor"><button type="button" class="l-kap" aria-label="Bu duyuruyu kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="l-ic"><h2><b>LGS’de</b> hangi lise kaç puanla alıyor?</h2><p class="l-s">İlini seç, 2026’da en az kaç puanla girildiğini gör.<span class="l-u"> Beğendiklerini listene ekle, PDF olarak kaydet.</span></p>' +
+    var D = d.createElement("div"); D.id = "duy"; D.innerHTML = '<p class="m-bas">Duyuru</p><div id="dy-r"><section id="kkm" aria-label="Kat Kat Matematik: YKS’de matematiğe nereden başlamalısın"><button type="button" class="kk-kap" aria-label="Bu duyuruyu kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="kk-ic"><h2><span><b>YKS’de</b> matematiğe</span><span>nereden başlamalısın?</span></h2><p class="kk-s"><b>Kat Kat Matematik</b>TYT ve AYT konuları alttan üste, çalışma sırasıyla. Her katta o konuların çıkmış soruları var.</p><ol class="kk-kt" reversed>' + (window.TAI_KAT || []).map(function (k) { return '<li><i>' + k[0] + '</i>' + k[1] + '</li>'; }).join('') + '</ol><i class="kk-kule" aria-hidden="true"></i><i class="kk-tai" aria-hidden="true"></i><a class="kk-git" href="yks-kat-kat-matematik.html">Konu sırasını gör</a><span class="kk-ad">Kat Kat Matematik</span></div></section><section id="lsb" aria-label="Liseni Bul: LGS’de hangi lise kaç puanla alıyor"><button type="button" class="l-kap" aria-label="Bu duyuruyu kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="l-ic"><h2><b>LGS’de</b> hangi lise kaç puanla alıyor?</h2><p class="l-s">İlini seç, 2026’da en az kaç puanla girildiğini gör.<span class="l-u"> Beğendiklerini listene ekle, PDF olarak kaydet.</span></p>' +
       '<div class="l-hr">' + LS.map(function (l) { return '<span class="l-n" style="--x:' + l[2] + '%;--y:' + l[3] + '%">' + l[0] + " <b>" + l[1] + "</b> puan</span>"; }).join("") + '</div><a class="l-git" href="lgs-liseni-bul.html">Haritayı aç</a><span class="l-ad">Liseni Bul</span><i class="l-tai" aria-hidden="true"></i></div></section><section id="nba" aria-label="Bölüm Netleri: YKS’de istediğin bölüme hangi dersten kaç net gerek">' +
       '<button type="button" class="n-kap" aria-label="Bu duyuruyu kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="n-ic"><h2></h2>' +
       '<div class="n-cam"><p class="n-bol"></p><p class="n-dn"></p><p class="n-ayt"><span>AYT Matematik</span><b></b></p><p class="n-ust"></p><div class="n-bl">' + '<div class="n-st"><span></span><div class="n-bn" aria-hidden="true"><div></div></div><b></b></div>'.repeat(2) + '<i class="n-ib" aria-hidden="true"></i></div><p class="n-tam"></p></div><div class="m-or"></div>' +
@@ -686,9 +686,9 @@
     function git(n) {
       var L = dizi(); if (!L.length) { D.hidden = true; return; } y = (n + L.length) % L.length; R.style.transform = "translateX(" + -100 * y + "%)"; t = 0;
       L.forEach(function (e, i) { e.inert = i !== y; }); nk.style.display = L.length < 2 ? "none" : ""; nk.classList.toggle("a", L[y].id === "afis");
-      nk.innerHTML = ""; L.forEach(function (e, i) { var o = d.createElement("button"); o.type = "button"; o.className = i === y ? "on" : ""; o.setAttribute("aria-label", { afis: "OYSS kitapçıklarını göster", lsb: "Liseni Bul'u göster" }[e.id] || "Bölüm Netleri'ni göster"); if (i === y) o.setAttribute("aria-current", "true"); o.onclick = function () { kes(); git(i); }; nk.appendChild(o); });
+      nk.innerHTML = ""; L.forEach(function (e, i) { var o = d.createElement("button"); o.type = "button"; o.className = i === y ? "on" : ""; o.setAttribute("aria-label", { afis: "OYSS kitapçıklarını göster", lsb: "Liseni Bul'u göster", kkm: "Kat Kat Matematik'i göster" }[e.id] || "Bölüm Netleri'ni göster"); if (i === y) o.setAttribute("aria-current", "true"); o.onclick = function () { kes(); git(i); }; nk.appendChild(o); });
     }
-    // kendi kendine akar: Liseni Bul, sonra düğme adayın netinden başlayıp döner, sonra OYSS afişi; her turda sıradaki bölüm; üç turdan sonra ya da kullanınca durur. Sayfa kaydırmak, fareyle üstünde durmak yalnız bekletir
+    // kendi kendine akar: Kat Kat Matematik, Liseni Bul, sonra düğme adayın netinden başlayıp döner, sonra OYSS afişi; her turda sıradaki bölüm; üç turdan sonra ya da kullanınca durur. Sayfa kaydırmak, fareyle üstünde durmak yalnız bekletir
     function kay(n) { R.style.pointerEvents = "none"; setTimeout(function () { R.style.pointerEvents = ""; }, 800); git(n); }
     function sira() { tur++; b = (b + 1) % P.length; nt = P[b][tur >= 3 ? 3 : 2]; bant(); if (tur >= 3) kes(); }
     function akis(z) {
@@ -712,7 +712,9 @@
     R.addEventListener("touchstart", function (e) { uz = true; x0 = K.contains(e.target) ? null : e.touches[0].clientX; y1 = e.touches[0].clientY; }, { passive: true });
     R.addEventListener("touchcancel", function () { uz = false; }); R.addEventListener("touchend", function (e) { uz = false; if (x0 === null) return; var o = e.changedTouches[0], f = o.clientX - x0; if (Math.abs(f) > 45 && Math.abs(f) > Math.abs(o.clientY - y1) * 1.4) { var n = y + (f < 0 ? 1 : -1); if (n >= 0 && n < dizi().length) { kes(); git(n); } } });
     q(".n-kap").addEventListener("click", function () { try { sessionStorage.setItem(KAYIT, [sessionStorage.getItem(KAYIT) || "", AD].join(",")); } catch (e) {} kes(); N.remove(); git(Math.min(y, dizi().length - 1)); });
-    q(".l-kap").addEventListener("click", function () { try { sessionStorage.setItem(KAYIT, [sessionStorage.getItem(KAYIT) || "", AL].join(",")); } catch (e) {} kes(); q("#lsb").remove(); git(0); });
+    q(".l-kap").addEventListener("click", function () { try { sessionStorage.setItem(KAYIT, [sessionStorage.getItem(KAYIT) || "", AL].join(",")); } catch (e) {} kes(); q("#lsb").remove(); git(Math.min(y, dizi().length - 1)); });
+    q(".kk-kap").addEventListener("click", function () { try { sessionStorage.setItem(KAYIT, [sessionStorage.getItem(KAYIT) || "", AK].join(",")); } catch (e) {} kes(); q("#kkm").remove(); git(0); });
+    if (oku.indexOf(AK) >= 0) q("#kkm").remove();
     if (nKap) N.remove(); if (lKap) q("#lsb").remove();
     new MutationObserver(function () { git(Math.min(y, dizi().length - 1)); }).observe(R, { childList: true });
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { gor = e[e.length - 1].intersectionRatio > .4; }, { threshold: [0, .4, .5] }).observe(D);
