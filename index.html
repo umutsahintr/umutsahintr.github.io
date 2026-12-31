@@ -1856,10 +1856,21 @@ html:is(*,#a#a#a) .kdr>div>span{text-wrap:pretty}}
 /* PC, sahne / yol haritası (belgeler/arayuz_onerisi/pc_ana_sahne_2026-12-30/pc.css) */
 @media(min-width:1100px){
 html:is(*,#a#a){--zemin:#F2F5FB;--yuzey:#fff;--yuzey2:#ECEFF4;--tkart:#F4F7FC;--cizgi:#DCE4F0;--cizgi2:#C9D6EA;--yazi:#0B1A33;--yazi2:#41506B;--yazi3:#5E6E8C;--vurgu:#DE7A1C;--vurgu-yazi:#A8530C;--vurgu-zemin:#FBEEDD;--mavi:#15418A;--dugme:#D8E6FB;--dugme-yazi:#0B1A33;--yesil:#0A6B38;
---sec:#A1C4F4;--ana:#F0A94E;--ana2:#E89A38;--tr:#FBEAD3;--tr2:#F6DEC0;--ay:#fff;--duy:#0B1A33;--hov:#E3E8F0;--khov:#DEE9F9;--ince:rgba(11,26,51,.12);--bas:"Bricolage Grotesque","Segoe UI",sans-serif;--govde:"Onest","Segoe UI",sans-serif;
---sahne:#0B1A33;--sahne2:#16294A;--sahne3:#1C3960;--sahne-c:#2B4669;--sahne-y:#fff;--sahne-y2:#C6D3E8;--sahne-snk:#9FB0CC;--gok:#8DB9EC;--gok2:#AECDF4;--keh:#F4A23C;--keh2:#FFB45C;--keh-k:#DE7A1C;--keh-y:#2A1702;--s-sec:#21426F;--s-hov:#1C3860;--s-cam:#14274A}
+--sec:#A1C4F4;--ana:#F0A94E;--ana2:#E89A38;--tr:#FBEAD3;--tr2:#F6DEC0;--ay:#fff;--duy:#0B1A33;--hov:#E3E8F0;--khov:#DEE9F9;--ince:rgba(11,26,51,.12);
+
+--kutu-z:var(--yuzey);--kutu-ic:#E8EFFA;--kutu-bg:#E8EFFA;--bas:"Bricolage Grotesque","Segoe UI",sans-serif;--govde:"Onest","Segoe UI",sans-serif;
+--sahne:#0B1A33;--sahne2:#16294A;--sahne3:#1C3960;--sahne-c:#2B4669;--sahne-y:#fff;--sahne-y2:#C6D3E8;--sahne-snk:#9FB0CC;--gok:#8DB9EC;--gok2:#AECDF4;--keh:#F4A23C;--keh2:#FFB45C;--keh-k:#DE7A1C;--keh-y:#2A1702;--s-sec:#21426F;--s-hov:#1C3860;--s-cam:#14274A;
+
+--sea:var(--zemin);--sea-y:var(--yazi);
+
+--blok:var(--yuzey);--blok-h:var(--khov);--blok-y:var(--yazi);--blok-y2:var(--yazi2);--blok-snk:var(--yazi2);--blok-say:var(--mavi);
+
+--hero:var(--zemin);--hero-y:var(--yazi);--hero-y2:var(--yazi2);--hero-lnk:var(--vurgu-yazi)}
 html:is(*,#a#a)[data-tema=koyu]{--yuzey:#15294A;--yuzey2:#1B3358;--tkart:#1E3A63;--cizgi:#2B4669;--cizgi2:#3E5C8A;--yazi:#EEF3FB;--yazi2:#BDCAE0;--yazi3:#93A4C0;--vurgu:#FFA24A;--vurgu-yazi:#FFB878;--vurgu-zemin:#3A2A16;--mavi:#7FB0FF;--dugme:#2A4C80;--dugme-yazi:#EEF3FB;--yesil:#8FE3B4;
---sec:#3E6DB6;--ana:#F0A94E;--ana2:#FFBD68;--tr:#3A2A16;--tr2:#4C3A1E;--ay:#294B7E;--duy:#0B1A33;--hov:#2A456F;--khov:#2F5188;--ince:rgba(255,255,255,.16)}
+--sec:#3E6DB6;--ana:#F0A94E;--ana2:#FFBD68;--tr:#3A2A16;--tr2:#4C3A1E;--ay:#294B7E;--duy:#0B1A33;--hov:#2A456F;--khov:#2F5188;--ince:rgba(255,255,255,.16);
+--kutu-z:var(--tkart);--kutu-ic:var(--tkart);--kutu-bg:var(--yuzey2);
+
+--sea:var(--sahne);--sea-y:var(--sahne-y);--blok:var(--sahne2);--blok-h:var(--sahne3);--blok-y:var(--sahne-y);--blok-y2:var(--sahne-y2);--blok-snk:var(--sahne-snk);--blok-say:var(--gok);--hero:var(--sahne);--hero-y:var(--sahne-y);--hero-y2:var(--sahne-y2);--hero-lnk:var(--keh2)}
 html:is(*,#a#a) body{background:var(--zemin)!important}
 html:is(*,#a#a){background:var(--zemin)!important}
 html:is(*,#a#a) body{font:400 18px/1.45 var(--govde)}
@@ -1917,30 +1928,31 @@ html:is(*,#a#a) #afis.a-kendi h2{max-width:520px;font-size:42px}
 html:is(*,#a#a) #afis.a-kendi .a-ac{min-height:60px;margin-top:24px;padding:0 32px;border-radius:30px;background:var(--ana);color:#0B1F44;font-size:22px;font-weight:500}
 html:is(*,#a#a) #afis.a-kendi .a-ac:hover{background:var(--ana2)}
 html:is(*,#a#a) #afis.a-kendi .a-des{right:96px;top:34px}
-html:is(*,#a#a) .giris{padding:28px 0 16px;grid-template-columns:minmax(0,1fr) auto;position:relative;z-index:1;background:var(--sahne);box-shadow:0 0 0 100vmax var(--sahne);clip-path:inset(0 -100vmax)}
+html:is(*,#a#a) .giris{padding:28px 0 16px;grid-template-columns:minmax(0,1fr) auto;position:relative;z-index:1;background:var(--hero);box-shadow:0 0 0 100vmax var(--hero);clip-path:inset(0 -100vmax)}
 html:is(*,#a#a):not([data-sinif]):not([data-ara]) .kap:not(:has(>.secim[data-tek]))>.giris{grid-template-columns:minmax(0,1fr) auto;padding:16px 0 6px}
-html:is(*,#a#a) .giris>h1{font:500 48px/1.1 var(--bas);letter-spacing:-.02em;color:var(--sahne-y)}
-html:is(*,#a#a):not([data-sinif]):not([data-ara]) .kap:not(:has(>.secim[data-tek]))>.giris .giris-alt{max-width:60ch;margin-top:8px;font-size:21px;line-height:1.45;color:var(--sahne-y2)}
-html:is(*,#a#a) .giris-alt{color:var(--sahne-y2)}
-html:is(*,#a#a) .giris-alt b{font-weight:500;color:var(--sahne-y)}
+html:is(*,#a#a) .giris>h1{font:500 48px/1.1 var(--bas);letter-spacing:-.02em;color:var(--hero-y)}
+html:is(*,#a#a):not([data-sinif]):not([data-ara]) .kap:not(:has(>.secim[data-tek]))>.giris .giris-alt{max-width:60ch;margin-top:8px;font-size:21px;line-height:1.45;color:var(--hero-y2)}
+html:is(*,#a#a) .giris-alt{color:var(--hero-y2)}
+html:is(*,#a#a) .giris-alt b{font-weight:500;color:var(--hero-y)}
 html:is(*,#a#a) .giris-tai img,html:is(*,#a#a)[data-sinif] .giris-tai img{width:auto;height:150px}
 html:is(*,#a#a):not([data-sinif]) .giris-tai{align-self:end;margin-right:26px}
-html:is(*,#a#a) .giris-serit{height:46px;padding:0 24px;background:var(--sahne);border:0;box-shadow:0 0 0 100vmax var(--sahne);clip-path:inset(0 -100vmax)}
-html:is(*,#a#a) .giris-serit b{font:500 20px/1.1 var(--bas);letter-spacing:-.02em;color:var(--sahne-y)}
+html:is(*,#a#a) .giris-serit{height:46px;padding:0 24px;background:var(--hero);border:0;box-shadow:0 0 0 100vmax var(--hero);clip-path:inset(0 -100vmax)}
+html:is(*,#a#a) .giris-serit b{font:500 20px/1.1 var(--bas);letter-spacing:-.02em;color:var(--hero-y)}
 html:is(*,#a#a) .giris-serit img{height:32px;opacity:.9}
 html:is(*,#a#a){scroll-padding-top:calc(var(--umut-nav-h,0px) + 70px)}
 html:is(*,#a#a) .sinif-sec{padding-top:0}
-html:is(*,#a#a):not([data-sinif]):not([data-ara]) .kap:not(:has(>.secim[data-tek]))>.secim{padding:2px 0 2px;position:relative;z-index:1;background:var(--sahne);box-shadow:0 0 0 100vmax var(--sahne);clip-path:inset(-1px -100vmax)}
+html:is(*,#a#a):not([data-sinif]):not([data-ara]) .kap:not(:has(>.secim[data-tek]))>.secim{padding:18px 0 2px;position:relative;z-index:1;background:var(--sea);box-shadow:0 0 0 100vmax var(--sea);clip-path:inset(0 -100vmax)}
+html:is(*,#a#a)[data-tema=koyu]:not([data-sinif]):not([data-ara]) .kap:not(:has(>.secim[data-tek]))>.secim{padding-top:2px;clip-path:inset(-1px -100vmax)}
 html:is(*,#a#a) .sinav{border:0;border-radius:22px}
-html:is(*,#a#a):not([data-ara]) .secim:not([data-tek])>.sinav:not(.acik){background:var(--sahne2)}
-html:is(*,#a#a):not([data-ara]) .secim:not([data-tek])>.sinav:not(.acik):hover{background:var(--sahne3)}
+html:is(*,#a#a):not([data-ara]) .secim:not([data-tek])>.sinav:not(.acik){background:var(--blok)}
+html:is(*,#a#a):not([data-ara]) .secim:not([data-tek])>.sinav:not(.acik):hover{background:var(--blok-h)}
 html:is(*,#a#a) .sinav>button{padding:18px 24px 18px 28px;gap:0 16px}
 html:is(*,#a#a) .sinav>button:focus-visible{border-radius:22px}
 html:is(*,#a#a) .sinav h2{font:500 54px/1 var(--bas)}
-html:is(*,#a#a) .secim:not([data-tek]) .sinav h2{color:var(--sahne-y)}
+html:is(*,#a#a) .secim:not([data-tek]) .sinav h2{color:var(--blok-y)}
 html:is(*,#a#a) .sinav .ne{margin-top:12px;font-size:18px;line-height:1.45}
-html:is(*,#a#a) .secim:not([data-tek]) .sinav .ne{color:var(--sahne-y2)}
-html:is(*,#a#a) .secim:not([data-tek]) .sinav .ne b{color:var(--sahne-y)}
+html:is(*,#a#a) .secim:not([data-tek]) .sinav .ne{color:var(--blok-y2)}
+html:is(*,#a#a) .secim:not([data-tek]) .sinav .ne b{color:var(--blok-y)}
 html:is(*,#a#a):not([data-ara]) .secim .sinav:not(.acik) .ne{min-height:4lh}
 html:is(*,#a#a):not([data-ara]) .secim[data-tek] .sinav.acik :is(.ne,.as-k){margin-top:0;min-height:0}
 html:is(*,#a#a):not([data-ara]) .secim[data-tek]>:is(#lgs,#msu,#yks):not(.acik){margin:0}
@@ -1957,30 +1969,31 @@ html:is(*,#a#a) .as-s b{font:400 19px/1 var(--bas);color:var(--yazi2)}
 html:is(*,#a#a) .as-s small{font-size:17px;color:var(--yazi2)}
 html:is(*,#a#a) .as-s span:first-child b{font:600 44px/1 var(--bas);letter-spacing:-.02em;color:var(--yazi)}
 html:is(*,#a#a) .as-s span:first-child small{font-size:20px;color:var(--yazi)}
-html:is(*,#a#a) .secim:not([data-tek]) .as-ad{color:var(--sahne-snk)}
-html:is(*,#a#a) .secim:not([data-tek]) .as-s :is(b,small){color:var(--sahne-snk)}
-html:is(*,#a#a) .secim:not([data-tek]) .as-s span:first-child b{color:var(--gok)}
-html:is(*,#a#a) .secim:not([data-tek]) .as-s span:first-child small{color:var(--sahne-y2)}
-html:is(*,#a#a):not([data-sinif]) .secim:not([data-tek])+.sinif-sec{padding:18px 0 30px;position:relative;z-index:1;background:var(--sahne);box-shadow:0 0 0 100vmax var(--sahne);clip-path:inset(-1px -100vmax 0)}
-html:is(*,#a#a) .sinif-sec h2{margin:16px 0 14px;font:500 28px/1.2 var(--bas);color:var(--sahne-y)}
-html:is(*,#a#a) .sinif-sec button{height:68px;border:0;border-radius:18px;background:var(--sahne2);color:var(--sahne-y);font:500 28px/1 var(--bas)}
+html:is(*,#a#a) .secim:not([data-tek]) .as-ad{color:var(--blok-snk)}
+html:is(*,#a#a) .secim:not([data-tek]) .as-s :is(b,small){color:var(--blok-snk)}
+html:is(*,#a#a) .secim:not([data-tek]) .as-s span:first-child b{color:var(--blok-say)}
+html:is(*,#a#a) .secim:not([data-tek]) .as-s span:first-child small{color:var(--blok-y2)}
+html:is(*,#a#a):not([data-sinif]) .secim:not([data-tek])+.sinif-sec{padding:18px 0 30px;position:relative;z-index:1;background:var(--sea);box-shadow:0 0 0 100vmax var(--sea);clip-path:inset(-1px -100vmax 0)}
+html:is(*,#a#a) .sinif-sec h2{margin:16px 0 14px;font:500 28px/1.2 var(--bas);color:var(--sea-y)}
+html:is(*,#a#a) .sinif-sec button{height:68px;border:0;border-radius:18px;background:var(--blok);color:var(--blok-y);font:500 28px/1 var(--bas)}
 html:is(*,#a#a) .sinif-sec button:hover{background:var(--keh);color:var(--keh-y)}
-html:is(*,#a#a) .ykn.y-t,html:is(*,#a#a) .y-p{background:var(--s-sec)}
+html:is(*,#a#a) .ykn.y-t,html:is(*,#a#a) .y-p{background:var(--blok)}
+html:is(*,#a#a)[data-tema=koyu] .ykn.y-t,html:is(*,#a#a)[data-tema=koyu] .y-p{background:var(--s-sec)}
 html:is(*,#a#a) .y-p{padding:18px 22px 16px 26px;border-radius:22px;border:0}
 html:is(*,#a#a) .y-p:hover{background:var(--keh);color:var(--keh-y)}
 html:is(*,#a#a) .y-p:hover :is(small,b){color:var(--keh-y)}
 html:is(*,#a#a) .y-p:hover svg{stroke:var(--keh-y);color:var(--keh-y)}
-html:is(*,#a#a) .ykn small{font-size:17px;color:var(--sahne-y2)}
-html:is(*,#a#a) .ykn small:first-child{font-weight:400;color:var(--sahne-y2)}
-html:is(*,#a#a) .ykn b{margin:2px 0 4px;font:500 23px/1.18 var(--bas);color:var(--sahne-y)}
-html:is(*,#a#a) .ykn svg{stroke-width:2.2;stroke:var(--gok);color:var(--gok)}
+html:is(*,#a#a) .ykn small{font-size:17px;color:var(--blok-y2)}
+html:is(*,#a#a) .ykn small:first-child{font-weight:400;color:var(--blok-y2)}
+html:is(*,#a#a) .ykn b{margin:2px 0 4px;font:500 23px/1.18 var(--bas);color:var(--blok-y)}
+html:is(*,#a#a) .ykn svg{stroke-width:2.2;stroke:var(--blok-say);color:var(--blok-say)}
 html:is(*,#a#a) .ykn::before{border-color:transparent}
 html:is(*,#a#a) .y-p::before{display:none}
 html:is(*,#a#a)[data-sinif] .giris{padding:16px 0 14px}
-html:is(*,#a#a)[data-sinif]:not([data-ara]) .sk:not([hidden]){font-size:21px;color:var(--sahne-y2)}
-html:is(*,#a#a) .sk>span{font:400 28px/1.1 var(--bas);color:var(--sahne-y2)}
-html:is(*,#a#a) .sk>strong{margin:0 16px 0 14px;font:600 68px/1 var(--bas);letter-spacing:-.02em;color:var(--sahne-y)}
-html:is(*,#a#a) .sk>b{font-weight:400;color:var(--sahne-y2)}
+html:is(*,#a#a)[data-sinif]:not([data-ara]) .sk:not([hidden]){font-size:21px;color:var(--hero-y2)}
+html:is(*,#a#a) .sk>span{font:400 28px/1.1 var(--bas);color:var(--hero-y2)}
+html:is(*,#a#a) .sk>strong{margin:0 16px 0 14px;font:600 68px/1 var(--bas);letter-spacing:-.02em;color:var(--hero-y)}
+html:is(*,#a#a) .sk>b{font-weight:400;color:var(--hero-y2)}
 html:is(*,#a#a)[data-sinif] .giris-tai{margin-right:104px}
 html:is(*,#a#a)[data-sinif] .giris-tai img{height:124px}
 html:is(*,#a#a) .sinav.acik,html:is(*,#a#a):not([data-ara]) .secim[data-tek]>.sinav.acik{background:none;border-radius:0;overflow:visible}
@@ -2003,6 +2016,9 @@ html:is(*,#a#a) .mic .kt>h3+p{max-width:78ch;margin:-8px 0 16px;color:var(--yazi
 html:is(*,#a#a) .mic .dip,html:is(*,#a#a) .mic>.dip{font-size:17px;color:var(--yazi2)}
 html:is(*,#a#a) .mic>.dip{margin:4px 30px 0}
 html:is(*,#a#a) .ic>a,html:is(*,#a#a)[data-tema=koyu] .ic>a{border-radius:20px;box-shadow:none;background:var(--tkart)}
+html:is(*,#a#a)[data-sinif] .ic>a{background:var(--kutu-z)}
+html:is(*,#a#a) .secim[data-tek] .ic>a{background:var(--kutu-ic)}
+html:is(*,#a#a) .secim[data-tek] .ic>a:hover,html:is(*,#a#a)[data-sinif] .ic>a:hover{background:var(--khov)}
 html:is(*,#a#a) .ic>a:hover{transform:none;box-shadow:none;background:var(--khov)}
 html:is(*,#a#a) .ic>a.satir:hover b{color:var(--mavi)}
 html:is(*,#a#a) .ic>a:active{transform:none;box-shadow:none}
@@ -2040,10 +2056,10 @@ html:is(*,#a#a) .kdr .kdo dd{color:var(--yazi)!important}
 html:is(*,#a#a) .kdr .tkn{--c:230px;margin:-14px 0 -96px -10px}
 html:is(*,#a#a)[data-ara] #ara .ic{gap:18px 14px}
 html:is(*,#a#a) .mic .tkv .adim,html:is(*,#a#a) .mic .tkv>.adim:has(li+li){gap:14px}
-html:is(*,#a#a) .mic .tkv .adim li,html:is(*,#a#a) .mic .tkv .adim li:not(.simdi){flex:1 1 0;gap:10px;margin:0;padding:16px 20px 18px;border:0;border-radius:20px;background:var(--yuzey2);font-size:18px}
+html:is(*,#a#a) .mic .tkv .adim li,html:is(*,#a#a) .mic .tkv .adim li:not(.simdi){flex:1 1 0;gap:10px;margin:0;padding:16px 20px 18px;border:0;border-radius:20px;background:var(--kutu-bg);font-size:18px}
 html:is(*,#a#a) .mic .tkv .adim li:not(.simdi):has(u){flex-grow:1.35}
 html:is(*,#a#a) .mic .tkv .adim li:first-child,html:is(*,#a#a) .mic .tkv .adim .simdi+li{padding-left:20px}
-html:is(*,#a#a) .mic .tkv .adim li.simdi{flex:0 0 100%;gap:26px;margin:0;padding:18px 28px;border-radius:20px;background:var(--yuzey2);color:var(--yazi);font-weight:400}
+html:is(*,#a#a) .mic .tkv .adim li.simdi{flex:0 0 100%;gap:26px;margin:0;padding:18px 28px;border-radius:20px;background:var(--kutu-bg);color:var(--yazi);font-weight:400}
 html:is(*,#a#a) .tkv .ad strong{font:500 22px/1.15 var(--bas)}
 html:is(*,#a#a) .tkv .ad em{font-size:18px;color:var(--yazi2)}
 html:is(*,#a#a) .tkv .simdi .ad strong{font-size:30px}
@@ -2215,15 +2231,15 @@ html:is(*,#a#a) footer{margin-top:36px;border:0;font-size:17px}
 html:is(*,#a#a) footer .ad{font:500 26px/1 var(--bas)}
 html:is(*,#a#a) footer .ad i{color:var(--vurgu-yazi)}
 html:is(*,#a#a) footer a{font-weight:500;text-decoration-thickness:1px;text-decoration-color:currentColor}
-html:is(*,#a#a) .yz .ne{font:400 28px/1.1 var(--bas);color:var(--sahne-y2)}
-html:is(*,#a#a) .yz .su{font-size:21px;color:var(--sahne-y2)}
-html:is(*,#a#a) .yz .su strong{margin:0 14px 0 12px;font:600 64px/1 var(--bas);letter-spacing:-.02em;color:var(--sahne-y)}
+html:is(*,#a#a) .yz .ne{font:400 28px/1.1 var(--bas);color:var(--hero-y2)}
+html:is(*,#a#a) .yz .su{font-size:21px;color:var(--hero-y2)}
+html:is(*,#a#a) .yz .su strong{margin:0 14px 0 12px;font:600 64px/1 var(--bas);letter-spacing:-.02em;color:var(--hero-y)}
 html:is(*,#a#a) .yz .su b{font-weight:400}
 html:is(*,#a#a) .yz .su strong b{font-weight:500}
-html:is(*,#a#a) .yz-alt{font-size:22px;color:var(--sahne-y2)}
-html:is(*,#a#a) .yz-alt b{font-weight:500;color:var(--sahne-y)}
-html:is(*,#a#a) .yz-alt a{margin-left:18px;color:var(--keh2);font-weight:500;text-decoration-thickness:1px;text-decoration-color:currentColor}
-html:is(*,#a#a)[data-yz][data-ara] .giris>h1,html:is(*,#a#a)[data-ara] .giris>h1{margin:10px 0 14px;font:500 36px/1.15 var(--bas);color:var(--sahne-y)}
+html:is(*,#a#a) .yz-alt{font-size:22px;color:var(--hero-y2)}
+html:is(*,#a#a) .yz-alt b{font-weight:500;color:var(--hero-y)}
+html:is(*,#a#a) .yz-alt a{margin-left:18px;color:var(--hero-lnk);font-weight:500;text-decoration-thickness:1px;text-decoration-color:currentColor}
+html:is(*,#a#a)[data-yz][data-ara] .giris>h1,html:is(*,#a#a)[data-ara] .giris>h1{margin:10px 0 14px;font:500 36px/1.15 var(--bas);color:var(--hero-y)}
 html:is(*,#a#a)[data-yz] .giris-tai img{height:172px}
 html:is(*,#a#a) .hf{margin-top:24px;border:0;border-radius:24px}
 html:is(*,#a#a) .hf-ust{padding:22px 30px 4px;background:none;color:var(--yazi)}
@@ -2231,7 +2247,7 @@ html:is(*,#a#a) .hf h2{font:500 30px/1.15 var(--bas)}
 html:is(*,#a#a) .hf h2 small{margin-left:12px;font:400 20px/1 var(--govde);color:var(--yazi2)}
 html:is(*,#a#a) .hf-ust a{color:var(--vurgu-yazi)!important;font-size:20px;font-weight:500;text-decoration-thickness:1px;text-decoration-color:currentColor!important}
 html:is(*,#a#a) .hf dl{gap:14px!important;padding:10px 30px 0!important}
-html:is(*,#a#a) .hf dl>div,html:is(*,#a#a) .hf dl>div+div{padding:18px 22px 20px!important;border:0!important;border-radius:20px;background:var(--yuzey2)}
+html:is(*,#a#a) .hf dl>div,html:is(*,#a#a) .hf dl>div+div{padding:18px 22px 20px!important;border:0!important;border-radius:20px;background:var(--kutu-bg)}
 html:is(*,#a#a) .hf dt{font:400 19px/1.3 var(--govde);color:var(--yazi2)}
 html:is(*,#a#a) .hf dd{margin-top:6px;font:500 25px/1.2 var(--bas)!important}
 html:is(*,#a#a) .hf dd.sn{margin-top:14px;font:400 18px/1.4 var(--govde)!important}
