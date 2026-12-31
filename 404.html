@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html data-yazi="6" lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -109,6 +109,93 @@ html:is(*,#a#a) body>main>a[href="/"]:focus-visible{outline:2.5px solid var(--y1
 @media screen and (min-width:1100px) and (max-height:899px){
 html:is(*,#a#a) .sayfa:has(>section>.tai-gb),html:is(*,#a#a) .sayfa:has(>section a[href="/lgs-puan.html"]){min-height:calc(100vh - var(--umut-nav-h,108px));align-content:start}
 }</style>
+<link rel="stylesheet" media="(max-width:700px)" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500&display=swap">
+<style id="mob">@layer mob{@media screen and (max-width:700px){
+html[data-yazi]{--m-p1:#EEF3FB!important;--m-ana:#FFCF9C!important;--i-sec:#D6E2F6!important;--i-y:#0B1F44!important;--i-y2:#43516B!important;--i-ok:#2A62BC!important;--i-yz:"Source Sans 3"!important}
+html[data-yazi]{--acik:#EEF3FB!important;--koyu:#0B1F44!important;--surface:#fff!important;--yuzey:#fff!important;--border:#DAE4F3!important;--cizgi:#DAE4F3!important;color-scheme:light!important;scroll-padding-top:12px!important}
+html[data-yazi],html[data-yazi] body{background:#EEF3FB!important}
+html[data-yazi] body{font-family:var(--i-yz),"Segoe UI",sans-serif!important;font-weight:400!important;font-size:1.0625rem!important;line-height:1.5!important;color:var(--i-y)!important;letter-spacing:0!important}
+html[data-yazi] body *,html[data-yazi] body *::before,html[data-yazi] body *::after{font-family:inherit!important;font-weight:inherit!important;letter-spacing:0!important;word-spacing:0!important;text-shadow:none!important;box-shadow:none!important}
+html[data-yazi] body :is(h1,h2,b,thead th){font-weight:500!important;color:var(--i-y)!important}
+html[data-yazi] body #tcubuk *{font-weight:500!important}
+html[data-yazi] #umut-modul-nav{background:#fff!important;border:0!important}
+html[data-yazi] #umut-modul-nav button{border:0!important;background:var(--m-p1)!important;color:var(--i-y)!important;font-size:17px!important;font-weight:500!important;border-radius:14px!important}
+html[data-yazi] #umut-modul-nav#umut-modul-nav :is(button,span){font-family:var(--i-yz),"Segoe UI",sans-serif!important}
+html[data-yazi] #umut-modul-nav button:is(.var,.tb-s){background:var(--i-sec)!important}
+#tcubuk#tcubuk a:not(.acik) b{background:#D6E2F6!important}
+#tcubuk#tcubuk a[aria-current]:not(.acik) b{background:#FFCF9C!important}
+.sayfa{max-width:none!important;padding:0 12px 20px!important}
+.sayfa>header.tai-bas.tai-bas{display:grid!important;grid-template-columns:56px minmax(0,1fr)!important;gap:12px!important;align-items:center!important;margin:0 -12px 12px!important;padding:6px 16px 12px 14px!important;border:0!important;border-radius:0!important;background:#fff!important;min-height:0!important}
+html.tc-var .sayfa>header.tai-bas.tai-bas{box-shadow:8px 0 0 #fff!important}
+.sayfa>header.tai-bas.tai-bas::before,.sayfa>header.tai-bas.tai-bas::after{display:none!important}
+.sayfa>header.tai-bas.tai-bas img{width:56px!important;height:56px!important;margin:0!important;border-radius:50%!important;background:var(--m-p1)!important}
+.sayfa>header.tai-bas.tai-bas h1{margin:0!important;font-size:1.625rem!important;line-height:1.15!important}
+.sayfa>header.tai-bas.tai-bas p{margin:2px 0 0!important;font-size:1rem!important;line-height:1.3!important;opacity:1!important;color:var(--i-y2)!important}
+.sayfa>section{margin:0 0 10px!important;padding:18px 18px 20px!important;border:0!important;border-radius:20px!important;background:#fff!important;color:var(--i-y2)!important}
+.sayfa>section h2{margin:0 0 8px!important;font-size:1.375rem!important;line-height:1.25!important;text-wrap:balance!important}
+.sayfa>section :is(p,ul,ol){margin:0 0 12px!important}
+.sayfa>section>:last-child,.sayfa>section li:last-child{margin-bottom:0!important}
+.sayfa a{padding:12px 0!important;font-weight:500!important;color:var(--i-ok)!important;text-decoration-thickness:1px!important;text-underline-offset:4px!important}
+html[data-yazi] body :is(a,button):focus-visible{outline:2.5px solid var(--i-y)!important;outline-offset:2px!important;border-radius:8px!important}
+.sayfa>section:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"]){margin:0!important;padding:20px 0 0!important;border-radius:0!important;background:none!important}
+.sayfa>section:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"]) h2{margin:0 6px 8px!important}
+.sayfa:has(a[href="/lgs-puan.html"])>section:first-of-type{margin:0!important;padding:4px 6px 0!important;border-radius:0!important;background:none!important}
+.sayfa:has(a[href="/lgs-puan.html"])>section:last-of-type{margin-top:22px!important}
+.sayfa>section>ul:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"]){display:grid!important;gap:3px!important;padding:0!important;list-style:none!important}
+.sayfa>section>ul:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"])>li{position:relative!important;display:flow-root!important;align-content:center!important;min-height:54px!important;margin:0!important;padding:10px 44px 10px 16px!important;border-radius:6px!important;background:#fff!important;font-size:1rem!important;line-height:1.35!important}
+.sayfa>section>ul:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"])>li:first-child{border-radius:18px 18px 6px 6px!important}
+.sayfa>section>ul:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"])>li:last-child{border-radius:6px 6px 18px 18px!important}
+.sayfa>section>ul:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"])>li::after{content:""!important;position:absolute!important;right:20px!important;top:50%!important;width:8px!important;height:8px!important;margin-top:-5px!important;border:solid var(--i-ok)!important;border-width:2px 2px 0 0!important;transform:rotate(45deg)!important}
+.sayfa>section>ul:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"])>li:active{background:var(--i-sec)!important}
+.sayfa>section>ul:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"]) a{padding:0!important;font-size:1.1875rem!important;color:var(--i-y)!important;text-decoration:none!important}
+.sayfa>section>ul:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"]) a::after{content:""!important;position:absolute!important;inset:0!important;border-radius:inherit!important;z-index:1!important}
+html[data-yazi] body .sayfa>section>ul:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"]) a:focus-visible{outline:0!important}
+.sayfa>section>ul:has(a[href="/lgs-puan.html"],a[href="/yks-puan.html"],a[href="/oyss.html"]) a:focus-visible::after{outline:2.5px solid var(--i-y)!important;outline-offset:-2.5px!important;border-radius:12px!important}
+.sayfa>section:has(>.tai-gb) h2{font-size:1.625rem!important}
+.sayfa>section:has(>.tai-gb)>h2+p{font-size:1.125rem!important;line-height:1.4!important}
+.sayfa>section>.tai-gb{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:54px!important;margin:14px 0 22px!important;padding:8px 16px!important;border:0!important;border-radius:16px!important;background:var(--m-ana)!important;color:var(--i-y)!important;font-size:1.25rem!important;line-height:1.2!important;font-weight:500!important}
+.sayfa>section>.tai-gb+p{margin:0!important;font-size:1.375rem!important;line-height:1.25!important;font-weight:500!important;color:var(--i-y)!important}
+.sayfa>section>.tai-gb~p:last-child{margin:2px 0 0!important}
+.sayfa>section p>a:is([href^="mailto"],[href*="instagram"]){display:flex!important;align-items:center!important;justify-content:center!important;min-height:54px!important;margin:8px 0 0!important;padding:8px 10px!important;border-radius:16px!important;background:var(--i-sec)!important;color:var(--i-y)!important;font-size:clamp(1.125rem,5.4vw,1.375rem)!important;line-height:1.2!important;text-decoration:none!important}
+.sayfa>.kisaca{display:grid!important;gap:14px!important;margin:0 0 10px!important;padding:18px 18px 20px!important;border:0!important;border-radius:20px!important;background:var(--i-sec)!important;color:var(--i-y)!important;list-style:none!important}
+.sayfa>.kisaca li{margin:0!important}
+.sayfa>.kisaca b{display:block!important;font-size:1.25rem!important;line-height:1.3!important}
+.sayfa>:is(.kisaca,.riza) a{color:#1F4F9C!important}
+.sayfa>.kisaca~section :is(ul,ol){padding-left:20px!important}
+.sayfa>.kisaca~section ol{padding-left:26px!important}
+.sayfa>.kisaca~section li{margin:0 0 10px!important;padding-left:2px!important}
+.sayfa>.kisaca~section li:last-child{margin:0!important}
+.sayfa>.kisaca~section li::marker{color:var(--i-ok)!important}
+.sayfa>.kisaca+section+section>ul:has(>li>b){padding:0!important;list-style:none!important}
+.sayfa>.kisaca+section+section>ul>li:has(>b){margin:0 0 14px!important;padding:0!important}
+.sayfa>.kisaca+section+section>ul>li>b{display:block!important;font-size:1.125rem!important;line-height:1.35!important}
+.sayfa>.riza{background:var(--i-sec)!important;color:var(--i-y)!important}
+.sayfa>.tarih{margin:16px 6px 0!important;font-size:1rem!important;color:var(--i-y2)!important}
+.sayfa .fark{table-layout:fixed!important;border-collapse:separate!important;border-spacing:0 3px!important;margin:0 -6px 14px!important;width:calc(100% + 12px)!important}
+.sayfa .fark :is(th,td){border:0!important;padding:9px 0!important}
+.sayfa .fark thead th{width:50px!important;padding:0 0 3px!important;font-size:1rem!important;line-height:1.4!important}
+.sayfa .fark thead th:nth-child(2){width:76px!important}
+.sayfa .fark thead th:first-child{width:auto!important}
+.sayfa .fark tbody :is(th,td){background:var(--m-p1)!important}
+.sayfa .fark tbody th{padding-left:12px!important;border-radius:12px 0 0 12px!important;font-size:1.0625rem!important;line-height:1.3!important;color:var(--i-y)!important;overflow-wrap:break-word!important}
+.sayfa .fark tbody td:last-child{border-radius:0 12px 12px 0!important}
+.sayfa .fark td{font-size:1.5rem!important;line-height:1!important;font-weight:500!important}
+.sayfa .fark td.var{color:#1E7A5A!important}
+.sayfa .fark td.yok{color:var(--i-y2)!important}
+body:has(>main>a[href="/"]){min-height:100svh!important;padding:16px!important}
+body>main:has(>a[href="/"]){width:100%!important;max-width:420px!important;padding:28px 20px 20px!important;border:0!important;border-radius:24px!important;background:#fff!important}
+body>main:has(>a[href="/"]) img{width:168px!important;height:168px!important;object-fit:cover!important;border-radius:50%!important;background:var(--i-sec)!important}
+body>main:has(>a[href="/"]) h1{margin:18px 0 8px!important;font-size:2rem!important;line-height:1.15!important;text-wrap:balance!important}
+body>main:has(>a[href="/"]) h1 span{color:inherit!important}
+body>main:has(>a[href="/"]) p{margin:0 0 24px!important;font-size:1.1875rem!important;line-height:1.4!important;color:var(--i-y2)!important;text-wrap:balance!important}
+body>main>a[href="/"]{display:flex!important;align-items:center!important;justify-content:center!important;min-height:58px!important;padding:8px 16px!important;border-radius:16px!important;background:var(--m-ana)!important;color:var(--i-y)!important;font-size:1.375rem!important;line-height:1.2!important;font-weight:500!important}
+.tai-alt{margin-top:16px!important}
+.tai-alt,.tai-alt .tai-il{font-size:16px!important}
+.tai-alt .tai-gb{border:0!important;background:var(--i-sec)!important;color:var(--i-y)!important;font-size:17px!important;font-weight:500!important;border-radius:14px!important;min-height:48px!important;padding:0 20px!important}
+.tai-alt a{min-height:44px!important;box-sizing:border-box!important;color:var(--i-y)!important;font-weight:400!important;text-decoration-thickness:1px!important}
+.tai-alt .tai-il a{display:inline-block!important;line-height:44px!important}
+.tai-kurbag{font-weight:400!important}
+}}</style>
 </head>
 <body>
 <main>
