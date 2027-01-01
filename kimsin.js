@@ -82,7 +82,7 @@
   }
   function adTasi(eskiAd, yeniAd) {
     var a = NA(eskiAd), b = NA(yeniAd); if (!a || !b || a === b) return false;
-    ["karneGecmis", "karneTamam", "karneIslenmedi", "karneIslTaslak", "karneKonuTahmin", "karnePlanGecmis", "karneAlan", "karneMezun"].forEach(function (k) {
+    ["karneGecmis", "karneTamam", "karneIslenmedi", "karneIslTaslak", "karneKonuTahmin", "karnePlanGecmis", "karneAlan", "karneMezun", "karneIslenen", "karneIslDeneme"].forEach(function (k) {
       var X = js(k, null), d = false; if (!X || Array.isArray(X)) return;
       Object.keys(X).forEach(function (key) {
         var p = key.split("|"); if (p.indexOf(a) < 0) return;
