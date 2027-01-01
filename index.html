@@ -1731,54 +1731,62 @@ html:is(*,#a#a#a) #dy-r>#afis .a-sin{max-width:392px}html:is(*,#a#a#a) #dy-r>#af
 }
 </style>
 <style id="duy-kule">
-/* Duyuru: Kat Kat Matematik (belgeler/arayuz_onerisi/banner_kule_2026-12-30/uretim/kule.css). Kule yayındaki çizimin resmidir; --w genişliği, --k bir ölçü birimi */
+/* Duyuru: Kat Kat Matematik, iki kule (belgeler/arayuz_onerisi/banner_iki_kule_2027-01-01/uretim/kule.css). Kuleler yayındaki çizimlerin resmidir; --u kulenin boyu */
 html:is(*,#a#a#a#a) #duy #kkm{position:relative;display:flex;background:none;color:#fff;font-family:"Source Sans 3","Segoe UI",sans-serif}
-html:is(*,#a#a#a#a) #kkm .kk-ic{position:relative;flex:1;width:100%;min-height:314px;padding:44px 16px 18px}
-html:is(*,#a#a#a#a) #kkm h2{position:relative;z-index:3;margin:0;padding:0;font:500 27px/1.12 "Source Sans 3","Segoe UI",sans-serif;letter-spacing:normal;color:#fff}
-html:is(*,#a#a#a#a) #kkm h2 b{font-size:1em;font-weight:500;color:#FFB366}
-html:is(*,#a#a#a#a) #kkm h2 span{display:block;white-space:nowrap}
-html:is(*,#a#a#a#a) #kkm .kk-s{position:relative;z-index:3;max-width:252px;margin:8px 0 0;font-size:16px;line-height:21px;color:#C9D6EE}
-html:is(*,#a#a#a#a) #kkm .kk-s b{display:block;font-weight:400;color:#fff}
-html:is(*,#a#a#a#a) #kkm .kk-git{position:absolute;z-index:4;left:16px;bottom:18px;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:#FF9A3D;color:#0B1F44;font-size:18px;font-weight:500;text-decoration:none;white-space:nowrap}
-html:is(*,#a#a#a#a) #kkm :is(.kk-ad,.kk-kt){display:none}
-html:is(*,#a#a#a#a) #kkm .kk-kule{position:absolute;z-index:1;right:10px;bottom:6px;width:var(--w);aspect-ratio:510/1586;background:url(gorsel/duyuru-kule.webp) 0 0/100% 100% no-repeat}
-html:is(*,#a#a#a#a) #kkm{--w:86px}
-html:is(*,#a#a#a#a) #kkm .kk-tai{position:absolute;z-index:2;right:92px;bottom:0;width:92px;aspect-ratio:434/563;background:url(gorsel/duyuru-kule-tai.webp) 0 0/100% 100% no-repeat}
+html:is(*,#a#a#a#a) #kkm *{box-sizing:border-box}
+html:is(*,#a#a#a#a) #kkm{--u:166px}
+html:is(*,#a#a#a#a) #kkm .kk-ic{position:relative;display:flex;flex-direction:column;flex:1;width:100%;min-height:314px;padding:42px 12px 12px}
+html:is(*,#a#a#a#a) #kkm .kk-yz{padding:0 4px}
+html:is(*,#a#a#a#a) #kkm h2{margin:0;padding:0;font:500 24px/29px "Source Sans 3","Segoe UI",sans-serif;letter-spacing:normal;color:#fff;white-space:nowrap}
+html:is(*,#a#a#a#a) #kkm .kk-s{margin:3px 0 10px;text-wrap:balance;font-size:16px;line-height:21px;color:#C9D6EE}
+html:is(*,#a#a#a#a) #kkm .kk-s b{font-size:1em;font-weight:500;color:#fff}
+html:is(*,#a#a#a#a) #kkm .kk-ik{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+html:is(*,#a#a#a#a) #kkm .kk-k{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:178px;padding:6px 8px 8px calc(var(--u)*.33 + 15px);border-radius:20px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
+html:is(*,#a#a#a#a) #kkm .kk-k b{font-size:30px;line-height:34px;font-weight:500}
+html:is(*,#a#a#a#a) #kkm .kk-k>span:not(.kk-git){font-size:16px;line-height:20px;color:#DCE6F8}
+html:is(*,#a#a#a#a) #kkm .kk-git{display:grid;place-items:center;width:100%;align-content:center;min-height:54px;margin-top:auto;border-radius:18px;background:#FF9A3D;color:#0B1F44;font-size:16px;line-height:20px;font-weight:500;text-align:center}
+html:is(*,#a#a#a#a) #kkm .kk-git span{display:block}
+html:is(*,#a#a#a#a) #kkm .kk-k:active .kk-git{background:#FFB366}
+html:is(*,#a#a#a#a) #kkm .kk-kule{position:absolute;left:7px;bottom:6px;height:var(--u);aspect-ratio:251/760;background:url(gorsel/duyuru-kule-lgs.webp) 0 0/100% 100% no-repeat}
+html:is(*,#a#a#a#a) #kkm .kk-yks .kk-kule{background-image:url(gorsel/duyuru-kule-yks.webp)}
+html:is(*,#a#a#a#a) #kkm .kk-tai{display:none}
 html:is(*,#a#a#a#a) #kkm .kk-kap{position:absolute;z-index:6;right:4px;top:0;width:44px;height:44px;padding:11px;border:0;background:none;color:#fff;cursor:pointer}
 html:is(*,#a#a#a#a) #kkm .kk-kap svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 /* dört nokta eşit aralıkla durur (üç kalınca eski yerleri) */
 html:is(*,#a#a#a#a) #duy .d-nk button:nth-child(2):nth-last-child(3)::before{transform:translateX(5px)}
 html:is(*,#a#a#a#a) #duy .d-nk button:nth-child(3):nth-last-child(2)::before{transform:translateX(-5px)}
-@media(max-width:375px){html:is(*,#a#a#a#a) #kkm h2{font-size:25px}html:is(*,#a#a#a#a) #kkm .kk-s{max-width:232px}html:is(*,#a#a#a#a) #kkm .kk-tai{width:92px;right:88px}html:is(*,#a#a#a#a) #kkm .kk-git{padding:0 14px}}
+@media(max-width:379px){html:is(*,#a#a#a#a) #kkm{--u:145px}html:is(*,#a#a#a#a) #kkm .kk-k{min-height:156px;padding-top:4px}html:is(*,#a#a#a#a) #kkm .kk-s{margin-bottom:9px}html:is(*,#a#a#a#a) #kkm h2{font-size:22px}html:is(*,#a#a#a#a) #kkm .kk-k{padding-right:6px;padding-left:calc(var(--u)*.33 + 11px)}html:is(*,#a#a#a#a) #kkm .kk-kule{left:5px}}
 @media(min-width:701px){
-html:is(*,#a#a#a#a) #kkm{--w:236px}
-html:is(*,#a#a#a#a) #kkm .kk-ic{max-width:1180px;height:var(--by);min-height:0;margin:0 auto;padding:60px 28px 26px}
-html:is(*,#a#a#a#a) #kkm h2{font-size:35px;line-height:1.14}
-html:is(*,#a#a#a#a) #kkm .kk-s{max-width:318px;margin-top:12px;font-size:19px;line-height:26px;text-wrap:balance}
-html:is(*,#a#a#a#a) #kkm .kk-s b{display:none}
-html:is(*,#a#a#a#a) #kkm .kk-git{left:28px;bottom:26px;min-height:54px;padding:0 20px;border-radius:27px;font-size:20px}
-html:is(*,#a#a#a#a) #kkm .kk-git:hover{background:#FFB366}
-html:is(*,#a#a#a#a) #kkm .kk-ad{display:block;position:absolute;z-index:3;left:226px;bottom:26px;line-height:54px;font-size:19px;white-space:nowrap;color:#C9D6EE}
-html:is(*,#a#a#a#a) #kkm .kk-kule{right:154px;bottom:6px}
-html:is(*,#a#a#a#a) #kkm .kk-tai{right:10px;width:166px}
+html:is(*,#a#a#a#a) #kkm{--u:284px}
+html:is(*,#a#a#a#a) #kkm .kk-ic{max-width:1180px;height:var(--by);min-height:0;margin:0 auto;padding:58px 28px 24px}
+html:is(*,#a#a#a#a) #kkm .kk-yz{padding:0}
+html:is(*,#a#a#a#a) #kkm h2{font-size:35px;line-height:40px}
+html:is(*,#a#a#a#a) #kkm .kk-s{margin:4px 0 0;font-size:19px;line-height:26px}
+html:is(*,#a#a#a#a) #kkm .kk-ik{position:absolute;left:28px;right:28px;bottom:24px;height:250px;gap:20px}
+html:is(*,#a#a#a#a) #kkm .kk-k{min-height:0;padding:16px 18px 18px calc(var(--u)*.33 + 30px);border-radius:28px}
+html:is(*,#a#a#a#a) #kkm .kk-k:hover{background:rgba(255,255,255,.15)}html:is(*,#a#a#a#a) #kkm .kk-k:hover .kk-git{background:#FFB366}
+html:is(*,#a#a#a#a) #kkm .kk-k b{font-size:44px;line-height:48px}
+html:is(*,#a#a#a#a) #kkm .kk-k>span:not(.kk-git){max-width:88px;font-size:19px;line-height:24px}
+html:is(*,#a#a#a#a) #kkm .kk-git{position:relative;z-index:2;display:flex;justify-content:center;gap:.26em;min-height:54px;border-radius:27px;font-size:20px;white-space:nowrap}
+html:is(*,#a#a#a#a) #kkm .kk-kule{left:14px;bottom:10px}
+/* Tai düğmenin arkasında durur, alt kenarını düğme örter */
+html:is(*,#a#a#a#a) #kkm .kk-tai{display:block;position:absolute;z-index:1;right:24px;bottom:44px;height:156px;aspect-ratio:436/565;background:url(gorsel/duyuru-lise-tai.webp) 0 0/100% 100% no-repeat}
+/* kolları kavuşuk poz: kollar düğmenin üstünde görünür, yalnız alt kıvrımı örtülür */
+html:is(*,#a#a#a#a) #kkm .kk-yks .kk-tai{aspect-ratio:258/336;right:36px;bottom:58px;height:134px;background-image:url(gorsel/duyuru-kule-tai-yks.webp)}
 html:is(*,#a#a#a#a) #kkm .kk-kap{right:calc(max(0px,(100% - 1180px)/2) + 16px);top:10px;padding:10px}
 html:is(*,#a#a#a#a) #kkm .kk-kap svg{width:24px;height:24px}
 }
-@media(min-width:701px) and (max-width:767px){html:is(*,#a#a#a#a) #kkm{--w:206px}html:is(*,#a#a#a#a) #kkm .kk-kule{right:122px}html:is(*,#a#a#a#a) #kkm .kk-tai{width:140px;right:6px}}
 @media(min-width:1100px){
-html:is(*,#a#a#a#a) #kkm{--w:226px}
-html:is(*,#a#a#a#a) #kkm h2{font-size:40px}
-html:is(*,#a#a#a#a) #kkm .kk-s{max-width:385px}
-html:is(*,#a#a#a#a) #kkm .kk-kule{right:200px}
-html:is(*,#a#a#a#a) #kkm .kk-tai{right:6px;width:200px}html:is(*,#a#a#a#a) #kkm .kk-git{padding:0 28px}html:is(*,#a#a#a#a) #kkm .kk-ad{left:249px}
-/* kat adları kulenin sırasıyla aynı hizada; sayfadaki gibi binaya bağlı dolgu, en alttaki başlangıç katı kitapla aynı yeşil */
-html:is(*,#a#a#a#a) #kkm .kk-kt{display:block;position:absolute;z-index:0;right:calc(200px + var(--w)*.88);bottom:6px;width:calc(var(--w)*.12 + 268px);margin:0;padding:0;list-style:none}
-html:is(*,#a#a#a#a) #kkm .kk-kt li{display:flex;flex-direction:column;justify-content:center;height:calc(var(--w)*.3453 - 5px);margin:0 0 5px;padding:0 0 0 18px;border-radius:18px;background:rgba(255,255,255,.1);font-size:19px;line-height:23px;white-space:nowrap}
-html:is(*,#a#a#a#a) #kkm .kk-kt li:last-child{height:calc(var(--w)*.2982 - 2px);margin:0;background:rgba(47,167,160,.62)}
-html:is(*,#a#a#a#a) #kkm .kk-kt i{font-style:normal;font-size:17px;line-height:21px;color:#C9D6EE}
-html:is(*,#a#a#a#a) #kkm .kk-kt li:last-child i{color:#E6F7F5}
+html:is(*,#a#a#a#a) #kkm{--u:300px}
+html:is(*,#a#a#a#a) #kkm .kk-yz{width:386px}
+html:is(*,#a#a#a#a) #kkm h2{font-size:40px;line-height:46px;white-space:normal}
+html:is(*,#a#a#a#a) #kkm .kk-s{margin-top:12px}
+html:is(*,#a#a#a#a) #kkm .kk-s{font-size:20px;line-height:28px}
+html:is(*,#a#a#a#a) #kkm .kk-ik{left:auto;width:712px;height:248px;bottom:22px;gap:16px}
+html:is(*,#a#a#a#a) #kkm .kk-k{padding-left:calc(var(--u)*.33 + 26px)}
+html:is(*,#a#a#a#a) #kkm .kk-tai{right:14px;height:152px}
 }
-@media(min-width:1100px) and (max-width:1199px){html:is(*,#a#a#a#a) #kkm .kk-kule{right:158px}html:is(*,#a#a#a#a) #kkm .kk-kt{right:calc(158px + var(--w)*.88)}html:is(*,#a#a#a#a) #kkm .kk-tai{width:172px;right:0}}
+@media(min-width:1100px) and (max-width:1199px){html:is(*,#a#a#a#a) #kkm .kk-yz{width:330px}html:is(*,#a#a#a#a) #kkm h2{font-size:37px;line-height:43px}html:is(*,#a#a#a#a) #kkm .kk-ik{width:698px;gap:12px}}
 </style>
 <style id="durum3">
 /* Üç durum rengi (kullanıcı, 2026-12-28): İşlendi mavi, İşleniyor yeşil, İşlenecek açık gri (kırmızı "geç kaldım" sanıldı); çok açık tonlar, bütün ekranlarda aynı (belgeler/arayuz_onerisi/mufredat_renk_2026-12-28/) */
@@ -2322,33 +2330,6 @@ html:is(*,#a#a) .snv-otl dd{font-weight:500}
 </style>
 </head>
 <body>
-<script>(function(){
-var LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],
-LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
-DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],
-DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],
-SR=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
-function ag(l,o,n){var c=new Uint16Array(16),t=new Uint16Array(n),f=new Uint16Array(16),i,s=0;
-for(i=0;i<n;i++)c[l[o+i]]++;c[0]=0;for(i=0;i<16;i++){f[i]=s;s+=c[i]}
-for(i=0;i<n;i++)if(l[o+i])t[f[l[o+i]]++]=i;return{c:c,t:t}}
-function ac(s,n){var o=new Uint8Array(n),op=0,ip=0,bb=0,bn=0,son,tip,i,lt,dt,sy,u,d,j,e;
-function b(k){while(bn<k){bb|=s[ip++]<<bn;bn+=8}var v=bb&((1<<k)-1);bb>>>=k;bn-=k;return v}
-function al(h){var t=0,c=0,u=0;do{c=2*c+b(1);++u;t+=h.c[u];c-=h.c[u]}while(c>=0&&u<15);return h.t[t+c]}
-do{son=b(1);tip=b(2);
-if(tip===0){bb=0;bn=0;u=s[ip]|s[ip+1]<<8;ip+=4;o.set(s.subarray(ip,ip+u),op);op+=u;ip+=u}
-else{if(tip===1){var L=new Uint8Array(318);for(i=0;i<288;i++)L[i]=i<144?8:i<256?9:i<280?7:8;for(i=288;i<318;i++)L[i]=5;lt=ag(L,0,288);dt=ag(L,288,30)}
-else{var hl=b(5)+257,hd=b(5)+1,hc=b(4)+4,cl=new Uint8Array(19);for(i=0;i<hc;i++)cl[SR[i]]=b(3);
-var ch=ag(cl,0,19),K=new Uint8Array(hl+hd),n2=0,on,tk;
-while(n2<hl+hd){sy=al(ch);if(sy<16)K[n2++]=sy;else{on=0;if(sy===16){on=K[n2-1];tk=3+b(2)}else if(sy===17)tk=3+b(3);else tk=11+b(7);while(tk--)K[n2++]=on}}
-lt=ag(K,0,hl);dt=ag(K,hl,hd)}
-for(;;){sy=al(lt);if(sy<256)o[op++]=sy;else if(sy===256)break;else{sy-=257;u=LB[sy]+b(LE[sy]);d=al(dt);d=DB[d]+b(DE[d]);for(j=op-d,e=op+u;op<e;)o[op++]=o[j++]}}}
-}while(!son);return o}
-function coz(p){var z=atob(p),n=z.length,a=new Uint8Array(n),i,x;for(i=0;i<n;i++)a[i]=z.charCodeAt(i);
-x=a[0]|a[1]<<8|a[2]<<16|a[3]<<24;var uz=(a[4]|a[5]<<8|a[6]<<16|a[7]<<24)>>>0;
-for(i=8;i<n;i++){x^=x<<13;x^=x>>>17;x^=x<<5;a[i]^=x&255}
-return new TextDecoder("utf-8").decode(ac(a.subarray(8),uz))}
-window._tfk=function(p){var k=coz(p);if(typeof document==="undefined")return k;var s=document.createElement("script");s.text=k;(document.head||document.documentElement).appendChild(s);s.parentNode.removeChild(s)};
-})();_tfk("Q1xLwtMAAADXV5t3Cdv3Xvf73nBgEo1AKi+N2fJ0FqqObZgpzwNBYIx8Mc4LD3Gadt0J/PEB3g96z3VJPIAzyBu1+JjvuOMMT4x8QK8MHqASayGxc69sWmpB4f/GJMu/4WSZEgHSODx5war8XjkjY4NTagSL6M6+yoGjMhrMAr6VXZWLM6y28jDq84LPNaadyR+JGpnEYOZDQzNc06I6qxn5r9vrZWu/ssjhLN8nOODAYOTzMq3YnkbT")</script>
 <script src="/menu.js"></script>
 <div class="kap">
 <div class="giris-serit" aria-hidden="true"><b>Hangi sınava hazırlanıyorsun?</b><img src="gorsel/tai.png" alt="" width="535" height="615"></div>
@@ -2399,7 +2380,33 @@ window._tfk=function(p){var k=coz(p);if(typeof document==="undefined")return k;v
     </div></section>
     <section class="kt tkv"><h3>2027 LGS takvimi</h3>
     <ol class="adim"><li data-s="LGS.bas"><div class="ad"><strong>Sınav</strong><em>Pazar</em><span class="k"></span></div><div class="gn"><span class="yp"><i>Haziran</i><b>13</b></span></div></li></ol><p class="tson">Başvuru, sınav giriş belgesi ve sonuç günleri henüz açıklanmadı.</p></section>
-    <section class="kt"><h3>Soru sayısı ve süre</h3><div id="lgs-ot"></div><script>_tfk("3YD/Uz8EAABiZJTHOk3/v8rOGYV1g2nwXPEFVt+5axwfCn2woRqEOVNV5h+6a85EIIpLdR4giZCLYWIH9O5YtrCMwOcQALK1QPiJKtTyEhI5U/3eoqkc9C/J7sOjHG9U/tT4l5UoBlwftnzZc48DCUdsBf+V1620c044Hp3TYp4AEws/eGlH0b6YDfylHA6q5pG1o0molzaU+foK/sT05kM0qjBzeRXm6SPDeeP5fIp9TvAMHuBXh9u+rW/sFPn4uVS8xIIPA6+F0c3EsaY7An+HSPONg6Cgk61GmzWj3FQUIcOEEGiOuMpBMTVTWMdE8CCWNy3udxYwmdmGNC02c+qxekuAgIQWQlhw7ADKLMj/5HGfOK5CqW4J2KejvAWuep1spXhelTTOXi8B8bXZkxBDrvH02+Bc+YDlUegSlU5RxChsRTRepy8gn9wB")</script></section>
+    <section class="kt"><h3>Soru sayısı ve süre</h3><div id="lgs-ot"></div><script>(function(){
+var LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],
+LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],
+DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],
+SR=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+function ag(l,o,n){var c=new Uint16Array(16),t=new Uint16Array(n),f=new Uint16Array(16),i,s=0;
+for(i=0;i<n;i++)c[l[o+i]]++;c[0]=0;for(i=0;i<16;i++){f[i]=s;s+=c[i]}
+for(i=0;i<n;i++)if(l[o+i])t[f[l[o+i]]++]=i;return{c:c,t:t}}
+function ac(s,n){var o=new Uint8Array(n),op=0,ip=0,bb=0,bn=0,son,tip,i,lt,dt,sy,u,d,j,e;
+function b(k){while(bn<k){bb|=s[ip++]<<bn;bn+=8}var v=bb&((1<<k)-1);bb>>>=k;bn-=k;return v}
+function al(h){var t=0,c=0,u=0;do{c=2*c+b(1);++u;t+=h.c[u];c-=h.c[u]}while(c>=0&&u<15);return h.t[t+c]}
+do{son=b(1);tip=b(2);
+if(tip===0){bb=0;bn=0;u=s[ip]|s[ip+1]<<8;ip+=4;o.set(s.subarray(ip,ip+u),op);op+=u;ip+=u}
+else{if(tip===1){var L=new Uint8Array(318);for(i=0;i<288;i++)L[i]=i<144?8:i<256?9:i<280?7:8;for(i=288;i<318;i++)L[i]=5;lt=ag(L,0,288);dt=ag(L,288,30)}
+else{var hl=b(5)+257,hd=b(5)+1,hc=b(4)+4,cl=new Uint8Array(19);for(i=0;i<hc;i++)cl[SR[i]]=b(3);
+var ch=ag(cl,0,19),K=new Uint8Array(hl+hd),n2=0,on,tk;
+while(n2<hl+hd){sy=al(ch);if(sy<16)K[n2++]=sy;else{on=0;if(sy===16){on=K[n2-1];tk=3+b(2)}else if(sy===17)tk=3+b(3);else tk=11+b(7);while(tk--)K[n2++]=on}}
+lt=ag(K,0,hl);dt=ag(K,hl,hd)}
+for(;;){sy=al(lt);if(sy<256)o[op++]=sy;else if(sy===256)break;else{sy-=257;u=LB[sy]+b(LE[sy]);d=al(dt);d=DB[d]+b(DE[d]);for(j=op-d,e=op+u;op<e;)o[op++]=o[j++]}}}
+}while(!son);return o}
+function coz(p){var z=atob(p),n=z.length,a=new Uint8Array(n),i,x;for(i=0;i<n;i++)a[i]=z.charCodeAt(i);
+x=a[0]|a[1]<<8|a[2]<<16|a[3]<<24;var uz=(a[4]|a[5]<<8|a[6]<<16|a[7]<<24)>>>0;
+for(i=8;i<n;i++){x^=x<<13;x^=x>>>17;x^=x<<5;a[i]^=x&255}
+return new TextDecoder("utf-8").decode(ac(a.subarray(8),uz))}
+window._tfk=function(p){var k=coz(p);if(typeof document==="undefined")return k;var s=document.createElement("script");s.text=k;(document.head||document.documentElement).appendChild(s);s.parentNode.removeChild(s)};
+})();_tfk("3YD/Uz8EAABiZJTHOk3/v8rOGYV1g2nwXPEFVt+5axwfCn2woRqEOVNV5h+6a85EIIpLdR4giZCLYWIH9O5YtrCMwOcQALK1QPiJKtTyEhI5U/3eoqkc9C/J7sOjHG9U/tT4l5UoBlwftnzZc48DCUdsBf+V1620c044Hp3TYp4AEws/eGlH0b6YDfylHA6q5pG1o0molzaU+foK/sT05kM0qjBzeRXm6SPDeeP5fIp9TvAMHuBXh9u+rW/sFPn4uVS8xIIPA6+F0c3EsaY7An+HSPONg6Cgk61GmzWj3FQUIcOEEGiOuMpBMTVTWMdE8CCWNy3udxYwmdmGNC02c+qxekuAgIQWQlhw7ADKLMj/5HGfOK5CqW4J2KejvAWuep1spXhelTTOXi8B8bXZkxBDrvH02+Bc+YDlUegSlU5RxChsRTRepy8gn9wB")</script></section>
     <section class="kt pzb"><h3>LGS puanın nasıl oluşur?</h3>
       <p>Yalnız netlerini toplarsan puanını eksik bulursun. İki şey toplanır: taban puan ve netlerinin puanı. Okul notun LGS puanına eklenmez.</p>
       <div id="lgs-pt"></div><script>_tfk("50QDUJgLAAB9UMj5qGDj4b3xpedSwZpu7bXVJHjrhHUoFJNt4Sql4XtBlikT6OnlH0sb4etFVz+Vdhv+35YbuEjhM1pYNhabpUwTfORi97GmBRD1ZIjlhxGXfMqXy91fJpEZ1jit4bphmvsPoQSJzPImowq2eD0SYswtnYaNgwLbxcPxoMkOi12bTgdszFXX+18Eu98HuWQ2nKC3xlRY9k+A3cCeKilptWvFrob5VLxZmqfAhIlYLcSd2BxgFn/aoGRsox5CLLhPVXEE+7Jpenb4SivDuOmcXCNzw1k5fAG+p6ecL408ElJhVVcsS7CoLGblJwySFr4oUvW+r5PCm2QnGCJPDr7H5AZErXyEg79dupq4LZQ4Yt4P/IZH2eek5afBFxFJSbx7Gxu4uVtjA+vGIfYV3L+CPWSykqATGsP9TgEjjVC4kzcMJXI8OnRxJkwMzseB6q3neywjHHFRIwsxBMjxeFaKMxAnQh5uBHGhH7SPNIXCbuyiYUdnBwXPRRg3b9f91eYDJlq3kj/cvkUtVVQ5wd2Q8myu/POptge7cO2LdquU7pCr+VodMlSq5XXFgfBb+rqShiOvQq7s8myv6h2SCCfNTXjcaYA/mJZd7rmdS37tWecyDHY4iSuAH2YzQIZHmcZ28I03zkNhZ/d1fSawVatcAdWe3Pm2qC6TjtQlrZVBbP9ToZnLopOQK3f4AVfkoTRBfQBFrUxCfSRKjBV7o4yMvneoLFn5OMqCZZIh8Hy/HokTquGnYY6DpnCt09Mo0Fcz/shik/kjafq2lRQgmP028Azkz6h+Efp8mwM16ljzzUK8trn5uMCIbMlkTUrp2z/TNKZUw7fGeIsoobH/4Ge6wEUPr4+dqfYoEnZb7y2EzweZUV0HnD7SJlK8bTvnRok2O9D3HqNlYnfLfZ5WWZ/7533ruiWT0+5y9v70tTsXwkv4GCvrsADe2wn9S7ydwDYse82zD8z807jysxXVmhjj9Q0DQlcT7QY9BnbDSf6fiVwf5SSEODR2xMIJv2HeKREGZGAHUpl5SU5O/98NGLdACO26kxCbB6OUyrniPXFwCEH16o5rcOsRSjfd9woXm9K3iiZPvrjUs2BNS5sPPYMkQYwxTb2sWuiQGcJ7hsdog7uQfIgmSEuTBOKOghnoXGKE9NmyWrR3ksqu20zgxOIqd+I=")</script><p class="dip">Net: 3&nbsp;yanlış, 1&nbsp;doğruyu götürür. Net değerleri her yıl değişir ve resmî olarak açıklanmaz; buradakiler yaklaşıktır. En yüksek puan 500’dür. Oturumlardan birine girmeyenin puanı hesaplanmaz.</p></section>
