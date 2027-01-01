@@ -358,6 +358,7 @@
     var ic = e("div", "ub-ust"), sol = e("div", "ub-sinif"), sag = e("div", "ub-sag"), alt = e("div", "ub-alt"), altIc = e("div", "ub-ic");
     var lg = e("a", "ub-logo"); lg.href = "/"; lg.setAttribute("aria-label", "TaiFA ana sayfa"); lg.appendChild(li.cloneNode()); ic.appendChild(lg);
     var netA = function () { var a = e("a", "", "Üniversite " + NETLER[1]); a.href = NETLER[0]; a.title = NETLER[2]; return a; }, ubNet = netA(); // sınıf seçilmemişken "bölüm"ün ne olduğu belli değil: başına Üniversite yazılır
+    if (yol === "/") [["/hakkimizda.html", "Hakkımızda"], ["#acl-sorular", "Bütün araçlar"]].forEach(function (m) { var a = e("a", "ub-acl", m[1]); a.href = m[0]; sag.appendChild(a); }); // yalnız PC açılışında görünür (index.html acl-css)
     HERKES.forEach(function (m) { var a = e("a", "", m[1]); a.href = m[0];
       if (yol === m[0]) a.setAttribute("aria-current", "page"); sag.appendChild(a); });
     sag.appendChild(ubNet); ic.appendChild(sol); ic.appendChild(sag); alt.appendChild(altIc); bant.appendChild(ic); bant.appendChild(alt);
