@@ -119,6 +119,7 @@
     { ad: "LGS", kim: "8. sınıf", sinif: ["Ortaokul", [5, 6, 7]], alt: [
       ["/karnemi-analiz-et.html?sinav=lgs", "Karnemi Analiz Et"],  // ?sinav: sayfa o sınavın örnek karnesini gösterir · karne sayfası LGS ve YKS karnesini okur: iki grupta da
       ["/lgs-konu-dagilimi.html", "Konu Dağılımı"],  // 2026-12-07
+      ["/lgs-kat-kat-matematik.html", "Kat Kat Matematik"],  // 2027-01-01 (kullanıcı): LGS kulesi
       ["/lgs-puan.html", "Puan ve Yüzdelik"],
       ["/lgs-tercih.html", "Tercih Robotu"],  // 2026-12-12 (kullanıcı)
       ["/lgs-liseni-bul.html", "Liseni Bul"],  // 2026-12-29 (kullanıcı): lise seçme oyunu, tam ekran; bandı sayfanın kendi stili gizler
@@ -259,7 +260,13 @@
     "@media (min-width:1100px) and (max-width:1279px){#ust-bant .ub-ust{gap:10px;padding:0 14px}#ust-bant .ub-ic{gap:0;padding:0 6px}#ust-bant .ub-ic a{padding:0 8px;font-size:17px}#ust-bant .ub-ic .ub-ev{margin-right:2px}#ust-bant .ub-ic .ub-ev span{display:none}#ust-bant .ub-sinif{gap:4px}#ust-bant .ub-sinif>i{width:6px}#ust-bant .ub-d{min-width:36px;padding:0 9px}#ust-bant .ub-sag{gap:0}#ust-bant .ub-sag>a{padding:0 7px;font-size:17px}#ust-bant:has(#umut-kutu) .ub-sag>a{padding:0 4px;font-size:16px}#ust-bant:has(#umut-kutu) .ub-ust{gap:6px}#ust-bant:has(#umut-kutu) .ub-d{min-width:34px;padding:0 7px}#ust-bant:has(#umut-kutu) #tai-tema{width:34px}#ust-bant:has(#umut-kutu) #umut-hesap{margin:0}#ust-bant #umut-hesap:not(.girildi) .u-yazi{display:none}#ust-bant #umut-hesap:not(.girildi) .u-kisa{display:inline}}" +
     // 2026-12-29: 9 bağlantılı satır (YKS) dar ekrana sığsın
     "@media (min-width:1100px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 12px}}@media (min-width:1100px) and (max-width:1439px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 11px}}@media (min-width:1100px) and (max-width:1365px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 8px;font-size:17px}}@media (min-width:1100px) and (max-width:1179px){#ust-bant .ub-ic:has(a:nth-of-type(9)) a{padding:0 6px}}" +
-    "@media (min-width:1366px){#ust-bant .ub-ic:has(a[href*=liseni]):has(a:nth-of-type(9)) a{padding:0 8px}}@media (min-width:1100px) and (max-width:1179px){#ust-bant .ub-ic:has(a[href*=liseni]):has(a:nth-of-type(9)) a{padding:0 4px}}"; // LGS araç adları daha uzun, sekizi de sığsın
+    "@media (min-width:1366px){#ust-bant .ub-ic:has(a[href*=liseni]):has(a:nth-of-type(9)) a{padding:0 8px}}@media (min-width:1100px) and (max-width:1179px){#ust-bant .ub-ic:has(a[href*=liseni]):has(a:nth-of-type(9)) a{padding:0 4px}}" + // LGS araç adları daha uzun, sekizi de sığsın
+    // 2027-01-01: LGS'de araç dokuz oldu (Kat Kat Matematik); en dar PC'de iki uzun ad iki satıra iner, hiçbir ad gizlenmez
+    "@media (min-width:1366px) and (max-width:1599px){#ust-bant .ub-ic:has(a:nth-of-type(10)):has(a[href*=liseni]) a{padding:0 7px;font-size:17px}}" +
+    "@media (min-width:1280px) and (max-width:1439px){#ust-bant .ub-ic:has(a:nth-of-type(10)):has(a[href*=liseni]) a{padding:0 6px;font-size:17px}#ust-bant .ub-ic:has(a:nth-of-type(10)):has(a[href*=liseni]){gap:0;padding:0 8px}}" +
+    "@media (min-width:1280px) and (max-width:1365px){#ust-bant .ub-ic:has(a:nth-of-type(10)):has(a[href*=liseni]) .ub-ev span{display:none}}" +
+    "@media (min-width:1100px) and (max-width:1279px){#ust-bant .ub-ic:has(a:nth-of-type(10)):has(a[href*=liseni]) a{padding:0 4px}}" +
+    "@media (min-width:1100px) and (max-width:1219px){#ust-bant .ub-ic:has(a:nth-of-type(10)):has(a[href*=liseni]) :is(a[href*=ucretsiz],a[href*=yabanci]){box-sizing:content-box;width:6.1em;height:38px;font-size:16px;line-height:17px;white-space:normal}}";
   var stil = document.createElement("style");
   stil.id = "umut-modul-nav-stil";
   stil.textContent = css;
@@ -350,7 +357,7 @@
       return HEPSI.indexOf(n) >= 0 ? n : "";
     };
     var araclar = function (n) {
-      if (n === "8") return MODULLER.filter(function (m) { return m.ad === "LGS"; })[0].alt.slice(0, 6).concat([["/oyss.html?yazili=2#8", "Yazılı Senaryoları"], ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"]]);
+      if (n === "8") return MODULLER.filter(function (m) { return m.ad === "LGS"; })[0].alt.slice(0, -1).concat([["/oyss.html?yazili=2#8", "Yazılı Senaryoları"], ["/ucretsiz-kaynaklar.html#8", "Ücretsiz MEB Kaynakları"]]);
       if (n === "12") { var y = MODULLER.filter(function (m) { return m.ad === "YKS"; })[0].alt.slice(); y.splice(y.length - 1, 0, ["/oyss.html?yazili=2#12", "Yazılı Senaryoları"]); return y; } // 12. sınıfın yalnız 2. yazılı dosyaları var
       return [0, 1, 3, 2].map(function (i) { return [SINIF_BAG[i][0] + n, SINIF_BAG[i][1]]; });
     };
