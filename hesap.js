@@ -1041,6 +1041,7 @@
     yaz: function (k, v) { var ok = lsYaz(k, v); birazSonraEsitle(); return ok; },
     sil: function (k) { lsSil(k); birazSonraEsitle(); },
     durum: durum,
+    olay: SAY.olay,   // sayfanın kendi sayımı (karne: sonuc-ac, sonuc-gec, sonuc-yok)
     ozet: ozet,
     ogretmen: OGRETMEN,
     kutu: KUTU,
