@@ -993,7 +993,7 @@
         ilce = ilce || "-"; artir("yer/" + g + "_" + kim + "_" + il + "_" + ilce, { gun: g, kim: kim, il: il, ilce: ilce }, ["n"]);
       };
 
-      var yol = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/^\/|\/$/g, "");
+      var yol = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/^\/|\/$/g, ""); if (document.documentElement.hasAttribute("data-404")) yol = "404";
       // 2026-12-22 (kullanıcı: "ne varsa sayacak"): liste yok, hesap.js'i yükleyen her sayfa sayılır (yeni sayfalar da). Biçim firestore.rules ziyaretSayfa ile aynı.
       if (yol === "" || /^[a-z0-9-]{1,40}$/.test(yol)) (function () {
         var sayfa = yol === "" ? "index" : yol, anahtar = "taifaZ:" + sayfa;
@@ -1017,7 +1017,7 @@
       })();
 
       // Kullanım: sayfaların kendi koduna dokunmadan, düğmesinden anlaşılır. Oturumda iş başına bir kez.
-      var TIK = [["[data-ck=pdf],[data-ck=xls],[data-ck=wa],[data-pp]", "plan-cikti"], ["#dvb", "devlet-dip"], ["html.oyun #getir,html.oyun #bilmem", "lise-oyunu"], ["html.oyun [data-kip=o]", "lise-obp"], ["html.oyun #ilP .ig [data-c]", "lise-ilce"], ["html.oyun #pdfK", "lise-pdf"], ["html.oyun #waK", "lise-whatsapp"], ["#dene .msr [data-ad],#dene .msr [data-zy],#dene [data-ez],#dene [data-nd]", "net-dene"], [".sek [data-sek='1']", "sira-tablo"], ["#h-yap,.islem #yaz", "tercih-liste"]];
+      var TIK = [["#ust-bant .sb-sn", "ara-sinif"], ["[data-ck=pdf],[data-ck=xls],[data-ck=wa],[data-pp]", "plan-cikti"], ["#dvb", "devlet-dip"], ["html.oyun #getir,html.oyun #bilmem", "lise-oyunu"], ["html.oyun [data-kip=o]", "lise-obp"], ["html.oyun #ilP .ig [data-c]", "lise-ilce"], ["html.oyun #pdfK", "lise-pdf"], ["html.oyun #waK", "lise-whatsapp"], ["#dene .msr [data-ad],#dene .msr [data-zy],#dene [data-ez],#dene [data-nd]", "net-dene"], [".sek [data-sek='1']", "sira-tablo"], ["#h-yap,.islem #yaz", "tercih-liste"]];
       document.addEventListener("click", function (e) { var t = e.target; if (!t || !t.closest) return; TIK.forEach(function (x) { if (t.closest(x[0])) olay(x[1]); }); }, true);
       var secili = null;
       document.addEventListener("change", function (e) {
