@@ -18,12 +18,16 @@ self.addEventListener("fetch", function (e) {
   if (q.method !== "GET" || u.origin !== location.origin || q.headers.has("range")) return;
   if (/\.(pdf|mp4|zip)$/i.test(u.pathname)) return; // büyük dosyalar saklanmaz
   var anahtar = u.origin + u.pathname.replace(/index\.html$/, "");
-  e.respondWith(fetch(q).then(function (y) {
+  // ortak betikler (menu.js, hesap.js…) her açılışta sorulur; değişmediyse yeniden inmez. Yoksa yüklemeden sonra 10 dakika yeni sayfa eski menüyle açılıyordu (2027-01-02)
+  var sor = /\.js$/.test(u.pathname) && !u.search ? { cache: "no-cache" } : undefined;
+  e.respondWith(fetch(q, sor).then(function (y) {
     if (y.ok && y.type === "basic" && !y.redirected) {
       var kopya = y.clone();
       e.waitUntil(caches.open(DEPO).then(function (d) { return d.put(anahtar, kopya); }).catch(function () {}));
     }
-    return y;
+    if (!sor || !y.ok) return y;
+    var b = new Headers(y.headers); b.set("Cache-Control", "no-cache"); // tarayıcının belleği de saklamasın
+    return new Response(y.body, { status: y.status, statusText: y.statusText, headers: b });
   }, function (hata) {
     return caches.open(DEPO).then(function (d) {
       return d.match(anahtar).then(function (s) {
